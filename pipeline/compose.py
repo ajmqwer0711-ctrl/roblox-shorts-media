@@ -1,0 +1,189 @@
+"""Assemble a story Short: frames -> 1080x1920 video, narration + synthesized music + rain, ASS captions.
+All music and SFX are synthesized here (no third-party audio).
+Usage: python3 compose.py <story_dir>      (AUDIO_ONLY=1 to build only audio + captions)"""
+import json, math, os, subprocess, sys, wave
+import numpy as np
+
+ROOT = os.path.abspath(sys.argv[1])
+os.chdir(ROOT)
+CFG = json.load(open("config.json"))
+FPS = 24
+DUR = CFG["dur"]
+STARTS = np.cumsum([0] + DUR[:-1]).tolist()
+TOTAL = sum(DUR)
+SR = 44100
+LEAD = CFG["lead"]  # narration offset inside each shot
+NL = len(json.load(open("lines.json")))
+words = json.load(open("words.json"))
+
+
+def sh(*a):
+    subprocess.run(a, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+# ---------- music (simple piano-like synth) ----------
+def note_hz(n):  # midi -> Hz
+    return 440 * 2 ** ((n - 69) / 12)
+
+
+def piano(f, dur, vel=0.3):
+    t = np.arange(int(dur * SR)) / SR
+    env = np.exp(-t * 2.2) * (1 - np.exp(-t * 300))
+    s = sum(a * np.sin(2 * np.pi * f * h * t) for h, a in ((1, 1), (2, 0.45), (3, 0.2), (4, 0.08)))
+    return vel * env * s
+
+
+def pad(f, dur, vel=0.05):
+    t = np.arange(int(dur * SR)) / SR
+    env = np.minimum(1, t / 0.8) * np.minimum(1, (dur - t) / 0.8).clip(0)
+    return vel * env * (np.sin(2 * np.pi * f * t) + 0.5 * np.sin(2 * np.pi * f * 2.003 * t))
+
+
+music = np.zeros(int((TOTAL + 2) * SR))
+
+
+def add(buf, sig, at):
+    i = int(at * SR)
+    j = min(len(buf), i + len(sig))
+    buf[i:j] += sig[: j - i]
+
+
+SAD = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]]       # Am F C G
+HAPPY = [[48, 52, 55], [55, 59, 62], [57, 60, 64], [53, 57, 60]]     # C G Am F
+turn = STARTS[CFG.get('mood_switch_shot', len(DUR) - 2)]
+beat = 60 / 72
+t = 0.0
+ci = 0
+while t < turn - 0.01:
+    ch = SAD[ci % 4]
+    bar = 4 * beat
+    for k in range(8):  # gentle arpeggio
+        n = ch[k % 3] + (12 if k in (3, 7) else 0)
+        if t + k * beat / 2 < turn:
+            add(music, piano(note_hz(n + 12), 1.6, 0.11), t + k * beat / 2)
+    for n in ch:
+        add(music, pad(note_hz(n - 12), min(bar, turn - t) + 0.4, 0.035), t)
+    t += bar; ci += 1
+beat = 60 / 96
+t = turn
+ci = 0
+while t < TOTAL:
+    ch = HAPPY[ci % 4]
+    bar = 4 * beat
+    for k in range(8):
+        n = ch[k % 3] + (12 if k % 4 == 3 else 0)
+        add(music, piano(note_hz(n + 12), 1.2, 0.13), t + k * beat / 2)
+    for n in ch:
+        add(music, pad(note_hz(n - 12), bar + 0.4, 0.04), t)
+    t += bar; ci += 1
+music = music[: int(TOTAL * SR)]
+music /= np.abs(music).max() + 1e-9
+music *= 0.22
+fade = int(1.2 * SR)
+music[-fade:] *= np.linspace(1, 0, fade)
+
+# ---------- rain ambience on exterior shots ----------
+rng = np.random.default_rng(1)
+noise = rng.standard_normal(len(music))
+# one-pole low-pass for a soft rain hiss
+y = np.zeros_like(noise); a = 0.12
+for i in range(1, len(noise)):
+    y[i] = y[i - 1] + a * (noise[i] - y[i - 1])
+y /= np.abs(y).max()
+mask = np.zeros_like(y)
+for s in CFG.get('rain_shots', []):
+    i0, i1 = int(STARTS[s] * SR), int((STARTS[s] + DUR[s]) * SR)
+    ramp = int(0.25 * SR)
+    m = np.ones(i1 - i0); m[:ramp] = np.linspace(0, 1, ramp); m[-ramp:] = np.linspace(1, 0, ramp)
+    mask[i0:i1] = m
+rain = y * mask * 0.12
+
+
+def write_wav(path, x):
+    x = np.clip(x, -1, 1)
+    st = np.stack([x, x], 1)
+    with wave.open(path, "wb") as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
+        w.writeframes((st * 32767).astype(np.int16).tobytes())
+
+
+os.makedirs("build", exist_ok=True)
+write_wav("build/music_rain.wav", music + rain)
+
+# ---------- narration timeline ----------
+inputs, filt = [], []
+for i in range(NL):
+    inputs += ["-i", f"audio/l{i}.mp3"]
+    ms = int((STARTS[i] + LEAD[i]) * 1000)
+    filt.append(f"[{i}]adelay={ms}|{ms},aformat=channel_layouts=stereo[v{i}]")
+filt.append("".join(f"[v{i}]" for i in range(NL)) + f"amix=inputs={NL}:normalize=0,apad=whole_dur={TOTAL}[voice]")
+sh("ffmpeg", "-y", *inputs, "-filter_complex", ";".join(filt), "-map", "[voice]", "-ar", str(SR), "build/voice.wav")
+# duck music under the voice, then loudness-normalize for Shorts
+sh("ffmpeg", "-y", "-i", "build/voice.wav", "-i", "build/music_rain.wav", "-filter_complex",
+   "[1][0]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=300[bg];[0][bg]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5[a]",
+   "-map", "[a]", "-ar", str(SR), "-t", str(TOTAL), "build/mix.wav")
+
+
+# ---------- captions (ASS, word-by-word pop with yellow current word) ----------
+def ts(x):
+    h = int(x // 3600); m = int(x % 3600 // 60); s = x % 60
+    return f"{h}:{m:02d}:{s:05.2f}"
+
+
+hdr = """[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Cap,Inter Black,104,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,9,4,5,60,60,0
+Style: Hook,Inter Black,78,&H00FFFFFF,&H00FFFFFF,&H003C14E6,&H003C14E6,1,0,0,0,100,100,0,0,3,22,0,8,60,60,170
+Style: End,Inter Black,84,&H0000E1FF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,9,4,8,60,60,240
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+"""
+ev = []
+CAP_Y = 1250
+for i, wl in enumerate(words):
+    base = STARTS[i] + LEAD[i]
+    # group into chunks of <= 3 words, breaking on pauses
+    chunks, cur = [], []
+    for w in wl:
+        if cur and (len(cur) == 3 or w[0] - cur[-1][1] > 0.35):
+            chunks.append(cur); cur = []
+        cur.append(w)
+    if cur:
+        chunks.append(cur)
+    for ci, ch in enumerate(chunks):
+        c_end = chunks[ci + 1][0][0] if ci + 1 < len(chunks) else ch[-1][1] + 0.35
+        for wi, w in enumerate(ch):
+            st = base + w[0]
+            en = base + (ch[wi + 1][0] if wi + 1 < len(ch) else c_end)
+            txt = []
+            for k, w2 in enumerate(ch):
+                word = w2[2].upper()
+                txt.append("{\\c&H00E1FF&}" + word + "{\\c&HFFFFFF&}" if k == wi else word)
+            pop = "{\\fscx115\\fscy115\\t(0,90,\\fscx100\\fscy100)}" if wi == 0 else ""
+            ev.append(f"Dialogue: 1,{ts(st)},{ts(en)},Cap,,0,0,0,,{{\\pos(540,{CAP_Y})}}{pop}{' '.join(txt)}")
+ev.append(f"Dialogue: 2,{ts(0)},{ts(3.2)},Hook,,0,0,0,,{{\\fad(0,250)}}" + CFG["hook_text"])
+ev.append(f"Dialogue: 2,{ts(STARTS[-1] + 0.2)},{ts(TOTAL)},End,,0,0,0,,{{\\fad(200,0)}}" + CFG["end_text"])
+open("build/captions.ass", "w").write(hdr + "\n".join(ev) + "\n")
+
+# ---------- video ----------
+if os.environ.get('AUDIO_ONLY'):
+    raise SystemExit('audio+captions only')
+lst = []
+for s in range(len(DUR)):
+    n = int(round(DUR[s] * FPS))
+    for f in range(n):
+        lst.append(f"file '{ROOT}/renders/S{s}/{f:05d}.png'\nduration {1/FPS:.6f}")
+open("build/frames.txt", "w").write("\n".join(lst) + "\n")
+out = os.path.join(ROOT, "final.mp4")
+sh("ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", "build/frames.txt", "-i", "build/mix.wav",
+   "-vf", f"fps={FPS},scale=1080:1920:flags=lanczos,unsharp=5:5:0.6,ass=build/captions.ass:fontsdir=/usr/share/fonts/opentype/inter",
+   "-c:v", "libx264", "-pix_fmt", "yuv420p", "-preset", "slow", "-crf", "17", "-r", str(FPS),
+   "-c:a", "aac", "-b:a", "192k", "-t", f"{TOTAL:.3f}", "-movflags", "+faststart", out)
+print("done", out, TOTAL)

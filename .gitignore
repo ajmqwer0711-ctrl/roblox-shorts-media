@@ -1,0 +1,9 @@
+pipeline/stories/*/renders
+pipeline/stories/*/stills/
+pipeline/stories/*/audio/
+pipeline/stories/*/build/
+pipeline/stories/*/tex/
+pipeline/stories/*/words.json
+pipeline/stories/*/final.mp4
+__pycache__/
+.venv/
