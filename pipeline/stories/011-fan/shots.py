@@ -1,6 +1,6 @@
 """Story 011 - ONE ENEMY.  Our own story about a real old belief ("sleep with a fan on and you die") and what grandma did instead.
-Rewatch details: the paper fan is already tucked in her waistband in the very first shot, lies on the floor every morning, and she has one more
-pain patch on her wrist each time we see it.  Shots 0/46, 1/47, 10/48 and 31/49 mirror each other."""
+Rewatch details: the paper fan is already tucked in her waistband in the very first shot, lies on the floor every morning, and there is one more
+turn of bandage on her wrist each time we see it.  Shots 0/46, 1/47, 10/48 and 31/49 mirror each other."""
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..", ".."))
 from korea_home import *  # noqa: F401,F403
@@ -56,7 +56,7 @@ def fanning(g, t, sp=1.0, k=1.0, x=0.0, up=-1.12, tilt=1.28):
     a = math.sin(t * 5.2 * sp); g.sh["R"].rotation_euler = (up + 0.06 * a, 0.0, x + 0.5 + 0.18 * a * k); wave_fan(g, g.fan, (0.12, tilt + 0.36 * a * k, 0.12))
 
 
-def night_scene(moon=(0.4, 0.4), age=15, g_hair=GREY, vest=(0.05, 0.45, 0.42), quilt=True, patches=3):
+def night_scene(moon=(0.4, 0.4), age=15, g_hair=GREY, vest=(0.05, 0.45, 0.42), quilt=True, patches=4):
     """The shot the whole story is about: she sits by the bed and fans him in the moonlight. Returns grandma, boy, moon, electric fan."""
     m = bedroom(120, 230, 26, win=(-0.75, 3.02, 3.35), ward=False); m.location.x = -0.75 + moon[0]; m.location.z = 3.35 + moon[1]; q = bedding(0.75, 0.55, quilt); s = {15: 0.98, 10: 0.72, 5: 0.55, 0: 0.5}[age]; b = make_boy(s); head_only(b)
     b.place((0.75, 1.5, 0.62 - 2.0 * s), -0.08); g = make_halmi(g_hair, 0.76 + (15 - age) * 0.008, vest); g.place((-1.0, 1.05, 0), 0.62); show(g.fan, True); g.patches(patches); return g, b, m
@@ -68,13 +68,13 @@ def sit_down(c, z=-0.72, t=0.0): c.pose(armL=(-0.75, 0, -0.1), armR=(-0.75, 0, 0
 # ---------------- 1. the enemy ----------------
 def duel(c, k_hair=True):
     """Seen from behind the fan: somebody in the doorway, ready to draw."""
-    e = doorway(1.6, 190); e.location.x = 2.25; f = EFan((0.98, -1.7, 0), 1.0); f.root.rotation_euler = (0, 0, math.pi - 0.25); c.place((-0.25, 1.9, 0), 0.0); lamp("AREA", (-2.6, -1.5, 3.2), 160, (1.0, 0.85, 0.7), (-0.2, 1.9, 1.4), 1.5); return f
+    e = doorway(1.6, 190); e.location.x = 2.25; f = EFan((0.86, -1.7, 0), 0.98); f.root.rotation_euler = (0, 0, math.pi - 0.25); c.place((-0.42, 1.9, 0), 0.0); lamp("AREA", (-2.6, -1.5, 3.2), 160, (1.0, 0.85, 0.7), (-0.2, 1.9, 1.4), 1.5); return f
 
 
 def s0():
     g = make_halmi(); show(g.tucked, True); f = duel(g)
     def up(t):
-        tw = 0.06 * math.sin(t * 34) * (t > 0.3); g.pose(armL=(-0.12, 0.0, 0.5 + tw), armR=(-0.12, 0, -0.5 - tw), legL=(0, -0.2, 0), legR=(0, 0.2, 0), head=(0.16, 0, 0)); g.face("deadpan", 0.5); squint(g, 0.55); f.up(t, 1, 0.18 * math.sin(t * 2.0)); cam((0.55 - 0.12 * t, -6.5 + 0.55 * t, 1.0), (0.12, 1.9, 1.62), 38, 5.6, (0, 1.9, 1.6))
+        tw = 0.06 * math.sin(t * 34) * (t > 0.3); g.pose(armL=(-0.12, 0.0, 0.5 + tw), armR=(-0.12, 0, -0.5 - tw), legL=(0, -0.2, 0), legR=(0, 0.2, 0), head=(0.16, 0, 0)); g.face("deadpan", 0.5); squint(g, 0.55); f.up(t, 1, 0.18 * math.sin(t * 2.0)); cam((0.62 - 0.1 * t, -6.7 + 0.5 * t, 1.0), (0.02, 1.9, 1.42), 49, 5.6, (0, 1.9, 1.6))
     return dict(up=up)
 
 
@@ -130,20 +130,20 @@ def s6():
 
 # ---------------- 2. the war ----------------
 def s8():
-    bedroom(130, 200, 60); b = make_boy(); b.place((0.72, 0.1, 0), -0.85); f = EFan((-0.75, -0.15, 0), 1.0); f.root.rotation_euler = (0, 0, 0.95); t1 = at(6, 4)
+    bedroom(130, 200, 60); b = make_boy(); b.place((0.6, 0.12, 0), -1.0); f = EFan((-0.72, -0.2, 0), 1.0); f.root.rotation_euler = (0, 0, 0.95); t1 = at(6, 4)
     def up(t):
-        k = ramp(t, t1 - 0.25, t1); sit_down(b, t=t); b.sh["R"].rotation_euler = (-1.05 * k + -0.5, 0, -0.35 * (1 - k)); on = 1 if t > t1 else 0; f.up(t, on, 0, -0.05 * on); b.face("happy" if not on else "joy", 0.5, (-0.5, -0.4)); [setattr(q, "hide_render", True) for q in b.tears]; b.neck.rotation_euler = (0.18 - 0.4 * on, 0, 0.0); flutter(b, t, 1.3 * on)
+        k = ramp(t, t1 - 0.25, t1); sit_down(b, t=t); b.sh["R"].rotation_euler = (-0.5 - 0.62 * k + 0.12 * ramp(t, t1, t1 + 0.12), 0, -0.35 + 0.3 * k); on = 1 if t > t1 else 0; f.up(t, on, 0, -0.05 * on); b.face("happy" if not on else "joy", 0.5, (-0.5, -0.4)); [setattr(q, "hide_render", True) for q in b.tears]; b.neck.rotation_euler = (0.32 - 0.5 * on, 0, 0.0); flutter(b, t, 1.3 * on)
         cam((0.0, -6.0 + 0.2 * t, 1.75), (0, 0, 1.2), 40, 5.6)
     return dict(up=up)
 
 
 def silhouette(tip=False):
-    e = doorway(2.4, 34); g = make_halmi(); g.place((0, 2.7, 0)); t1 = 0.05
+    e = doorway(2.4, 34); g = make_halmi(); g.place((0, 3.85, 0)); t1 = 0.05
     def up(t):
         k = ramp(t, t1, t1 + 0.35); e.location.x = 2.28 * k
-        if tip: s_ = math.sin(t * 9); g.place((-0.1 + 0.05 * s_, 2.7 - 0.9 * t, 0)); g.pose(armL=(-0.9, 0, 0.5), armR=(-0.9, 0, -0.5), legL=(-0.5 * max(0, s_), 0, 0), legR=(-0.5 * max(0, -s_), 0, 0), head=(0.15, 0, 0.1 * s_), body_z=0.06 * abs(s_))
+        if tip: s_ = math.sin(t * 9); g.place((-0.1 + 0.05 * s_, 3.8 - 1.5 * t, 0)); g.pose(armL=(-0.9, 0, 0.5), armR=(-0.9, 0, -0.5), legL=(-0.5 * max(0, s_), 0, 0), legR=(-0.5 * max(0, -s_), 0, 0), head=(0.15, 0, 0.1 * s_), body_z=0.06 * abs(s_))
         else: g.pose(armL=(0, 0, 0.42), armR=(0, 0, -0.42), legL=(0, -0.14, 0), legR=(0, 0.14, 0), head=(0.12, 0, 0))
-        g.face("deadpan", 0.5); squint(g, 0.55); cam((0.35, -3.9 + (0.5 * t if not tip else 0), 0.55), (0, 2.7, 1.42), 36, 5.6)
+        g.face("deadpan", 0.5); squint(g, 0.55); cam((0.3, -3.6 + (0.5 * t if not tip else 0), 0.55), (0, 2.9, 1.42), 40, 5.6)
     return dict(up=up)
 
 
@@ -198,9 +198,9 @@ def s13():
 
 
 def s14():
-    bedroom(140, 190, 70); bedding(0.15, 0.6, False); b = make_boy(); b.place((0.82, 0.75, 0.18), -0.15); f = EFan((-0.42, 0.55, 0.2), 0.95, h=1.35); f.root.rotation_euler = (0, 0, 0.1); g = make_halmi(); g.place((-1.3, -0.35, 0), 1.35); t1 = at(9, 3)
+    bedroom(140, 190, 70); bedding(0.62, 0.6, False); b = make_boy(); b.place((1.0, 0.75, 0.18), -0.3); f = EFan((0.12, 0.85, 0.2), 0.9, h=1.3); f.root.rotation_euler = (0, 0, -0.1); g = make_halmi(); g.place((-0.98, 0.15, 0), 0.85); t1 = at(9, 3)
     def up(t):
-        sit_down(b, t=t); q = ramp(t, 0.1, 0.5); b.neck.rotation_euler = (0.42 * q, 0, 0.1); b.face("sad", 0.5, (-0.5, -0.4 + 0.5 * (t < 0.4))); f.up(0.3, 1, mean=-0.8); bow(f, 0.6 * q); k = ramp(t, t1 - 0.12, t1 + 0.06); g.pose(armR=(0, 0, -0.1), armL=(-1.5 - 0.25 * math.sin(t * 16) * (1 - k), 0, 0.1 - 0.9 * k), head=(0.05, 0, 0.0)); g.face("angry", 0.5); cam((0.1, -5.6 + 0.2 * t, 2.0), (0.1, 0.4, 1.12), 39, 5.6)
+        sit_down(b, t=t); q = ramp(t, 0.1, 0.5); b.neck.rotation_euler = (0.42 * q, 0, 0.1); b.face("sad", 0.5, (-0.5, -0.4 + 0.5 * (t < 0.4))); f.up(0.3, 1, mean=-0.8); bow(f, 0.6 * q); k = ramp(t, t1 - 0.12, t1 + 0.06); g.pose(armR=(0, 0, -0.1), armL=(-1.5 - 0.25 * math.sin(t * 16) * (1 - k), 0, 0.1 - 0.9 * k), head=(0.05, 0, 0.0)); g.face("angry", 0.5, (0.3, 0)); talk_mouth(g, say("G", t)); cam((0.0, -6.3 + 0.2 * t, 2.0), (0.04, 0.4, 1.15), 39, 5.6)
     return dict(up=up)
 
 
@@ -209,7 +209,7 @@ def police_cap(d):
 
 
 def s15():
-    bedroom(135, 190, 60); f = EFan((0, 0.9, 0), 1.15); d = Dog("Kong", 1.05); mega(d, d.head, -0.392, 0.2, 0.12, -0.2, 0.85); d.place((0, -0.35, 0)); police_cap(d)
+    bedroom(135, 190, 60); f = EFan((0.78, 0.5, 0), 1.2, h=1.75); f.root.rotation_euler = (0, 0, -0.2); d = Dog("Kong", 1.0); mega(d, d.head, -0.392, 0.2, 0.12, -0.2, 0.85); d.place((-0.3, -0.35, 0)); police_cap(d)
     def up(t): d.pose(t, 0, (0.0, 0, 0.12 * math.sin(t * 5))); d.face("angry", 0.5, (0.8 * math.sin(t * 5), 0)); d.tongue.hide_render = True; f.up(t, 1); cam((0.1, -5.5 + 0.5 * t, 1.15), (0, 0, 1.3), 40, 5.6, (0, -1, 1.3))
     return dict(up=up)
 
@@ -219,9 +219,9 @@ def sausage(parent=None, loc=(0, 0, 0)):
 
 
 def s16():
-    bedroom(140, 190, 70); f = EFan((0.15, 1.75, 0), 1.0); d = Dog("Kong", 0.8); c = police_cap(d); d.root.scale = (0.8,) * 3; d.place((1.0, 0.55, 0), -1.05); g = make_halmi(); g.place((-0.95, -0.05, 0), 0.85); sg = sausage(g.sh["R"], (0, -0.12, -1.02)); sg.rotation_euler = (1.5, 0, 0)
+    bedroom(140, 190, 70); f = EFan((0.15, 1.75, 0), 1.0); d = Dog("Kong", 0.8); c = police_cap(d); d.root.scale = (0.8,) * 3; d.place((1.0, 0.55, 0), -1.05); g = make_halmi(); g.place((-0.95, -0.05, 0), 0.85); sg = sausage(g.sh["L"], (0, -0.12, -1.02)); sg.rotation_euler = (1.5, 0, 0)
     def up(t):
-        k = math.sin(t * 7); g.pose(armR=(-1.6 + 0.14 * k, 0, -0.12), armL=(0, 0, 0.12), head=(0.12, 0, 0.0)); g.face("happy", 0.5, (0.4, -0.4)); d.pose(t, 1.0, (-0.45 + 0.12 * k, 0, 0.0), (-0.35, -0.35, 0, 0), 0.12 + 0.05 * abs(k), (0.18, 0, 0)); d.mood("happy", 0.5); c.rotation_euler = (0.1, 0.4, 0.2); f.up(t, 1, 0.3 * math.sin(t * 3)); cam((0.0, -6.6 + 0.25 * t, 1.75), (0.05, 0.2, 1.2), 40, 5.6)
+        k = math.sin(t * 7); g.pose(armL=(-1.75 + 0.14 * k, 0, -0.1), armR=(0, 0, -0.12), head=(0.12, 0, 0.0)); g.face("happy", 0.5, (0.4, -0.4)); d.pose(t, 1.0, (-0.45 + 0.12 * k, 0, 0.0), (-0.35, -0.35, 0, 0), 0.12 + 0.05 * abs(k), (0.18, 0, 0)); d.mood("happy", 0.5); c.rotation_euler = (0.1, 0.4, 0.2); f.up(min(t, D - 0.22), t < D - 0.22, 0.3 * math.sin(t * 3)); bow(f, 0.5 * ramp(t, D - 0.22, D)); cam((0.0, -6.6 + 0.25 * t, 1.75), (0.05, 0.2, 1.2), 40, 5.6)
     return dict(up=up)
 
 
@@ -268,16 +268,16 @@ def spoon(parent, loc=(0, -0.1, -0.95)):
 def s21():
     g = breakfast(); g.patches(2); spoon(g.sh["R"]); Z = [text_obj("zz", "Z", 0.3 + 0.12 * i, (0, 0, 0), mat("zz", (0.2, 0.45, 0.95), 0.6)) for i in range(3)]; pf = paper_fan(None, (1.0, 1.35, 0.3), 1.0); pf.rotation_euler = (-0.2, 0.3, 0.1)
     def up(t):
-        k = ramp(t, 0.5, 1.15) ** 2; sit_down(g, z=-0.62, t=t); g.sh["R"].rotation_euler = (-1.0, 0, 0.1); g.neck.rotation_euler = (0.1 + 0.25 * abs(math.sin(t * 3)) * (1 - k) + 0.8 * k, 0, 0.0); g.face("joy", 0.5); [setattr(q, "hide_render", True) for q in g.tears]; g.mouths["grin"].hide_render = True; g.mouths["flat"].hide_render = False; g.kids_follow()
+        k = ramp(t, 0.5, 1.15) ** 2; sit_down(g, z=-0.62, t=t); g.sh["R"].rotation_euler = (-1.0, 0, 0.1); g.neck.rotation_euler = (0.1 + 0.25 * abs(math.sin(t * 3)) * (1 - k) + 0.8 * k, 0, 0.0); shut(g)
         for i, z in enumerate(Z): p = (t * 0.8 + i * 0.33) % 1; z.location = (0.55 + 0.35 * p, 0.8, 2.3 + 0.9 * p); z.scale = (0.4 + 0.6 * p,) * 3
         cam((0.0, -5.3 + 0.2 * t, 2.35), (0.02, 0.4, 1.42), 40, 5.6)
     return dict(up=up)
 
 
 def s22():
-    g = breakfast(170); g.patches(3); g.place((0, 0.9, 0), 0.0); [show(o, False) for o in []]; new = box("npat", (0.2, 0.03, 0.15), (0, 0, 0), mat("pasu", (0.98, 0.95, 0.88), 0.8), None, bevel=0.01); t1 = 0.75; lamp("AREA", (-1.2, -3.2, 2.6), 70, (1, 0.93, 0.86), (0, 0.6, 1.5), 1)
+    g = breakfast(170); g.patches(3); g.place((0, 0.9, 0), 0.0); t1 = 0.75; lamp("AREA", (-1.2, -3.2, 2.6), 70, (1, 0.93, 0.86), (0, 0.6, 1.5), 1)
     def up(t):
-        k = ramp(t, 0.3, t1); sit_down(g, z=-0.5, t=t); g.sh["R"].rotation_euler = (-0.15, 1.25, 0); g.sh["L"].rotation_euler = (-1.35, 0, -0.75 - 0.35 * k); g.patches(3 if t < t1 else 4); new.hide_render = True; g.neck.rotation_euler = (0.12, 0, -0.4); g.face("sad" if t < t1 else "stare" if t < t1 + 0.35 else "neutral", 0.5, (-0.5, -0.2)); cam((-0.35, -3.9 + 0.15 * t, 1.85), (-0.42, 0.6, 1.5), 40, 5.6)
+        k = ramp(t, 0.3, t1); sit_down(g, z=-0.5, t=t); g.sh["R"].rotation_euler = (-0.15, 1.25, 0); g.sh["L"].rotation_euler = (-1.35, 0, -0.75 - 0.35 * k); g.patches(3 if t < t1 else 4); g.neck.rotation_euler = (0.12, 0, -0.4); g.face("sad" if t < t1 else "stare" if t < t1 + 0.35 else "neutral", 0.5, (-0.5, -0.2)); cam((-0.35, -3.9 + 0.15 * t, 1.85), (-0.42, 0.6, 1.5), 40, 5.6)
     return dict(up=up)
 
 
@@ -307,11 +307,11 @@ def s27(): return toe(True, True)
 
 
 def s28():
-    bedroom(120, 230, 26, ward=False); b = make_boy(); head_only(b); box("yo", (3.6, 1.7, 0.2), (0, -0.4, 0.1), mat("yo", (0.93, 0.9, 0.95), 0.95), bevel=0.08); box("pil", (1.5, 0.7, 0.34), (0.1, -0.4, 0.33), mat("pilw", (0.98, 0.96, 0.9), 0.9), bevel=0.14); b.root.rotation_euler = (0, math.pi / 2 - 0.12, 0); b.root.location = (-3.02, -0.45, 0.88); g = make_halmi(); g.place((0.72, 1.35, 0), -0.1); t1 = at(17, 3)
+    bedroom(120, 230, 26, ward=False); b = make_boy(); head_only(b); box("yo", (3.6, 1.7, 0.2), (0, -0.4, 0.1), mat("yo", (0.93, 0.9, 0.95), 0.95), bevel=0.08); box("pil", (1.5, 0.7, 0.34), (-0.5, -0.4, 0.33), mat("pilw", (0.98, 0.96, 0.9), 0.9), bevel=0.14); b.root.rotation_euler = (0, math.pi / 2 - 0.12, 0); b.root.location = (-2.9, -0.45, 0.755); g = make_halmi(); g.place((0.72, 1.35, 0), -0.1); t1 = at(17, 3)
     def up(t):
         g.pose(legL=(0, 0, 0), body_z=0.0); b.face("neutral", 0.5, (0.0, 0.9 * ramp(t, t1 - 0.1, t1 + 0.1))); o = ramp(t, 0.1, 0.25)
         for e in b.eyes: e.scale = (e.scale[0], e.scale[1], lerp(0.02, 0.2, o))
-        b.neck.rotation_euler = (0, 0, 0); cam((0.1 + 0.05 * t, -4.3, 1.05), (0.12, 0.3, 1.08), 34, 8)
+        b.neck.rotation_euler = (0, 0, 0); [shut(b) if t < 0.12 else wake(b)]; cam((0.05 + 0.05 * t, -4.5, 1.05), (0.02, 0.3, 1.08), 34, 8)
     return dict(up=up)
 
 
@@ -371,11 +371,11 @@ def s38(): return years(0, (0.03, 0.025, 0.03), (0.3, 0.2, 0.6), 0)
 
 # ---------------- 5. science ----------------
 def s39():
-    bedroom(190, 230, 0, day=True, wall=(0.98, 0.84, 0.62), win=(-0.95, 3.02, 3.1)); low_table((0, -0.4, 0)); b = make_boy(); b.place((0.1, 1.0, 0), 0.0); pg = box("pg", (1.05, 0.04, 1.3), (0, 0, 0), WHITE, bevel=0.01); e = empty("pge", (0, 0, 0)); pg.parent = e; text_obj("pt", "SCIENCE", 0.2, (0, -0.03, 0.45), BLACK, parent=e); t1 = at(21, 3); K = mat("chart", (0.9, 0.15, 0.2), 0.6)
+    bedroom(190, 230, 0, day=True, wall=(0.98, 0.84, 0.62), win=(-0.95, 3.02, 3.1)); low_table((0, -0.4, 0)); b = make_boy(); b.place((-0.28, 1.0, 0), 0.0); pg = box("pg", (1.05, 0.04, 1.3), (0, 0, 0), WHITE, bevel=0.01); e = empty("pge", (0, 0, 0)); pg.parent = e; text_obj("pt", "SCIENCE", 0.2, (0, -0.03, 0.45), BLACK, parent=e); t1 = at(21, 3); K = mat("chart", (0.9, 0.15, 0.2), 0.6)
     for i, h in enumerate((0.1, 0.1, 0.1, 0.1)): box("br", (0.13, 0.02, h), (-0.3 + 0.2 * i, -0.03, -0.42 + h / 2), K, e)
     box("ax", (0.9, 0.02, 0.02), (0, -0.03, -0.43), BLACK, e); cyl("fi", 0.15, 0.02, (0, -0.03, 0.12), mat("chart2", (0.35, 0.8, 0.82), 0.5), e, rot=(math.pi / 2, 0, 0)); V_ = mat("okg", (0.1, 0.75, 0.25), 0.6); box("ok1", (0.07, 0.025, 0.2), (0.17, -0.05, 0.03), V_, e).rotation_euler = (0, -0.75, 0); box("ok2", (0.07, 0.025, 0.4), (0.31, -0.05, 0.11), V_, e).rotation_euler = (0, 0.6, 0)
     def up(t):
-        k = ramp(t, t1 - 0.35, t1); sit_down(b, z=-0.62, t=t); b.sh["L"].rotation_euler = (-1.0 - 0.75 * k, 0, 0.0); b.sh["R"].rotation_euler = (-1.0 - 0.4 * math.sin(t * 8) * k * 0.3, 0, -0.1); e.location = (0.72, -0.35 - 0.0 * k, lerp(0.2, 1.75, k)); e.rotation_euler = (-0.08, 0.05, 0.0); b.face("neutral", t, (0.1, 0.1)); talk_mouth(b, say("N", t) * (t > at(21, 2))); b.neck.rotation_euler = (0, 0, -0.05); cam((0.12, -5.0 + 0.2 * t, 2.1), (0.12, 0.5, 1.5), 40, 5.6)
+        k = ramp(t, t1 - 0.35, t1); sit_down(b, z=-0.62, t=t); b.sh["L"].rotation_euler = (-1.0 - 0.75 * k, 0, 0.0); b.sh["R"].rotation_euler = (-1.0 - 0.4 * math.sin(t * 8) * k * 0.3, 0, -0.1); e.scale = (0.88,) * 3; e.location = (0.78, -0.1, lerp(0.2, 1.62, k)); e.rotation_euler = (-0.08, 0.05, 0.0); b.face("neutral", t, (0.1, 0.1)); talk_mouth(b, say("N", t) * (t > at(21, 2))); b.neck.rotation_euler = (0, 0, -0.05); cam((0.12, -5.0 + 0.2 * t, 2.1), (0.12, 0.5, 1.5), 40, 5.6)
     return dict(up=up)
 
 
@@ -429,7 +429,7 @@ def s45():
 
 def s46():
     b = make_boy(); f = duel(b); pf = paper_fan(b.body, (0.3, -0.36, 1.0), 0.72); pf.rotation_euler = (0, 0.42, 0); t1 = at(26, 0)
-    def up(t): tw = 0.05 * math.sin(t * 34) * (t > 0.8); b.pose(armL=(-0.12, 0, 0.5 + tw), armR=(-0.12, 0, -0.5 - tw), legL=(0, -0.2, 0), legR=(0, 0.2, 0), head=(0.14, 0, 0)); b.face("deadpan", 0.5); squint(b, 0.6); f.up(t, 1, 0.18 * math.sin(t * 2)); cam((0.55 - 0.08 * t, -6.7 + 0.3 * t, 1.0), (0.12, 1.9, 1.85), 38, 5.6, (0, 1.9, 1.7))
+    def up(t): tw = 0.05 * math.sin(t * 34) * (t > 0.8); b.pose(armL=(-0.12, 0, 0.5 + tw), armR=(-0.12, 0, -0.5 - tw), legL=(0, -0.2, 0), legR=(0, 0.2, 0), head=(0.14, 0, 0)); b.face("deadpan", 0.5); squint(b, 0.6); f.up(t, 1, 0.18 * math.sin(t * 2)); cam((0.62 - 0.06 * t, -6.9 + 0.3 * t, 1.0), (0.02, 1.9, 1.55), 46, 5.6, (0, 1.9, 1.7))
     return dict(up=up)
 
 

@@ -41,7 +41,7 @@ def hair_perm(c, m):
 
 
 def make_halmi(hair=GREY, s=0.76, vest=(0.05, 0.45, 0.42), name="Halmi"):
-    """Small, round-haired and not to be argued with. Has .fan (paper fan in the hand), .tucked (paper fan in the waistband), .patch (list of pain patches)."""
+    """Small, round-haired and not to be argued with. Has .fan (paper fan in the hand), .tucked (paper fan in the waistband), .patches(n) (turns of bandage on the wrist)."""
     c = Char(name, (0.98, 0.72, 0.8), (0.36, 0.08, 0.5), s, hair_perm, hair, shoes=(0.96, 0.3, 0.45)); reskin(c, KSKIN); F = floral("momppe", (0.32, 0.06, 0.46), ((1.0, 0.3, 0.5), (1.0, 0.75, 0.2), (0.4, 0.85, 0.9)), 5.0, 0.2)
     for p in c.hip.values():
         for o in p.children:
@@ -49,12 +49,14 @@ def make_halmi(hair=GREY, s=0.76, vest=(0.05, 0.45, 0.42), name="Halmi"):
     V = mat("vest" + str(vest), vest, 0.9); box("vb", (1.06, 0.58, 0.98), (0, 0.0, 1.49), V, c.body, bevel=0.09); box("vs", (0.16, 0.04, 0.95), (0, -0.29, 1.5), mat(name + "top", (0.98, 0.72, 0.8), 0.6), c.body, bevel=0.01)
     for z in (1.22, 1.5, 1.78): box("vq", (1.075, 0.595, 0.018), (0, 0, z), mat("vq" + str(vest), tuple(v * 0.55 for v in vest), 0.9), c.body)
     for sd in "LR": box("slv", (0.5, 0.53, 0.42), (0, 0, -0.38), mat(name + "top", (0.98, 0.72, 0.8), 0.6), c.sh[sd], bevel=0.06)
-    c.patch = [box("pat", (0.16, 0.02, 0.115), (x, -0.243, z), mat("pasu", (1.0, 0.98, 0.9), 0.8, emit=0.1), c.sh["R"], bevel=0.01) for x, z in ((-0.1, -0.67), (0.1, -0.8), (0.1, -0.665), (-0.1, -0.805))]
+    BD, LN = mat("wrap", (0.97, 0.95, 0.9), 0.85, emit=0.08), mat("wrapl", (0.72, 0.66, 0.58), 0.9); c.patch = []
+    for i in range(4):  # a bandage round the wrist, one more turn each time
+        w = box("pat", (0.535, 0.565, 0.085), (0, 0, -0.63 - 0.075 * i), BD, c.sh["R"], bevel=0.02); w.rotation_euler = (0.05 * (-1) ** i, 0.07 * (-1) ** i, 0); box("patl", (0.54, 0.57, 0.01), (0, 0, -0.04), LN, w); c.patch.append(w)
     style2(mega(c), (0.12, 0.06, 0.04), lash=False, k=(1.3, 1.1)); c.fan = paper_fan(c.sh["R"], (0, -0.12, -0.95)); c.fan.rotation_euler = (math.pi, 0, 0); c.tucked = paper_fan(c.body, (0.3, -0.36, 1.0)); c.tucked.scale = (0.72,) * 3; c.tucked.rotation_euler = (0, 0.42, 0)
     show(c.fan, False); show(c.tucked, False)
 
     def patches(n):
-        for i, o in enumerate(c.patch): o.hide_render = i >= n
+        for i, o in enumerate(c.patch): [setattr(q, "hide_render", i >= n) for q in (o, *o.children)]
     c.patches = patches; patches(0); f0 = c.face
 
     def face(kind, t=0.0, look=(0, 0)):

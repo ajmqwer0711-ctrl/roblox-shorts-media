@@ -283,7 +283,7 @@ Reading, all from very few videos, so nothing here is proof:
 3. `plan.py` of the story: pauses and cuts are tied to words, so the picture changes on the word. Writes `plan.json`. Average shot 1.6 s.
 4. `shots.py`: `joseon.py` has old-Korea sets, hanbok, a tiger with faces, a cat, lanterns, paper doors; mouths follow the loudness in `plan.json`.
    `korea_home.py` has a modern Korean home: a grandma with a perm, electric and paper fans, floor bedding, a low table, a clock, sleeping eyes (`shut`/`wake`).
-   `stills2.sh <story> <sheet> "<shot> <t>" ...` makes a contact sheet. Look at **every** shot before the full render.
+   `stills2.sh <story> <sheet> "<shot> <t>" ...` makes a contact sheet; `motion.sh <story> <sheet> 9 <shot> ...` shows how shots move. Look at **every** shot in both before the full render.
 5. `render_plan.sh <story> 720` in the background (about 70-90 min for 100 s). While it runs: `score.py` (music and effects from `folk.py`, placed on
    shots and words), then `compose_plan.py <story> --audio`; it lists lines where the background is too loud.
 6. `compose_plan.py <story>` for the finished file. Then check: contact sheet of the finished video, speech recogniser on the mix, loudness -14 LUFS.
