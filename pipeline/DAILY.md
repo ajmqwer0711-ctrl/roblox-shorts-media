@@ -144,6 +144,37 @@ whether viewers stay (average view duration and percentage), likes and survey an
 Views count from the first frame, so judge by engaged views and average percentage viewed.
 Other channels' retention curves are private: drop-off points in their videos are always our inference.
 
+## Study session, 22 Dec 2026 evening (what is rising now, and why)
+
+Method: the same 576 public channel listings read twice, about 7.4 h apart (22.5K Shorts), plus preview frames of 32
+Shorts and the top comments of 5. "Hit" = 10x the channel's own median, on 217 small Roblox-type channels (median
+500-60K views, 8,156 Shorts; 6.8% are hits). These are correlations, not proof, and public counts are rounded.
+
+1. **Hide one small thing for people to find.** HawksRBX "Spend christmas while you can" (24 s, 3.4M in 2 days): in the last
+   shot the snowman's arm moves. About a third of the ~100 top comments only say "the arm moved?!", and one
+   says they rewatched for it. Put one quiet detail in every video (in the last shot, or in plain sight from the first).
+2. **Pinned question about the viewer's own life**, not about the plot: "What's your grandpa's first love story..?" (2.2K likes,
+   219 replies), "Have you spent Christmas with family yet?" (217 likes, 52 replies). People answer with their own stories.
+3. **Leave a gap in the logic.** "When mom saved me" (16 s, 23.8M): the comments argue ("the tree would break", "what about the
+   second wave?"). Danger + a parent's fast, odd solution + saved.
+4. **Titles that say what someone else did** (He / She / Noob / Bacon ...) hit 10.1% (118 channels), "I / My ..." 4.6% (128
+   channels); the gap holds when channels are resampled (95% range 2.5 to 8.8 points). Weaker than average: "POV" 3.8%, giant/tiny/bigger 3.0%,
+   titles over 60 characters 4.7%. Our own best title is first person, so test this, do not treat it as law.
+5. **"In this town / everyone can see ..." is crowded:** 500 Shorts on 49 channels, 5.8% hits, which is average. It works when the number
+   above the head is embarrassing and visible in frame 1 ("Everyone Can See Your POOP Meter" 6.6M). Use rarely, with a fresh idea.
+6. **Christmas/snow words do not lift a video by themselves** (5.9%).
+7. Short is fine: these hits run 7, 13, 16, 20 and 24 s.
+8. **Do not use:** the biggest multiples (95M ice cream truck, watermelon, pool, grapes) put a real viral clip next to a Roblox
+   copy of it. That is someone else's footage, so it fails our monetization check.
+
+Fresh premises from this (own ideas, not in topics.md yet):
+- **Dad's plate** (quiet, 20 s): "He Said He Wasn't Hungry". Dad keeps giving his food away; his plate is empty in the background of
+  every shot from frame 1. The child notices only at the end. Hidden detail = the plate. Question: "What did your parents
+  pretend not to want?"
+- **Social battery** (comedy, 20 s): at a family party everyone has a battery above the head; the teen drains, Grandma charges by talking, the
+  dog is the only charger. Hidden detail: one relative has been at 0% since the first shot.
+- **The runaway sled** (rescue, 16 s): "She Always Annoyed Him... Until The Sled Didn't Stop". A sister uses something silly set up in shot 1.
+
 ## Steps
 
 1. **Setup**: see README "Setup" (venv in the repo root, `BPY_PYTHON`). `apt-get install -y` the
