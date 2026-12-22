@@ -1,0 +1,161 @@
+{
+ "cast": {
+  "N": {
+   "voice": "am_puck",
+   "speed": 0.98,
+   "semi": 3.0
+  },
+  "G": {
+   "voice": "af_kore",
+   "speed": 0.9,
+   "semi": -2.0,
+   "fx": "vibrato=f=5.5:d=0.05"
+  }
+ },
+ "lines": [
+  [
+   "N",
+   "My grandma has one enemy."
+  ],
+  [
+   "N",
+   "The fan."
+  ],
+  [
+   "N",
+   "In Korea, every grandma knows this. If you fall asleep with a fan on..."
+  ],
+  [
+   "G",
+   "You die."
+  ],
+  [
+   "N",
+   "Wait. How?"
+  ],
+  [
+   "G",
+   "You. Die."
+  ],
+  [
+   "N",
+   "So every night, I turned it on. And every night, she came."
+  ],
+  [
+   "N",
+   "I taped the button. She brought scissors."
+  ],
+  [
+   "N",
+   "I hid the fan under my blanket."
+  ],
+  [
+   "G",
+   "Both of you. Out."
+  ],
+  [
+   "N",
+   "I got a guard dog. She got a sausage."
+  ],
+  [
+   "N",
+   "It was the hottest summer of my life."
+  ],
+  [
+   "N",
+   "But here's the weird part. I never woke up hot.",
+   "",
+   {
+    "speed": 0.9
+   }
+  ],
+  [
+   "N",
+   "And Grandma was always sleepy. And her wrist always hurt."
+  ],
+  [
+   "G",
+   "Old age."
+  ],
+  [
+   "N",
+   "So one night, I only pretended to sleep."
+  ],
+  [
+   "N",
+   "One a.m. She came."
+  ],
+  [
+   "N",
+   "And then, she didn't leave.",
+   "",
+   {
+    "speed": 0.84
+   }
+  ],
+  [
+   "N",
+   "She sat down. She took out a paper fan. And she fanned me. By hand.",
+   "",
+   {
+    "speed": 0.84
+   }
+  ],
+  [
+   "N",
+   "Two o'clock. Three o'clock. Four.",
+   "",
+   {
+    "speed": 0.84
+   }
+  ],
+  [
+   "N",
+   "Every night. Every summer. Since I was a baby.",
+   "",
+   {
+    "speed": 0.86
+   }
+  ],
+  [
+   "N",
+   "I told her. Grandma, fans don't kill people."
+  ],
+  [
+   "G",
+   "Fifteen years I turned it off. Are you dead?"
+  ],
+  [
+   "N",
+   "No."
+  ],
+  [
+   "G",
+   "See?"
+  ],
+  [
+   "N",
+   "Last night, she fell asleep first. With the fan on.",
+   "",
+   {
+    "speed": 0.92
+   }
+  ],
+  [
+   "N",
+   "I don't believe in that stuff.",
+   "",
+   {
+    "speed": 0.92
+   }
+  ],
+  [
+   "N",
+   "But... just in case.",
+   "",
+   {
+    "speed": 0.82
+   }
+  ]
+ ]
+}

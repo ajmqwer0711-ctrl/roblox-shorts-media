@@ -25,6 +25,7 @@ norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
 def heard(x, sr):
     """What a speech recogniser hears: [(start, word)]. Checks that viewers can understand it and gives the timing."""
     n = int(len(x) * 16000 / sr); F = np.fft.rfft(x)[: n // 2 + 1]; x = np.fft.irfft(F, n) * n / len(x)  # to 16 kHz
+    x = np.concatenate([np.zeros(4800), x, np.zeros(4800)])  # 0.3 s of silence around it: the recogniser misses short lines without it
     st = R.create_stream(); st.accept_waveform(16000, x.astype(np.float32)); R.decode_stream(st)
     out = []
     for tok, t in zip(st.result.tokens, st.result.timestamps):
@@ -32,7 +33,7 @@ def heard(x, sr):
             out.append([t, tok.strip("▁ ")])
         else:
             out[-1][1] += tok
-    return [(t, norm(w)) for t, w in out if norm(w)]
+    return [(max(0.0, t - 0.3), norm(w)) for t, w in out if norm(w)]
 
 
 def speech(x, sr, th=0.012):
@@ -53,9 +54,10 @@ for i, ln in enumerate(J["lines"]):
     # raising the sample rate moves pitch and vocal-tract size together (smaller or bigger speaker), and speeds up: compensated above
     f = f"asetrate={int(sr * k)},aresample=44100" if c.get("formant", True) else f"rubberband=pitch={k},aresample=44100"
     f += "," + c["fx"] if c.get("fx") else ""
-    f += ",loudnorm=I=-17:TP=-2:LRA=7,aresample=44100"
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", raw, "-af", f, "-ac", "1", p], check=True); os.remove(raw)
-    y, sr = sf.read(p); a, b = speech(y, sr); y = y[max(0, int((a - 0.02) * sr)): int((b + 0.08) * sr)]; sf.write(p, y, sr)
+    y, sr = sf.read(p); y = np.nan_to_num(y); y *= 0.14 / (np.sqrt((y[np.abs(y) > 0.02] ** 2).mean()) + 1e-9); y = np.tanh(y / 0.9) * 0.9  # same loudness for every line (ffmpeg loudnorm returned silence after vibrato)
+    assert np.sqrt((y ** 2).mean()) > 0.02, f"line {i} is silent"
+    a, b = speech(y, sr); y = y[max(0, int((a - 0.02) * sr)): int((b + 0.08) * sr)]; sf.write(p, y, sr)
     dur = len(y) / sr; h = heard(y, sr); words = cap.split(); W = [norm(w) for w in words]
     # start time per caption word: take it from the recogniser where the word matches, spread the rest by length
     sm = difflib.SequenceMatcher(None, W, [w for _, w in h], autojunk=False); st = {0: 0.02}

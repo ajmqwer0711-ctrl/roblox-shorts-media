@@ -66,6 +66,17 @@ def mbox(n, d=2.0, v=0.12):
     t = T(d); f = float(hz(n)); return fade(v * (1 - np.exp(-t * 900)) * (np.sin(2 * np.pi * f * t) * np.exp(-t * 2.6) + 0.35 * np.sin(2 * np.pi * f * 2.76 * t) * np.exp(-t * 5) + 0.16 * np.sin(2 * np.pi * f * 5.4 * t) * np.exp(-t * 11)), 0.001, 0.1)
 
 
+def whistle(n, d=1.0, v=0.12, n0=None):
+    """Lonely human whistle, slides in from n0 (default a tone below)."""
+    t = T(d); f0 = hz(n0 if n0 is not None else n - 2); f1 = hz(n); f = f1 + (f0 - f1) * np.exp(-t * 26); f = f * (1 + 0.011 * np.sin(2 * np.pi * 5.6 * t) * np.clip((t - 0.16) * 5, 0, 1)); ph = osc(f, d)
+    x = np.sin(ph) + 0.07 * np.sin(2 * ph) + 0.03 * smoothn(rng.standard_normal(len(t)), 3); return v * x * np.clip(t * 28, 0, 1) * np.clip((d - t) * 14, 0, 1) * (0.85 + 0.15 * np.sin(2 * np.pi * 5.6 * t))
+
+
+def twang(n, d=1.6, v=0.3):
+    """Low dusty guitar: a plucked string through a wobbling amplifier."""
+    t = T(d); x = zither(n, d, v, 0.2, 0.0)[: len(t)]; x = np.pad(x, (0, len(t) - len(x))); return x * (0.72 + 0.28 * np.sin(2 * np.pi * 6.2 * t))
+
+
 def deong(v=0.6):
     t = T(0.55); return v * (np.sin(2 * np.pi * (72 * t + 2.2 * (1 - np.exp(-t * 28)))) * np.exp(-t * 8.5) + 0.22 * smoothn(rng.standard_normal(len(t)), 40) * 6 * np.exp(-t * 45))
 
@@ -160,4 +171,26 @@ def fx(kind, d=1.0):
         x = np.zeros(int(1.6 * SR))
         for k, n in enumerate((86, 91, 95, 98)): s = mbox(n, 1.3, 0.12); i = int(k * 0.065 * SR); x[i:i + len(s)] += s
         return x
+    if kind == "whirr":  # electric fan: air plus motor hum, blades beating
+        t = T(d); x = nz(t); y = norm(smoothn(x, 24) - smoothn(x, 140)); return (0.2 * y * (0.78 + 0.22 * np.sin(2 * np.pi * 17 * t)) + 0.05 * np.sin(2 * np.pi * 118 * t) + 0.025 * np.sin(2 * np.pi * 236 * t)) * np.clip(t * 9, 0, 1) * np.clip((d - t) * 9, 0, 1)
+    if kind == "winddown":  # the fan after the switch
+        t = T(d); x = nz(t); k = np.exp(-2.6 * t / d); y = norm(smoothn(x, 24) - smoothn(x, 140)); return 0.2 * y * k ** 1.6 * (0.6 + 0.4 * np.sin(osc(17 * k, d))) + 0.07 * np.sin(osc(118 * k, d)) * k
+    if kind == "click":
+        t = T(0.16); x = nz(t); y = x - smoothn(x, 5); return 0.7 * y * np.exp(-t * 260) + 0.6 * np.sin(2 * np.pi * 1150 * t) * np.exp(-t * 95) + 0.5 * np.sin(2 * np.pi * 210 * t) * np.exp(-t * 60) + np.pad(0.45 * y * np.exp(-t * 300), (int(0.045 * SR), 0))[: len(t)]
+    if kind == "cicada":
+        t = T(d); a = 0.55 + 0.45 * np.sin(2 * np.pi * 0.55 * t - 1.2); x = nz(t); y = norm(x - smoothn(x, 4)); return 0.16 * (0.55 * np.sin(2 * np.pi * 5200 * t) + 0.35 * np.sin(2 * np.pi * 6100 * t) + 0.5 * y) * np.clip(np.sin(2 * np.pi * 58 * t), 0, 1) * a * np.clip(t * 6, 0, 1) * np.clip((d - t) * 8, 0, 1)
+    if kind == "snip":
+        t = T(0.2); x = nz(t); y = x - smoothn(x, 5); e = np.exp(-((t - 0.03) / 0.02) ** 2) * 0.5 + np.exp(-np.clip(t - 0.085, 0, 1) * 70) * (t > 0.085); return 0.4 * y * e * 0.6 + 0.22 * np.sin(2 * np.pi * 3300 * t) * np.exp(-np.clip(t - 0.085, 0, 1) * 40) * (t > 0.085)
+    if kind == "beep":
+        t = T(0.12); return 0.16 * np.sign(np.sin(2 * np.pi * 1980 * t)) * 0.5 * np.clip(t * 400, 0, 1) * np.clip((0.12 - t) * 400, 0, 1)
+    if kind == "clink":
+        t = T(0.5); return 0.2 * sum(a * np.sin(2 * np.pi * f * t) for f, a in ((3120, 1), (4710, .6), (7350, .35))) * np.exp(-t * 14) * (1 - np.exp(-t * 900))
+    if kind == "splat":
+        t = T(0.35); return 0.8 * norm(smoothn(nz(t), 9)) * np.exp(-t * 26) + 0.5 * np.sin(osc(260 - 420 * t, 0.35)) * np.exp(-t * 16)
+    if kind == "snore":
+        t = T(d); u = t / d; e = np.sin(np.pi * np.clip(u / 0.55, 0, 1)) ** 0.8 * 0.9; f = 74 + 10 * np.sin(np.pi * u); x = voicebox(f, (430, 980), d, 0.3, 0.55) * (0.6 + 0.4 * np.sin(2 * np.pi * 31 * t)); w = 0.10 * np.sin(osc(760 - 260 * np.clip((u - 0.62) / 0.38, 0, 1), d)) * np.clip(np.sin(np.pi * np.clip((u - 0.62) / 0.36, 0, 1)), 0, 1); return 0.45 * x * e + w
+    if kind == "bark":
+        t = T(0.24); f = 300 + 190 * np.sin(np.pi * t / 0.24); return 0.7 * voicebox(f, (760, 1500), 0.24, 0.4, 0.35) * np.clip(t * 60, 0, 1) * np.exp(-t * 9)
+    if kind == "flap":  # one stroke of a paper fan
+        t = T(d); x = nz(t); return 0.26 * norm(smoothn(x, 34) - smoothn(x, 220)) * np.sin(np.pi * t / d) ** 2.4
     raise KeyError(kind)
