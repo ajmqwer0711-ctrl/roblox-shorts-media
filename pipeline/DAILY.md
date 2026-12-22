@@ -55,7 +55,7 @@ days; **from 1 Feb 2027 new applicants need 20M**. Fan funding: 500 subscribers 
    Say it is an estimate: nobody can promise that a video goes viral.
 3. Send the owner all files with the ranking, title, description, tags, pinned-comment text, privacy and KST time,
    recommend one, and ask. Unapproved candidates stay in stock; list them in `topics.md`.
-4. Suggested slot 08:00 KST, **one upload a day** (two at most, 12 h apart): see "Spacing" under the scoreboard.
+4. Suggested slot 08:00 KST, **one upload a day, never more**: see "How a small channel gets its first views" and "Spacing" below.
 5. After 2-3 days compare the ranking with the real numbers and note here what was wrong.
 
 On-screen systems used so far, so the next one can be different: LIES counter (004), premise line + name labels
@@ -206,35 +206,56 @@ narrator", "14-26 s" and "family comedy first" describe one kind of hit, not the
    ordinary Part 1 it lands at 0.84x, so a new story is the better bet. Other uploads between the two made no clear difference, so a
    Part 2 may wait a few days. (Our puppy Part 1 was at about 9x our median: Part 2 is justified. Make Part 3 only if Part 2 does well too.)
 
-### Two channels of our size, video by video (read 23 Dec 06:40 KST; public listings, publish times and transcripts)
+### How a small channel gets its first views (read 23 Dec 06:45 KST; public listings and publish times)
 
-**@roboloxtales: first public video 17 Dec, 258 subscribers, 23 Shorts.** Same method as ours (3D block people, free models, a synthetic narrator).
+**1. 1,000-1,700 views is the standard first test, not a success.** 8,880 Shorts of 436 Roblox-type channels under 2,000 subscribers (the two newest of
+each left out): 16% stopped at 60 views or fewer (never tested), 38% ended between 1,000 and 1,700. Only 26% passed 2K, 15% passed 5K, 10% passed 10K,
+0.5% passed 50K (channels that already grew past 2,000 subscribers are not in this count). So our birthday (1.3K) and every-lie (1.0K) were tested and did not spread; the puppy (2.1K) spread a little.
 
-| Published (UTC) | What | Length | Views |
-|---|---|---|---|
-| 17 Dec 07:28 / 07:31 / 07:32 | three standalone stories | 53-83 s | 29.8K / 5.6K / 1.5K |
-| 17 Dec 08:30-08:34 | a six-part series, all at once | about 50 s | 12-31 each |
-| 17 Dec 15:30-20:30 | a second six-part series, one an hour | about 60 s | 28-49 each |
-| 18 Dec 12:30 | standalone: "Every lie makes you smaller, why is Mom shrinking?" | 79 s | 21.5K |
-| 19 Dec 07:56 / 08:03 / 10:04 / 12:33 | four standalone stories | 94-176 s | 10.8K / 10.5K / 25.4K / 1.2K |
-| 20 Dec 14:27 | the folktale of Baba Yaga, own version | 105 s | 17.0K |
-| 22 Dec 13:18 / 15:39 | two standalone stories | 112 / 68 s | 9.1K in 8 h / 4.3K in 6 h |
+**2. The first upload of the day gets the test. Later ones often get none, and they do not recover.**
+Roblox Story Vault (477 subscribers, stories of 90-170 s, 3 to 5 uploads a day on a fixed clock):
 
-**@BloxTales.officially: 48 Shorts of 20-29 s in about two days, one every 15 minutes.** Ten in a row got 700-3,500 views each; the other 38 got 0-15.
+| Day (UTC) | First upload of the day | All later uploads of that day |
+|---|---|---|
+| 17 Dec | 8.9K | 28, 57, 72, 74 |
+| 18 Dec | 59.7K | 183, 55, 44, 37, 36 |
+| 19 Dec | 1.2K | 33, 27 |
+| 20 Dec | 28.6K | 28, 51 |
+| 21 Dec | 16.7K | 34, 31 |
+| 22 Dec | 1.7K after 15 h | |
 
-What to take from it (three small channels including ours, so a strong hint, not proof):
-- **Only the first few uploads of a day get shown.** On both days with four or more uploads the first three did well and the rest did not; the twelve
-  episodes of 17 Dec still have under 50 views five days later. **A video wasted this way does not come back.** The next single upload,
-  16 hours later, did 21.5K. Ours looked the same on 22 Dec: 1.3K, 2.1K, 1.0K, then 7 and 0.
-- **Every video must stand alone.** "Last time..." and episode numbers: under 50 views. Same maker, same week, complete stories: 1.2K-29.8K.
-- **Narrated 70-110 s stories work on a tiny channel too**, also with a mom, a sibling or an old folktale in them. What was weak is the short
-  wordless family joke, not family itself.
-- **What the good ones share:** the strange rule is said in the first 3.5 s; one funny logical detail ("Grandpa forgot his knock. He's lived in the
-  garden since March"); a sibling pair; a skill or sound shown early as a joke that later solves everything; a countdown; the monster turns out to have a
-  reason; the last line repeats the rule or turns to the viewer ("count the plates in your house").
-- **The weakest standalone (1.2K)** was third person, 176 s, about one real university: an inside joke, nobody to love, no rule a stranger can feel.
-- **One sound returns in all of their stories** (a knock). Ours can have a signature of its own: the orange cat who used to be a tiger (story 010)
-  sitting somewhere in every later video, for viewers to find.
+Six out of six against none out of fifteen. Other channels get a few more tests a day, then the same stop:
+- @roboloxtales (first public video 17 Dec, 258 subscribers): first three uploads of 17 Dec 29.8K / 5.6K / 1.5K, the next twelve that day 12-49, still so five
+  days later. One upload on 18 Dec: 21.5K. Four on 19 Dec: 10.8K / 10.5K / 25.4K / 1.2K. One on 20 Dec: 17.0K. Two on 22 Dec: 9.1K and 4.3K within hours.
+- @BloxTales.officially (48 Shorts of 20-29 s in two days, one every 15 minutes): ten in a row got 700-3,500, the other 38 got 0-15.
+- Ours on 22 Dec: 1.3K / 2.1K / 1.0K, then 7 and 0.
+
+**So: one upload a day, never two strong ones on one day, always at least 12 h after the last one.** It is a pattern on four channels, not a rule YouTube has
+published. If a video of ours stays under about 60 views for two days because it was a late upload, offer the owner to set it private and
+publish it again as the only upload of a day.
+
+**3. Narrated 70-110 s stories work on tiny channels.** @roboloxtales uses our method (3D block people, free models, a synthetic narrator). Its tested stories:
+"nobody may look at the moon" 29.8K, "he had no shadow" 25.4K, "every lie makes you smaller, why is Mom shrinking?" 21.5K, the old folktale of Baba Yaga in an
+own version 17.0K. A mom, a sibling or an old tale is no handicap; what was weak is the short wordless family joke.
+What the good ones share: the strange rule is said in the first 3.5 s; one funny logical detail ("Grandpa forgot his knock. He's lived in the garden since
+March"); a sibling pair; a skill or sound shown early as a joke that later solves everything; a countdown; the monster turns out to have a reason; the
+last line repeats the rule or turns to the viewer ("count the plates in your house"). Its weakest tested one (1.2K) was third person, 176 s, about one real
+university: an inside joke, nobody to love. (Its numbered episodes got under 50, but they were late uploads too, so that says nothing about episodes.)
+
+**Two stories from the 477-subscriber channel, line by line (what to learn, never to copy):**
+- *59.7K, 62 comments, 123 s ("every roast about me becomes real").* An insult lands at 3 s, its literal result at 5 s, the hero's calm comeback at 11 s; the
+  rule itself is only said at 19 s, after it has been SHOWN once. Then six rounds of the same shape (insult, it comes true, the harm lands on the bully, comeback),
+  each in a new place with a new actor (guard, flies, lion, dad), one round that breaks the pattern ("compliments don't count"), and an ending where the bully
+  reads his own line wrong. The last sentence asks for something anyone can write in ten seconds; nearly all 62 comments are such lines. **Take: a rule that
+  makes rounds, one round that breaks it, a villain undone by his own weapon, a last line that is a game the viewer can play.**
+- *16.7K, 109 s ("robot dad").* Rule and joke in 6.7 s ("the dad who came home was a robot, and honestly, he's way better"). Small exact details instead of
+  adjectives (dinosaur pancakes, "same ugly sweater", homework in 0.4 seconds). A counting number seen every day (12, 11, 10) keeps one question open for
+  40 s. The worst sentence of the story is said by the hero ("Can the robot stay instead?"). The twist re-reads everything before it (the robot learned it all
+  from the real dad). Last picture: a burnt pancake. **Take: a family story does travel when it has a strange premise, a countdown and a twist that changes what
+  we already saw.** Our story 011 (fan, counting nights, "one enemy") has the same bones; the wordless Dad video has none of them.
+
+**4. A signature.** One sound (a knock) returns in all of their stories. Ours: the orange cat who used to be a tiger (story 010) sits somewhere in every
+later video, for viewers to find.
 
 Format to test (story 010): 90-120 s, first person, free narration, 40+ shots, planted clues, own version of an old tale.
 
