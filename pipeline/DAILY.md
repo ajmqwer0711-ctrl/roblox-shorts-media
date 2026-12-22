@@ -37,9 +37,9 @@ What they share, and what to do:
    so it works in every language. Default to `"voice": null` + `cards` in config.json.
 2. **A cute, harmless character is mistreated → kindness → a tiny payoff moment** (Purple's
    "thank you" is the most-liked comment). Build anger first, then relief.
-3. **Recurring cast and parts.** Keep Leo and Max (the dog) and continue as Part 2, Part 3; end every
-   video with a Part 2 teaser card. Alternate: new one-off stories at most every other day.
-4. **50–60 s.** Longer than 30 s, still one sitting.
+3. **Recurring cast.** Keep faces people recognise, but do not run only one or two series (owner's
+   request, 22 Dec): see "Format rotation" below.
+4. **Length:** family comedy 14–26 s; emotional stories 45–55 s only when every shot earns its place.
 5. Titles: hook + "..." or "?!" + emoji (😱 💔 🥺). Description asks a "would YOU…?" question.
 6. What fails: generic "poor noob became a millionaire" AI shorts get 1–30 views. Be specific,
    emotional and visual; never a template with new names.
@@ -59,8 +59,43 @@ Render budget: ~4 s/frame at 540 px / 6 samples → a 50 s video takes ~80 min.
   at 17.5 s (repeated staging, no new event). In anything over 20 s, bring a new event every 3-4 s.
 - **Dead endings.** Both curves drop sharply in the last second. End on the twist and cut straight back
   to the start; no long "follow" card.
-- Two series: Leo & Max (emotional, 45-55 s) and **"EVERY ..."** with Milo (comedy, 20-25 s, bright,
-  one absurd rule, running counter, twist on the last beat). Alternate them.
+- Existing series: Leo & Max (emotional) and "EVERY ..." with Milo (one absurd rule, running counter).
+
+## What works across Roblox Shorts now (22 Dec 2026: 574 channels, 22.5K Shorts read from public listings)
+
+**The strongest format is wordless family comedy.** These channels do not have one lucky hit; almost every
+Short passes 1M: YourNoobDude (median 8.6M, 48 of 48 over 1M), Zeeflay (6.7M, 43/48), HawksRBX (3.4M, 45/48).
+A small channel can break out with it too: rod9_tv (median 25K) got 23.8M in 6 days with a 16 s
+"When mom saved me". The title word is not the trick: across 311 Roblox channels "When..." titles beat
+their own channel no more often than others (5x hits: 11.6% vs 13.2% overall; "saved" 21.8%, n=87).
+
+**Shot-by-shot (24 s pet Short, 46.8M; 26 s fake-grade Short, 30.1M) versus ours:**
+
+| | Hits | Ours (001–004) |
+|---|---|---|
+| Average shot length | 1.2 s and 2.1 s | 4.6–6.4 s |
+| Shots in ~25 s | 20 and 12 | 5 |
+| Longest time with nothing new | under 2 s | up to 8.5 s |
+
+Rules from this, for every new video:
+1. **Average shot 1.2–2.0 s, none over 3 s.** 20 s = 11–15 shots. Reuse sets and characters with new camera angles.
+2. **First frame already shows the problem**, with a one-line caption ("When ...") that stays up the whole video.
+3. **One situation everyone knows** (parents, grandparents, siblings, school, pets, food), then each family
+   member reacts more absurdly than the last. Each cut = new face, new action or new object.
+4. **Big, extreme face close-ups** at every reaction, not only the neutral/shock set.
+5. **Reversal in the last 3 s** (the strict one is guilty too, the victim changes), cut on the reaction. No end card.
+6. **Leave one thing to argue about.** Top comments correct logic ("the tree would break", "shotguns don't fire
+   that"), tag family ("videos mom sends you after an argument") or answer a pinned question.
+7. Do not copy: several hits get "you copied ..." comments, and YouTube says it favours original content on Shorts.
+   No anime faces, game characters, brands or known songs.
+
+**Format rotation** (never the same format two days running): family comedy (main, about half) · "saved me"
+mini-drama 15–20 s · choices/levels ("which one are you?") · "EVERY ..." rule comedy · Leo & Max story.
+
+**How YouTube ranks Shorts (YouTube Help, answer 11914225):** choose to watch vs ignore/"not interested", then
+whether viewers stay (average view duration and percentage), likes and survey answers, matched to each viewer.
+Views count from the first frame, so judge by engaged views and average percentage viewed.
+Other channels' retention curves are private: drop-off points in their videos are always our inference.
 
 ## Steps
 
