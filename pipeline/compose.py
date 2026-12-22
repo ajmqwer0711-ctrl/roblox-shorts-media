@@ -67,10 +67,10 @@ def pluck(f, dur, vel=0.1):
 
 def section(mood, t0, t1):
     """Fill music[t0:t1] with one mood. Bars are counted on a global grid so sections join cleanly."""
-    bpm = {"sad": 72, "warm": 80, "tense": 60, "swell": 84, "funny": 132, "silence": 60}[mood]
+    bpm = {"sad": 72, "warm": 80, "tense": 60, "swell": 84, "funny": 132, "silence": 60, "chase": 164, "lounge": 112}[mood]
     beat = 60 / bpm
     bar = 4 * beat
-    prog = SAD if mood in ("sad", "tense") else HAPPY
+    prog = SAD if mood in ("sad", "tense", "chase") else HAPPY
     seg = np.zeros(int((t1 - t0 + 3) * SR))
     t = 0.0
     ci = int(t0 // bar)
@@ -85,6 +85,25 @@ def section(mood, t0, t1):
                     add(seg, pluck(note_hz(n + 12), 0.16, 0.07), t + (b + 0.5) * beat)
             for off, i in ((0, 0), (0.5, 1), (1, 2), (2, 1), (2.5, 2), (3.25, 0)):
                 add(seg, pluck(note_hz(ch[(i + ci) % 3] + 24), 0.25, 0.12), t + off * beat)
+            t += bar; ci += 1
+            continue
+        if mood == "chase":  # galloping minor pizzicato with a running lead
+            for b in range(4):
+                add(seg, pluck(note_hz(ch[0] - 12), 0.3, 0.28), t + b * beat)
+                add(seg, pluck(note_hz(ch[0] - 12), 0.18, 0.16), t + (b + 0.5) * beat)
+                add(seg, pluck(note_hz(ch[2]), 0.18, 0.14), t + (b + 0.75) * beat)
+            for k8 in range(8):
+                add(seg, pluck(note_hz([0, 2, 1, 2, 0, 1, 2, 1][k8] % 3 * 0 + ch[[0, 2, 1, 2, 0, 1, 2, 1][k8]] + 24), 0.2, 0.1), t + k8 * beat / 2)
+            t += bar; ci += 1
+            continue
+        if mood == "lounge":  # waiting-room bossa
+            add(seg, pluck(note_hz(ch[0] - 12), 0.7, 0.24), t); add(seg, pluck(note_hz(ch[2] - 12), 0.5, 0.18), t + 1.5 * beat)
+            add(seg, pluck(note_hz(ch[2] - 12), 0.7, 0.22), t + 2 * beat); add(seg, pluck(note_hz(ch[0] - 12), 0.5, 0.18), t + 3.5 * beat)
+            for off in (0, 1, 1.5, 2.5, 3.5):
+                for n in ch:
+                    add(seg, pluck(note_hz(n + 12), 0.28, 0.06), t + off * beat)
+            for off, i in ((0.5, 2), (1, 1), (2, 0), (3, 2)):
+                add(seg, bell(note_hz(ch[(i + ci) % 3] + 24), 0.8, 0.06), t + off * beat)
             t += bar; ci += 1
             continue
         if mood == "tense":
@@ -162,7 +181,7 @@ else:
 music = music[: int(TOTAL * SR)]
 music /= np.abs(music).max() + 1e-9
 music *= 0.22
-fade = int(1.2 * SR)
+fade = int(CFG.get("fade_out", 1.2) * SR)
 music[-fade:] *= np.linspace(1, 0, fade)
 
 # ---------- rain ambience on exterior shots ----------
@@ -206,7 +225,7 @@ def sfx(kind, dur=1.0):
                 th = amp * np.sin(2 * np.pi * (55 - 60 * t) * t) * np.exp(-t * 28)
                 add(out, th * 0.9, k * 0.9 + off)
         return out
-    t = np.arange(int({"yip": 0.16, "whimper": 0.7, "chime": 2.5, "thunder": 2.6, "boom": 1.6, "bark": 0.2, "pop": 0.5, "deflate": dur, "boing": 0.7, "thud": 0.4, "gasp": 0.35}[kind] * SR)) / SR
+    t = np.arange(int({"yip": 0.16, "whimper": 0.7, "chime": 2.5, "thunder": 2.6, "boom": 1.6, "bark": 0.2, "pop": 0.5, "deflate": dur, "boing": 0.7, "thud": 0.4, "gasp": 0.35, "slam": 0.7, "whoosh": 0.45, "crinkle": dur, "gulp": 0.35, "ding": 1.2, "crash": 1.3, "roll": dur, "scream": dur, "blah": dur, "blahlow": dur, "huh": 0.4, "crunch": 0.4, "evil": 1.0, "womp": 1.3, "twinkle": 0.8, "sniff": 0.5, "run": dur}[kind] * SR)) / SR
     if kind == "thunder":  # low rumble: heavily smoothed noise with a sharp start
         nz = np.random.default_rng(int(3)).standard_normal(len(t))
         lo = np.convolve(nz, np.hanning(260) / 40, mode="same")
@@ -233,6 +252,69 @@ def sfx(kind, dur=1.0):
     if kind == "gasp":
         nz = np.random.default_rng(9).standard_normal(len(t))
         return 0.12 * np.convolve(nz, np.ones(6) / 3, mode="same") * np.sin(np.pi * t / t[-1]) ** 2
+    nz = np.random.default_rng(12).standard_normal(len(t))
+    lp = lambda x, k: np.convolve(x, np.hanning(k) / np.hanning(k).sum(), mode="same")
+    norm = lambda x: x / (np.abs(x).max() + 1e-9)
+    if kind == "slam":
+        x = 0.9 * np.sin(2 * np.pi * (75 * t - 40 * t * t)) * np.exp(-t * 11) + 0.35 * norm(lp(nz, 9)) * np.exp(-t * 32)
+        return x + 0.12 * np.sin(2 * np.pi * 2300 * t) * np.exp(-t * 22)
+    if kind == "whoosh":
+        e = np.sin(np.pi * t / t[-1]) ** 2
+        return 0.5 * e * norm(lp(nz, 14) - lp(nz, 60))
+    if kind == "crinkle":
+        r = np.random.default_rng(4); g = np.zeros(len(t))
+        for at in r.uniform(0, max(t[-1] - 0.03, 0.01), int(70 * dur)):
+            i = int(at * SR); m = min(500, len(t) - i); g[i:i + m] += r.uniform(0.2, 1) * np.exp(-np.arange(m) / 90)
+        return 0.32 * norm((nz - lp(nz, 5)) * g)
+    if kind == "gulp":
+        f = 180 + 260 * np.sin(np.pi * t / t[-1])
+        return 0.5 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / t[-1])
+    if kind == "ding":
+        return bell(1568, 1.2, 0.3)[: len(t)]
+    if kind == "crash":
+        x = norm(lp(nz, 7)) * np.exp(-t * 5) * 0.6 + 0.6 * np.sin(2 * np.pi * (60 * t)) * np.exp(-t * 7)
+        for at in (0.12, 0.2, 0.33, 0.47, 0.6):
+            i = int(at * SR); x[i:] += 0.25 * norm(nz[: len(t) - i]) * np.exp(-t[: len(t) - i] * 45)
+        return x
+    if kind == "roll":
+        return 0.45 * norm(lp(nz, 160)) * (0.55 + 0.45 * np.sin(2 * np.pi * 7 * t)) * np.minimum(1, (t[-1] - t) * 8)
+    if kind in ("scream", "blah", "blahlow", "huh", "evil"):  # cartoon voices: buzzy source + two vowel resonances
+        if kind == "scream":
+            f = 620 + 180 * np.sin(np.pi * np.minimum(1, t / t[-1])) + 22 * np.sin(2 * np.pi * 9 * t); e = np.minimum(1, t * 25) * np.minimum(1, (t[-1] - t) * 9); fm = (1100, 2100)
+        elif kind == "huh":
+            f = 240 + 260 * (t / t[-1]) ** 2; e = np.sin(np.pi * t / t[-1]) ** 0.7; fm = (700, 1300)
+        elif kind == "evil":
+            f = 210 - 60 * t; e = np.clip(np.sin(2 * np.pi * 5.5 * t), 0, 1) ** 0.6 * np.minimum(1, (t[-1] - t) * 5); fm = (650, 1100)
+        else:
+            sy = np.floor(t * 6.6); lo = kind == "blahlow"
+            f = (125 if lo else 270) * (1 + 0.28 * np.sin(sy * 2.4) + 0.12 * np.sin(sy * 5.1)); e = np.abs(np.sin(np.pi * t * 6.6)) ** 0.6 * np.minimum(1, (t[-1] - t) * 8); fm = (680, 1250)
+        ph = 2 * np.pi * np.cumsum(f) / SR; x = np.zeros_like(t)
+        for h in range(1, 14):
+            hf = f * h
+            x += np.sin(ph * h) / h ** 0.6 * (0.15 + np.exp(-((hf - fm[0]) / 260) ** 2) + 0.6 * np.exp(-((hf - fm[1]) / 330) ** 2))
+        return {"scream": 0.34, "huh": 0.4, "evil": 0.4}.get(kind, 0.2) * norm(x) * e
+    if kind == "crunch":
+        g = sum(np.exp(-((t - a) / 0.018) ** 2) for a in (0.03, 0.1, 0.19))
+        return 0.5 * norm(nz - lp(nz, 4)) * g
+    if kind == "womp":
+        x = np.zeros_like(t)
+        for k, (n, d) in enumerate(((58, 0.32), (57, 0.32), (55, 0.6))):
+            u = np.arange(int(d * SR)) / SR; f = note_hz(n) * (1 - 0.05 * u / d + 0.01 * np.sin(2 * np.pi * 6 * u))
+            add(x, 0.3 * np.tanh(2 * np.sin(2 * np.pi * np.cumsum(f) / SR)) * np.sin(np.pi * np.minimum(1, u / d)) ** 0.4, k * 0.33)
+        return x
+    if kind == "twinkle":
+        x = np.zeros_like(t)
+        for k, n in enumerate((91, 96, 100)):
+            add(x, bell(note_hz(n), 0.6, 0.12), k * 0.07)
+        return x
+    if kind == "sniff":
+        return 0.3 * norm(lp(nz, 5) - lp(nz, 25)) * np.clip(np.sin(2 * np.pi * 4 * t), 0, 1) ** 2
+    if kind == "run":
+        x = np.zeros_like(t)
+        for k in range(int(dur * 13)):
+            u = np.arange(int(0.05 * SR)) / SR
+            add(x, 0.45 * np.sin(2 * np.pi * (190 - 900 * u) * u) * np.exp(-u * 60), k / 13)
+        return x
     if kind == "bark":
         f = 520 - 1100 * t
         ph = 2 * np.pi * np.cumsum(f) / SR
@@ -308,6 +390,10 @@ Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour,
 Style: Cap,Inter Black,104,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,9,4,5,60,60,0
 Style: Hook,Inter Black,78,&H00FFFFFF,&H00FFFFFF,&H003C14E6,&H003C14E6,1,0,0,0,100,100,0,0,3,22,0,8,60,60,170
 Style: Card,Inter Black,76,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,1,0,0,0,100,100,0,0,1,8,4,8,70,70,300
+Style: Prem,Inter Black,74,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,1,0,0,0,100,100,0,0,1,9,3,8,50,50,215
+Style: Say,Inter Black,92,&H0000E1FF,&H00FFFFFF,&H00000000,&H78000000,1,0,0,0,100,100,0,0,1,10,3,2,60,60,560
+Style: Hud,Inter Black,84,&H0000E1FF,&H00FFFFFF,&H00141414,&H28141414,1,0,0,0,100,100,0,0,3,20,0,8,60,60,200
+Style: Lab,Inter Black,56,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,1,0,0,0,100,100,0,0,1,7,2,5,0,0,0
 Style: End,Inter Black,84,&H0000E1FF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,9,4,8,60,60,240
 
 [Events]
@@ -338,11 +424,27 @@ for i, wl in enumerate(words):
             ev.append(f"Dialogue: 1,{ts(st)},{ts(en)},Cap,,0,0,0,,{{\\pos(540,{CAP_Y})}}{pop}{' '.join(txt)}")
 if CFG.get("cards"):
     for st, en, style, txt in CFG["cards"]:
-        pop = "{\\fad(180,180)\\fscx108\\fscy108\\t(0,160,\\fscx100\\fscy100)}"
+        pop = "{\\fscx125\\fscy125\\t(0,110,\\fscx100\\fscy100)}" if style == "Say" else "" if style == "Hud" else "{\\fad(180,180)\\fscx108\\fscy108\\t(0,160,\\fscx100\\fscy100)}"
         ev.append(f"Dialogue: 2,{ts(st)},{ts(en)},{style},,0,0,0,,{pop}{txt}")
 else:
     ev.append(f"Dialogue: 2,{ts(0)},{ts(3.2)},Hook,,0,0,0,,{{\\fad(0,250)}}" + CFG["hook_text"])
     ev.append(f"Dialogue: 2,{ts(STARTS[-1] + 0.2)},{ts(TOTAL)},End,,0,0,0,,{{\\fad(200,0)}}" + CFG["end_text"])
+# persistent one-line premise (stays up all video) and name labels that follow the characters
+if CFG.get("premise"):
+    ev.append(f"Dialogue: 3,{ts(0)},{ts(TOTAL)},Prem,,0,0,0,,{CFG['premise']}")
+for s_ in range(len(DUR)):
+    lp_ = f"build/labels{s_}.json"
+    if not os.path.exists(lp_):
+        continue
+    rows = json.load(open(lp_)); hold = {}
+    for f_ in range(len(rows) + 1):
+        cur_ = {r_[0]: (r_[1], r_[2]) for r_ in rows[f_]} if f_ < len(rows) else {}
+        for k_ in set(hold) | set(cur_):
+            if k_ in hold and hold[k_][1] != cur_.get(k_):
+                a_, xy = hold.pop(k_)
+                ev.append(f"Dialogue: 1,{ts(STARTS[s_] + a_ / FPS)},{ts(STARTS[s_] + f_ / FPS)},Lab,,0,0,0,,{{\\an5\\pos({xy[0]},{xy[1]})}}{k_}")
+            if k_ in cur_ and k_ not in hold:
+                hold[k_] = (f_, cur_[k_])
 open("build/captions.ass", "w").write(hdr + "\n".join(ev) + "\n")
 
 # ---------- video ----------

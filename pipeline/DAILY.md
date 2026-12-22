@@ -1,4 +1,8 @@
-# Daily story Short: runbook
+# Daily Shorts: runbook
+
+**Goal (owner, 22 Dec 2026):** every day make 2-3 finished candidate videos, rank them by how well the evidence
+says they should do, and let the owner approve. Publish only what the owner approves. The channel must be able
+to join the YouTube Partner Program, so every video has to pass the monetization check below.
 
 Read by the scheduled session that makes each day's Short. The channel owner approves every
 publish. Times are Korea time (Asia/Seoul, KST).
@@ -19,6 +23,50 @@ publish. Times are Korea time (Asia/Seoul, KST).
 4. Not made for kids (`made_for_kids: false`). No personal information anywhere.
 5. Commit and push straight to `main`. End commit messages with the attribution lines your
    session gives you. Never put a model name in the repo.
+
+## Monetization check (run it on every candidate; one "no" = change the video)
+
+The owner's rules, 22 Dec 2026. The channel is **not** for kids: aim the jokes at teens and adults (relatable
+family, pets, waiting, work), and keep `made_for_kids: false`.
+
+1. **Not mass-produced.** Would a reviewer who watches the last 5 videos in a row see five different videos? Story,
+   setting, staging, on-screen text system, colours and music mood must differ, not just the character or
+   the colour. Never ship two candidates built on the same frame on one day. YouTube names "templated storylines"
+   and characters put in the same situation again and again with the same outcome as not monetizable
+   (support.google.com/youtube/answer/1311392).
+2. **Nothing of anyone else's.** No other animation, TikTok clip, TV or film voice, meme sound or fan art, not even
+   as background. No story copied beat for beat. Learn only the pace and the kind of topic.
+3. **Own music and sound only.** Everything is synthesised in `compose.py`. No YouTube Audio Library song in Shorts
+   (part of the ad share goes to music costs), no trending sounds.
+4. **Nothing harsh.** No blood, torture, weapons, real injury, sexual or suggestive scenes, abuse, kidnapping,
+   self-harm, drugs or alcohol, swearing. No jokes about someone's weight or looks (say "hungry", not
+   "skinny" or "fat"). Slapstick only, and everyone is fine afterwards.
+5. **Roblox:** no logo, no game assets, no other game's characters.
+6. **Honest packaging.** Title and description match what happens in the video.
+
+Thresholds (YouTube Help, read 22 Dec 2026): ad revenue needs 1,000 subscribers + 10M qualified Shorts views in 90
+days; **from 1 Feb 2027 new applicants need 20M**. Fan funding: 500 subscribers + 3M Shorts views in 90 days.
+
+## Daily candidates and ranking
+
+1. Make 2-3 candidates in **different formats** (rotation below), or 1 new one plus unused finished stock.
+2. Score each 0-5 on: situation everyone knows · something changes in the first second · new event every 2 s ·
+   reversal at the end · something to argue about in the comments · our own channel's results for that format.
+   Say it is an estimate: nobody can promise that a video goes viral.
+3. Send the owner all files with the ranking, title, description, tags, pinned-comment text, privacy and KST time,
+   recommend one, and ask. Unapproved candidates stay in stock; list them in `topics.md`.
+4. Suggested slot 08:00 KST; at most 2 uploads a day, hours apart.
+5. After 2-3 days compare the ranking with the real numbers and note here what was wrong.
+
+On-screen systems used so far, so the next one can be different: LIES counter (004), premise line + name labels
++ comic sunburst (005), cross-cut chase + live distance counter (006), locked camera time-lapse + waiting
+clock (007).
+
+## Tools for fast comedy
+
+`comedy.py` (faces, dishes, sunburst, dust, tracked labels, `kick`, `drop`), `stills.sh <story> "<shot> <t>" ...` (contact
+sheet), `render_many.sh <story> ...` (2 shots in parallel, resumable, about 1.5-2.5 s a frame: a 20 s video is ~15 min),
+`shots.py -- <shot> --labels` before `compose.py` when the shots define labels.
 
 ## What the biggest Roblox story videos do (research, Dec 2026)
 
@@ -46,7 +94,6 @@ What they share, and what to do:
 7. Do not use other games' characters, names in thumbnails, or copyrighted songs. Our own cast and
    synthesized music only.
 
-Render budget: ~4 s/frame at 540 px / 6 samples → a 50 s video takes ~80 min.
 
 ## What our own channel data says (22 Dec 2026, first 9 Shorts, 7,360 views)
 
@@ -79,7 +126,7 @@ their own channel no more often than others (5x hits: 11.6% vs 13.2% overall; "s
 
 Rules from this, for every new video:
 1. **Average shot 1.2–2.0 s, none over 3 s.** 20 s = 11–15 shots. Reuse sets and characters with new camera angles.
-2. **First frame already shows the problem**, with a one-line caption ("When ...") that stays up the whole video.
+2. **First frame already shows the problem.** Text must explain it at once, but vary the text system (never "When ..." every day).
 3. **One situation everyone knows** (parents, grandparents, siblings, school, pets, food), then each family
    member reacts more absurdly than the last. Each cut = new face, new action or new object.
 4. **Big, extreme face close-ups** at every reaction, not only the neutral/shock set.
@@ -118,8 +165,7 @@ Other channels' retention curves are private: drop-off points in their videos ar
 5. **Check stills before rendering.** For every shot render 1–2 stills at `--res 270 --samples 4`,
    look at them (Read the png) and fix: faces visible and not blocked, characters not intersecting,
    camera not inside objects, the story beat readable without sound, brightness OK.
-6. **Render** `pipeline/render.sh <story>` in the background (~80 min for 50 s; two processes, one on
-   even and one on odd shots, are fine on 4 cores). While it runs,
+6. **Render** `pipeline/render.sh <story>` in the background (or `render_many.sh`). While it runs,
    check a few finished frames.
 7. **Compose** `compose.py <story>`. Check: duration, captions in sync, hook box visible, audio
    level (`ffmpeg -af volumedetect`). Extract 6 frames and look at them.
