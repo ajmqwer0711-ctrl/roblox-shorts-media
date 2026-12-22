@@ -374,6 +374,27 @@ Reading, all from very few videos, so nothing here is proof:
 
 ## Idea bank (cross off by adding to topics.md)
 
+**First ideas are everybody's ideas (searched 23 Dec 06:50 KST with `ideachk.py`).** A machine that sells what you lost: 40+ versions, most from this month.
+Mom's eyes in the back of her head: two hits (3.2M, 1.5M) and a row of copies at 1-25K. Mom packs two lunches, selling memories, grandpa forgets me: the same.
+What comes to mind in the first minute has come to everyone's mind. **Search before writing, and start from Korean material: that shelf is nearly empty.**
+
+Next stories, best first (own angle on public-domain Korean tales; nobody has them in block style yet):
+
+1. **The goblin who pays me back every night.** Hook: "I lent a goblin three dollars. He has paid me back every night for two years." In the old tale he
+   forgets that he has already paid and the man gets rich. Rounds: he comes with coins, then a chicken, a cart wheel, a cloud in a jar. One night breaks the
+   pattern: he does not come. Twist, ours: he never forgot. He counted every night. It was the only door on the mountain that opened for him.
+   Last line: "I told him he had already paid. He said: Oh. Then... see you tomorrow?" Game for the comments: "Who would you lend three dollars to?"
+   Search: no version of the tale found, a handful of tiny videos about dokkaebi in general.
+2. **The mouse who ate my fingernails.** Hook: "I came down to breakfast. I was already there." The family tests both boys with questions about Mom, and the
+   mouse wins: he has listened to her from under the floor for years, the boy never has. The orange cat from story 010 ends it. Last picture: the boy asks Mom
+   her favourite food; at night he leaves a rice cake at the mouse hole. Comments: "What is your mom's favourite food? Go ask her."
+   Search: only plain retellings with under 1.2K views; clone stories in general are crowded (up to 35K), so the folktale and the twist must carry it.
+3. **The tiger and the persimmon**, told by the tiger: "I was the scariest thing on this mountain. Then I heard about Persimmon." Comedy of errors with a cow
+   thief who rides him by mistake. Search: no English Short found. Uses the set and the tiger of story 010, so make it only if 010 does well.
+
+Older ideas (plain family moments; only with a strange premise, a countdown or a rule on top):
+
+
 - The new kid nobody sits with at lunch — the bully turns out to be lonely too
 - Poor kid's handmade gift laughed at — it saves the day later
 - Dad always too busy — the secret reason (second job to buy the gift)
