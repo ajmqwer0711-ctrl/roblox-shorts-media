@@ -104,10 +104,10 @@ def build(shot):
         set_day_town(); d = biscuit(); pf = puffs(12); a = mega(Char("Jog", (0.95, 0.75, 0.1), (0.2, 0.3, 0.6), 0.9, hair_boy, (0.1, 0.55, 0.9)))
         sheet = box("sheet", (1.1, 0.05, 0.9), (0, 0, 0), mat("sheet", (0.95, 0.25, 0.5), 0.9), bevel=0.02)
         def up(t):
-            x = -7 + 11 * t; d.place((x, 0.2, 0), -math.pi / 2 + math.pi); gallop(d, t); d.face("evil", t)
-            d.root.rotation_euler.z = math.pi / 2; j = max(0, t - 0.68); a.place((0.4 + 0.5 * j, 1.0, 0.7 * math.sin(math.pi * min(1, j / 0.6))), -0.5 + 22 * min(j, 0.6)); a.pose(armL=(0, -1.4 if j else 0, 0), armR=(0, 1.4 if j else 0, 0)); a.face("scream" if j else "happy", t)
+            x = -5.0 + 9.4 * t; d.place((x, 0.2, 0), -math.pi / 2 + math.pi); gallop(d, t); d.face("evil", t)
+            d.root.rotation_euler.z = math.pi / 2; j = max(0, t - 0.55); a.place((0.4 + 0.5 * j, 1.0, 0.7 * math.sin(math.pi * min(1, j / 0.6))), -0.5 + 22 * min(j, 0.6)); a.pose(armL=(0, -1.4 if j else 0, 0), armR=(0, 1.4 if j else 0, 0)); a.face("scream" if j else "happy", t)
             sheet.location = (0.4, 1.4, 2.9) if not j else (x - 0.9, 0.2, 1.45); sheet.rotation_euler = (0, 0, 0) if not j else (1.4, 0.2 * math.sin(t * 30), math.pi / 2); sheet.hide_render = not j
-            pf((x - 1.2, 0.2, 0.05), (t * 4) % 1, 0.9); cx = lerp(-3.2, 3.6, t / 1.4); cam((cx, -6.2, 1.3), (cx + 0.6, 0.4, 1.55), lens=29, fstop=11); kick(t, 0.68, 0.1)
+            pf((x - 1.2, 0.2, 0.05), (t * 4) % 1, 0.9); cx = lerp(-3.2, 3.6, t / 1.4); cam((cx, -6.2, 1.3), (cx + 0.6, 0.4, 1.55), lens=29, fstop=11); kick(t, 0.55, 0.1)
         S["up"] = up
     elif shot == 5:  # brick wall
         set_day_town(); d = biscuit(); r = random.Random(2); B = mat("brick", (0.72, 0.25, 0.17), 0.85); M = mat("mortar2", (0.85, 0.8, 0.74), 0.9); br = []
@@ -123,7 +123,7 @@ def build(shot):
             for o, x, z, vx, vy, vz, w in br:
                 sh_ = 0.02 * math.sin(t * 70 + x * 9) if t < 0.38 else 0
                 o.location = (x + vx * j + (x * 1.5) * j, 1.2 + vy * j + sh_, max(0.15, z + vz * j - 6 * j * j)); o.rotation_euler = (w * j, w * j * 0.6, 0)
-            d.place((0, 4.5 - 8.2 * t, 0.25 * math.sin(math.pi * min(1, t))), 0); gallop(d, t); d.face("evil", t); d.root.scale = (0.78,) * 3
+            d.place((0, 4.2 - 6.0 * t, 0.25 * math.sin(math.pi * min(1, t))), 0); gallop(d, t); d.face("evil", t); d.root.scale = (0.78,) * 3
             pf((0, 0.9, 0.6), j / 0.7, 1.7); cam((0.3, -5.2, 1.1), (0, 1.0, 1.55), lens=28, fstop=11); kick(t, 0.38, 0.2)
         S["up"] = up
     elif shot == 6:  # meanwhile: one slow chip

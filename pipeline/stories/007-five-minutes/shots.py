@@ -87,7 +87,7 @@ def build(shot):
             m.pose(armL=(-1.6, 0, -0.3), armR=(0, 0, 0), head=(-0.15, 0, 0)); m.face("happy" if t < 0.25 else "deadpan" if t > 1.1 else "stare", t, look=(0.6, 0.6))
             if not hi:  # mom turns: palm out, five minutes
                 a.place((-0.35, 0.85, 0), -0.35); a.pose(armL=(0, 0, 0), armR=(-1.75, 0, -0.1), head=(0.15, 0, -0.15))
-            cam((0.0, -4.7, 1.7), (-0.05, 0.6, 1.75), lens=29, fstop=9)
+            cam((-0.12, -5.1, 1.7), (-0.14, 0.6, 1.75), lens=29, fstop=9)
         S["up"] = up
     elif shot == 1:
         street("summer"); m = milo_m()

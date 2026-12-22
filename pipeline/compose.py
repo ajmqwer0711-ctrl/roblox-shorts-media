@@ -8,7 +8,7 @@ ROOT = os.path.abspath(sys.argv[1])
 os.chdir(ROOT)
 CFG = json.load(open("config.json"))
 FPS = 24
-DUR = CFG["dur"]
+DUR = [round(d * FPS) / FPS for d in CFG["dur"]]  # whole frames, so sound and text stay on the cuts
 STARTS = np.cumsum([0] + DUR[:-1]).tolist()
 TOTAL = sum(DUR)
 SR = 44100
@@ -375,6 +375,7 @@ if VOICE:
 
 # ---------- captions (ASS, word-by-word pop with yellow current word) ----------
 def ts(x):
+    x = math.floor(x * 100 + 1e-6) / 100  # round down: rounding up would show old text on the first frame of a new shot
     h = int(x // 3600); m = int(x % 3600 // 60); s = x % 60
     return f"{h}:{m:02d}:{s:05.2f}"
 
@@ -425,6 +426,8 @@ for i, wl in enumerate(words):
 if CFG.get("cards"):
     for st, en, style, txt in CFG["cards"]:
         pop = "{\\fscx125\\fscy125\\t(0,110,\\fscx100\\fscy100)}" if style == "Say" else "" if style == "Hud" else "{\\fad(180,180)\\fscx108\\fscy108\\t(0,160,\\fscx100\\fscy100)}"
+        if st < 0.01:
+            pop = ""  # text must be readable on the very first frame
         ev.append(f"Dialogue: 2,{ts(st)},{ts(en)},{style},,0,0,0,,{pop}{txt}")
 else:
     ev.append(f"Dialogue: 2,{ts(0)},{ts(3.2)},Hook,,0,0,0,,{{\\fad(0,250)}}" + CFG["hook_text"])
@@ -441,7 +444,8 @@ for s_ in range(len(DUR)):
         cur_ = {r_[0]: (r_[1], r_[2]) for r_ in rows[f_]} if f_ < len(rows) else {}
         for k_ in set(hold) | set(cur_):
             if k_ in hold and hold[k_][1] != cur_.get(k_):
-                a_, xy = hold.pop(k_)
+                a_, xy = hold.pop(k_); hw_ = len(k_) * 20 + 24
+                xy = (min(max(xy[0], hw_), 1080 - hw_), max(xy[1], 420) if CFG.get("premise") else xy[1])
                 ev.append(f"Dialogue: 1,{ts(STARTS[s_] + a_ / FPS)},{ts(STARTS[s_] + f_ / FPS)},Lab,,0,0,0,,{{\\an5\\pos({xy[0]},{xy[1]})}}{k_}")
             if k_ in cur_ and k_ not in hold:
                 hold[k_] = (f_, cur_[k_])

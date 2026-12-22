@@ -93,7 +93,7 @@ def build(shot):
         def up(t):
             fat(1.0); m.place((-0.45, 0.6, 0), 0.15); m.pose(armL=(0, -1.25, 0), armR=(0, 1.25, 0), head=(0, 0.05 * math.sin(t * 8), 0)); m.face("deadpan", t, look=(0.8, 0.1))
             r = ramp(t, 0.5, 0.68); g.place((1.15, 0.0, 0), -0.55)
-            g.pose(armL=(-1.3 * r, 0, 0.1), armR=(-1.3 * r, 0, 0.0), head=(0.05, 0.12 * math.sin(t * 6), 0)); ck.location = (0.72, -0.85, 0.1 + 1.0 * r)
+            g.pose(armL=(-1.3 * r, 0, 0.1), armR=(-1.3 * r, 0, 0.0), head=(0.05, 0.12 * math.sin(t * 6), 0)); ck.location = (0.72, -0.85, 0.1 + 1.0 * r); show(ck, t > 0.53)
             g.face("neutral" if t < 0.5 else "joy", t, look=(-0.6, 0))
             cam((0.25, -5.1, 1.95), (0.28, 0.3, 1.7), lens=30, fstop=9)
         S["up"] = up; S["labels"] = [("ME", m.head, 0.7), ("GRANDMA", g.head, 1.0)]
