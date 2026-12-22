@@ -67,7 +67,7 @@ def pluck(f, dur, vel=0.1):
 
 def section(mood, t0, t1):
     """Fill music[t0:t1] with one mood. Bars are counted on a global grid so sections join cleanly."""
-    bpm = {"sad": 72, "warm": 80, "tense": 60, "swell": 84, "funny": 132, "silence": 60, "chase": 164, "lounge": 112}[mood]
+    bpm = {"sad": 72, "warm": 80, "tense": 60, "swell": 84, "funny": 132, "silence": 60, "chase": 164, "lounge": 112, "party": 124, "partydoor": 124}[mood]
     beat = 60 / bpm
     bar = 4 * beat
     prog = SAD if mood in ("sad", "tense", "chase") else HAPPY
@@ -85,6 +85,22 @@ def section(mood, t0, t1):
                     add(seg, pluck(note_hz(n + 12), 0.16, 0.07), t + (b + 0.5) * beat)
             for off, i in ((0, 0), (0.5, 1), (1, 2), (2, 1), (2.5, 2), (3.25, 0)):
                 add(seg, pluck(note_hz(ch[(i + ci) % 3] + 24), 0.25, 0.12), t + off * beat)
+            t += bar; ci += 1
+            continue
+        if mood in ("party", "partydoor"):  # house-party disco: kick, clap, off-beat bass, chord stabs, a hook
+            for b in range(4):
+                u = np.arange(int(0.2 * SR)) / SR
+                add(seg, 0.5 * np.sin(2 * np.pi * (52 * u + 5 * (1 - np.exp(-u * 40)))) * np.exp(-u * 16), t + b * beat)
+                add(seg, pluck(note_hz(ch[0] - 24 + (12 if b % 2 else 0)), 0.3, 0.3), t + (b + 0.5) * beat)
+                h = np.random.default_rng(b).standard_normal(int(0.05 * SR)); h = np.diff(h, prepend=0) * np.exp(-np.arange(len(h)) / (0.012 * SR))
+                add(seg, 0.035 * h, t + (b + 0.5) * beat)
+                if b % 2:
+                    c_ = np.random.default_rng(9).standard_normal(int(0.14 * SR)) * np.exp(-np.arange(int(0.14 * SR)) / (0.03 * SR)); add(seg, 0.07 * c_, t + b * beat)
+            for off in (0, 0.75, 1.5, 2.75, 3.25):
+                for n in ch:
+                    add(seg, pluck(note_hz(n + 12), 0.22, 0.09), t + off * beat)
+            for off, i in ((0, 2), (0.5, 1), (1.25, 2), (2, 0), (2.5, 1), (3, 2), (3.5, 1)):
+                add(seg, bell(note_hz(ch[(i + ci) % 3] + 24), 0.35, 0.09), t + off * beat)
             t += bar; ci += 1
             continue
         if mood == "chase":  # galloping minor pizzicato with a running lead
@@ -126,6 +142,8 @@ def section(mood, t0, t1):
             if mood == "swell":
                 add(seg, pad(note_hz(ch[0]), bar + 0.4, 0.04), t)
         t += bar; ci += 1
+    if mood == "partydoor":  # the same party heard through a closed door
+        k = np.hanning(260); seg = 0.8 * np.convolve(seg, k / k.sum(), mode="same")
     n = int((t1 - t0) * SR)
     x = seg[:n]
     xf = int(0.35 * SR)
@@ -424,7 +442,7 @@ for i, wl in enumerate(words):
                 txt.append("{\\c&H00E1FF&}" + word + "{\\c&HFFFFFF&}" if k == wi else word)
             pop = "{\\fscx115\\fscy115\\t(0,90,\\fscx100\\fscy100)}" if wi == 0 else ""
             ev.append(f"Dialogue: 1,{ts(st)},{ts(en)},Cap,,0,0,0,,{{\\pos(540,{CAP_Y})}}{pop}{' '.join(txt)}")
-if CFG.get("cards"):
+if "cards" in CFG:  # may be empty: the words can be 3D objects in the scene
     for st, en, style, txt in CFG["cards"]:
         pop = "{\\fscx125\\fscy125\\t(0,110,\\fscx100\\fscy100)}" if style in ("Say", "Bub") else "" if style == "Hud" else "{\\fad(180,180)\\fscx108\\fscy108\\t(0,160,\\fscx100\\fscy100)}"
         if st < 0.01:

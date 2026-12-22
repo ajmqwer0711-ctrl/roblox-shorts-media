@@ -60,7 +60,8 @@ days; **from 1 Feb 2027 new applicants need 20M**. Fan funding: 500 subscribers 
 
 On-screen systems used so far, so the next one can be different: LIES counter (004), premise line + name labels
 + comic sunburst (005), cross-cut chase + live distance counter (006), locked camera time-lapse + waiting
-clock (007).
+clock (007). White speech bubbles with what Dad says (008); solid 3D words and batteries inside the scene,
+no overlay text (009). Music moods used: funny (004, 005, 008), chase (006), lounge (007), party (009).
 
 ## Tools for fast comedy
 
