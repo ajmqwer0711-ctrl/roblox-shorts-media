@@ -111,7 +111,7 @@ What they share, and what to do:
 
 ## What works across Roblox Shorts now (22 Dec 2026: 574 channels, 22.5K Shorts read from public listings)
 
-**The strongest format is wordless family comedy.** These channels do not have one lucky hit; almost every
+**One strong format is wordless family comedy** (but see the 23 Dec study below: it is weak on small channels). These channels do not have one lucky hit; almost every
 Short passes 1M: YourNoobDude (median 8.6M, 48 of 48 over 1M), Zeeflay (6.7M, 43/48), HawksRBX (3.4M, 45/48).
 A small channel can break out with it too: rod9_tv (median 25K) got 23.8M in 6 days with a 16 s
 "When mom saved me". The title word is not the trick: across 311 Roblox channels "When..." titles beat
@@ -176,6 +176,34 @@ Fresh premises from this (own ideas, not in topics.md yet):
   dog is the only charger. Hidden detail: one relative has been at 0% since the first shot.
 - **The runaway sled** (rescue, 16 s): "She Always Annoyed Him... Until The Sled Didn't Stop". A sister uses something silly set up in shot 1.
 
+## Study session, 23 Dec 2026 (narrated story Shorts; the owner sent one and asked for more study)
+
+Sources: the Short the owner sent (178 s, 3.56M views in 2.3 days, about 6x that channel's median), 18 fast-growing channels, 21 hits
+opened one by one, 40 Shorts searches, 521 channel listings. Correlations, not proof. **This corrects the older rules above:** "no
+narrator", "14-26 s" and "family comedy first" describe one kind of hit, not the only one.
+
+1. **What is growing now is the narrated 2-3 minute story.** Every one of the 12 current big hits checked (2M-23.6M views) is 128-178 s with a
+   first-person narrator. The 9 hits from small channels (300 to 50K subscribers) run 82-180 s.
+2. **Family topics are below average** in both samples: 0.5% of family Shorts on small channels passed 50K views (all topics: 2.6%), 1.8%
+   against 5.6% in the other sample. Fantasy/power titles look better (4.5%), but only in the sample found by fantasy searches.
+3. **Same idea, very different results.** Twelve channels made "we live on a giant clock". Ten of them landed at 0.2-2.6x their own usual
+   views (1K for tiny channels, 2.27M for one with 206K subscribers). One got 13.5x (33.7K subscribers, 493K views), and its story is the most
+   complete: an unfair rule, a promise to a loved one, twelve counted beats with a new discovery on each, an early clue explained at the
+   end, a villain who changes. **The idea alone does not do it; the story does.**
+4. **How the best ones are written:** (a) sentence one is an impossible picture plus a rule, and today's problem comes within ~8 s; (b) very short
+   present-tense sentences from a kid; (c) funny, logical details about life in that world; (d) clues planted openly and explained late;
+   (e) one loved person and a phrase that returns; (f) a countdown or repeated test; (g) a false win, then a twist in the last 15-20 s;
+   (h) the last line opens something or lands the feeling, never "subscribe". Captions: 1-3 bold words, the spoken word in colour.
+5. **The comments argue with the logic** ("just swim around it", 3.3K likes), quote the repeated phrase and answer a question about themselves.
+6. **"In this town / world ..." is flooded.** For each idea tried on 23 Dec (giant clock, hook from the sky, lost and found, pop-up book, avatar
+   waiting for its player) there were 5-20 near-copies, most of them days old and most around 1K views. So: **run
+   `ideachk.py` on every idea before building it**, and drop it when the picture or the twist is already there.
+7. **No guarantee for a small channel:** 8% of story channels with 5-20 videos have one Short over 100K views; the typical one gets 1-2K.
+8. **Gap found:** old Korean tales told in this style. The English versions found are slideshows with under 100 views and one with 1.1K, so supply is low;
+   whether people want them is untested. They are public domain, tested by centuries of telling, and the owner is Korean. First test: story 010.
+
+Format to test (story 010): 90-120 s, first person, free narration, 40+ shots, planted clues, own version of an old tale.
+
 ## Scoreboard: do the lessons hold on our own channel?
 
 Update this at every daily run, before picking topics. Windsor `get_data` (connector `youtube`): `video_view_count` and
@@ -197,7 +225,8 @@ Reading, all from very few videos, so nothing here is proof:
 - **Round 2 is unproven.** A view counts from the first frame, so 7 views means the video was hardly shown, not that people
   rejected it. It was also the fourth upload made public that day, at 21:07 KST. The cut-speed rule comes from only two Shorts
   measured shot by shot; measure more. Next tests: 006 on 24 Dec, 007 on 25 Dec.
-- **Round 3** (hidden detail, question about the viewer's own life, third-person title) is untested. First test: 008 on 23 Dec.
+- **Round 3** (hidden detail, question about the viewer's own life, third-person title) is untested. First test: 008, public since 23 Dec 04:56 KST.
+- **Round 4** (narrated 90-120 s story) is untested. First test: 010, once the owner approves it.
 - Until then keep one emotional story among each day's candidates.
 - **From about 25-26 Dec** the retention of the 22 Dec videos is readable: note where viewers leave, compare the four, and change
   or drop the rules that did not hold. Tell the owner in plain Korean.
@@ -206,7 +235,7 @@ Reading, all from very few videos, so nothing here is proof:
 
 1. **Setup**: see README "Setup" (venv in the repo root, `BPY_PYTHON`). `apt-get install -y` the
    fonts if `fc-list | grep -i "Inter"` finds nothing.
-2. **Pick a topic.** Optionally check what is working right now (TubeLab free tools:
+2. **Pick a topic.** Check every idea with `python3 pipeline/ideachk.py "<query>" ...` first (see the 23 Dec study). Optionally check what is working right now (TubeLab free tools:
    `get_channel_videos` for story channels such as `@NoobRobloxStory`; rank by views ÷ channel
    median). Then pick a premise from the idea bank below, or a new one, that is not in `topics.md`.
    Public search listings also work: `yt-dlp --proxy "$HTTPS_PROXY" --flat-playlist -J "ytsearch50:<query>"`
