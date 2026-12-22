@@ -228,10 +228,12 @@ Six out of six against none out of fifteen. Other channels get a few more tests 
 - @roboloxtales (first public video 17 Dec, 258 subscribers): first three uploads of 17 Dec 29.8K / 5.6K / 1.5K, the next twelve that day 12-49, still so five
   days later. One upload on 18 Dec: 21.5K. Four on 19 Dec: 10.8K / 10.5K / 25.4K / 1.2K. One on 20 Dec: 17.0K. Two on 22 Dec: 9.1K and 4.3K within hours.
 - @BloxTales.officially (48 Shorts of 20-29 s in two days, one every 15 minutes): ten in a row got 700-3,500, the other 38 got 0-15.
+- PenzyBlox (37 subscribers): nine uploads on 15 Dec, the first four 1.2K / 1.2K / 0.6K / 1.4K, the next five 6 / 6 / 18 / 3 / 7, still so a week later.
+  Two uploads on 16 Dec: 1.1K / 1.1K. One on 17 Dec: 0.8K.
 - Ours on 22 Dec: 1.3K / 2.1K / 1.0K, then 7 and 0.
 
-**So: one upload a day, never two strong ones on one day, always at least 12 h after the last one.** It is a pattern on four channels, not a rule YouTube has
-published. If a video of ours stays under about 60 views for two days because it was a late upload, offer the owner to set it private and
+**So: one upload a day, never two strong ones on one day, always at least 12 h after the last one.** It is a pattern on five channels, not a rule YouTube has
+published; how many uploads a day get the test differs (1, 3, 3, 4, 10; ours 3 so far). If a video of ours stays under about 60 views for two days because it was a late upload, offer the owner to set it private and
 publish it again as the only upload of a day.
 
 **3. Narrated 70-110 s stories work on tiny channels.** @roboloxtales uses our method (3D block people, free models, a synthetic narrator). Its tested stories:
