@@ -1,0 +1,237 @@
+{
+ "title_slug": "stray-puppy-part2",
+ "voice": null,
+ "dur": [
+  5.5,
+  6.0,
+  6.5,
+  5.0,
+  6.0,
+  6.0,
+  8.0,
+  8.5
+ ],
+ "music": [
+  [
+   "tense",
+   0
+  ],
+  [
+   "sad",
+   1
+  ],
+  [
+   "sad",
+   2
+  ],
+  [
+   "tense",
+   3
+  ],
+  [
+   "tense",
+   4
+  ],
+  [
+   "tense",
+   5
+  ],
+  [
+   "swell",
+   6
+  ],
+  [
+   "warm",
+   7
+  ]
+ ],
+ "rain_shots": [
+  0,
+  1
+ ],
+ "wind_shots": [
+  3,
+  4,
+  5,
+  6
+ ],
+ "sfx": [
+  [
+   "thunder",
+   0.3
+  ],
+  [
+   "whimper",
+   2.0
+  ],
+  [
+   "thunder",
+   4.35
+  ],
+  [
+   "whimper",
+   6.2
+  ],
+  [
+   "whimper",
+   8.0
+  ],
+  [
+   "whimper",
+   13.0
+  ],
+  [
+   "bark",
+   19.2
+  ],
+  [
+   "bark",
+   19.6
+  ],
+  [
+   "boom",
+   26.6
+  ],
+  [
+   "heartbeat",
+   27.0,
+   7.5
+  ],
+  [
+   "boom",
+   36.5
+  ],
+  [
+   "chime",
+   39.0
+  ],
+  [
+   "yip",
+   45.4
+  ],
+  [
+   "yip",
+   45.9
+  ],
+  [
+   "boom",
+   47.7
+  ]
+ ],
+ "cards": [
+  [
+   0.15,
+   2.7,
+   "Hook",
+   "{\\fs66}THIS IS WHO TOOK HIM..."
+  ],
+  [
+   2.8,
+   5.4,
+   "Hook",
+   "{\\fs66}HE CAME AT NIGHT"
+  ],
+  [
+   5.8,
+   8.4,
+   "Card",
+   "The puppy cried\\Nfor Leo all night."
+  ],
+  [
+   8.6,
+   11.3,
+   "Card",
+   "But nobody came."
+  ],
+  [
+   11.8,
+   14.7,
+   "Card",
+   "He waited for Leo\\Nevery single day."
+  ],
+  [
+   15.0,
+   17.8,
+   "Card",
+   "Months passed.\\NHe never forgot him."
+  ],
+  [
+   18.1,
+   19.7,
+   "Card",
+   "Then he smelled him..."
+  ],
+  [
+   19.8,
+   22.8,
+   "Card",
+   "...and he {\\c&H00E1FF&}ESCAPED{\\c&HFFFFFF&}"
+  ],
+  [
+   23.3,
+   26.4,
+   "Card",
+   "He finally found Leo.\\NBut..."
+  ],
+  [
+   26.6,
+   28.9,
+   "Card",
+   "{\\c&H2B2BFF&}HE{\\c&HFFFFFF&} found them too."
+  ],
+  [
+   29.3,
+   31.9,
+   "Card",
+   "\"Don't take him again!\""
+  ],
+  [
+   32.1,
+   34.8,
+   "Card",
+   "\"He's all I have!\""
+  ],
+  [
+   36.6,
+   38.7,
+   "Card",
+   "But the man\\Nstarted to {\\c&H00E1FF&}CRY{\\c&HFFFFFF&}"
+  ],
+  [
+   39.0,
+   40.9,
+   "Card",
+   "That night,\\Nthe puppy was freezing."
+  ],
+  [
+   41.0,
+   42.9,
+   "Card",
+   "He didn't steal him.\\NHe {\\c&H00E1FF&}SAVED{\\c&HFFFFFF&} him."
+  ],
+  [
+   43.3,
+   45.2,
+   "Card",
+   "So Leo shared his\\Nsandwich again."
+  ],
+  [
+   45.4,
+   47.5,
+   "Card",
+   "This time,\\Nthey had a home."
+  ],
+  [
+   47.7,
+   49.3,
+   "Card",
+   "Then he saw the photo..."
+  ],
+  [
+   49.4,
+   51.5,
+   "End",
+   "{\\fs70}PART 3:\\NWHY IS MOM IN IT?!\\N{\\fs56\\c&HFFFFFF&}FOLLOW FOR PART 3"
+  ]
+ ]
+}

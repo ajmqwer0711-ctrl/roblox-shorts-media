@@ -12,10 +12,10 @@ publish. Times are Korea time (Asia/Seoul, KST).
    listed. Vary the setting, the characters, the twist and the ending (not always rain, not always
    "forgive them?"). YouTube removes channels for repetitive, mass-produced content: each day must
    be clearly its own story.
-3. **No publish without the owner's yes.** Upload as **private**. Show file, title, description,
+3. **No publish without the owner's yes.** Prepare a draft (or a private upload). Show file, title, description,
    tags, privacy and the planned publish time in KST, then wait. Only after the owner replies
-   with approval (e.g. "올려", "ok", "go"): if it is before 08:00 KST, schedule `publish_at` for
-   08:00 KST today; otherwise make it public now. Talk to the owner in Korean.
+   with approval (e.g. "올려", "ok", "go") publish: scheduled for 08:00 KST today if it is earlier
+   than that, otherwise public now. Talk to the owner in Korean.
 4. Not made for kids (`made_for_kids: false`). No personal information anywhere.
 5. Commit and push straight to `main`. End commit messages with the attribution lines your
    session gives you. Never put a model name in the repo.
@@ -69,7 +69,8 @@ Render budget: ~4 s/frame at 540 px / 6 samples → a 50 s video takes ~80 min.
 5. **Check stills before rendering.** For every shot render 1–2 stills at `--res 270 --samples 4`,
    look at them (Read the png) and fix: faces visible and not blocked, characters not intersecting,
    camera not inside objects, the story beat readable without sound, brightness OK.
-6. **Render** `pipeline/render.sh <story>` in the background (~85 min for 30 s). While it runs,
+6. **Render** `pipeline/render.sh <story>` in the background (~80 min for 50 s; two processes, one on
+   even and one on odd shots, are fine on 4 cores). While it runs,
    check a few finished frames.
 7. **Compose** `compose.py <story>`. Check: duration, captions in sync, hook box visible, audio
    level (`ffmpeg -af volumedetect`). Extract 6 frames and look at them.
@@ -77,10 +78,13 @@ Render budget: ~4 s/frame at 540 px / 6 samples → a 50 s video takes ~80 min.
    `topics.md`, commit, push to `main`. URL:
    `https://raw.githubusercontent.com/ajmqwer0711-ctrl/roblox-shorts-media/main/videos/<file>`.
    Check it answers 200 with `curl -sI`.
-9. **Upload private** with Windsor `youtube_upload_video` (connector youtube, the WONDERLOOPBOX
-   account), using `meta.json`, `privacy_status: private`, `made_for_kids: false`.
+9. **Prepare the upload with vidIQ** (free, 3 YouTube uploads a day, resets 17:00 KST; Windsor's free
+   plan allows only 1): `vidiq_video_upload` with the raw URL → `vidiq_social_account_list`
+   (platform YOUTUBE, @wonderloopbox) → `vidiq_social_post_draft_create` from `meta.json`
+   (categoryId 1, `privacyStatus: public`, `publishAt` 08:00 KST today). A draft publishes nothing.
+   If vidIQ is not available, use Windsor `youtube_upload_video` as private instead.
 10. **Ask the owner** (push notification, then the summary in Korean): video link, title,
-    description, tags, "비공개로 올려 뒀어요. 08:00 KST에 공개할까요?". Wait for the answer and
+    description, tags, "08:00 KST에 공개할까요?". Wait for the answer and
     follow rule 3. If they ask for changes, make them first.
 
 ## Title / description / tags

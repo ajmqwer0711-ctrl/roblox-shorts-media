@@ -858,18 +858,45 @@ def make_oldman():
     c.old = [box("oh_back", (1.04, 0.3, 0.5), (0, 0.33, 0.12), GREY, h, bevel=0.1),
              box("oh_l", (0.1, 0.5, 0.35), (0.5, 0.05, 0.1), GREY, h, bevel=0.04),
              box("oh_r", (0.1, 0.5, 0.35), (-0.5, 0.05, 0.1), GREY, h, bevel=0.04)]
-    box("beard", (0.8, 0.16, 0.24), (0, -0.4, -0.38), GREY, h, bevel=0.07)
+    face = [box("beard", (0.8, 0.16, 0.24), (0, -0.4, -0.38), GREY, h, bevel=0.07)]
     for x in (0.12, -0.12):
         m = box("stache", (0.24, 0.08, 0.08), (x, -0.47, -0.1), GREY, h, bevel=0.03)
         m.rotation_euler = (0, 0.3 if x > 0 else -0.3, 0)
+        face.append(m)
     for b in c.brows:
         b.data.materials[0] = GREY
+    SHADE = mat("shade", (0.004, 0.004, 0.006), 1.0, spec=0.0)
+    GLOW = mat("eyeglow", (0.9, 0.95, 1.0), 0.4, emit=2.2)
+    c.hooded = True
+    base_expr = c.expr
+
+    def expr(kind, t):
+        """While the hood is up the face is a black shadow with two pale eyes."""
+        base_expr(kind, t)
+        if c.hooded:
+            for o in list(c.mouths.values()) + c.blush + c.tears + c.brows:
+                o.hide_render = True
+            for e in c.eyes:
+                e.scale = (0.085, 0.03, 0.05 * (0.15 if (t * 0.4) % 1 < 0.04 else 1))
+        else:
+            for b in c.brows:
+                b.hide_render = False
+    c.expr = expr
 
     def set_hood(on):
         for o in c.hood:
             o.hide_render = not on
         for o in c.old:
             o.hide_render = on
+        for o in face:
+            o.hide_render = on
+        c.hooded = on
+        h.data.materials[0] = SHADE if on else SKIN
+        for e in c.eyes:
+            e.data.materials[0] = GLOW if on else BLACK
+            for ch in e.children:
+                ch.hide_render = on
+        c.expr("neutral", 0)
     c.set_hood = set_hood
     set_hood(True)
     return c
@@ -918,7 +945,7 @@ def van(name="van", col=(0.09, 0.1, 0.12)):
         for y in (0.7, L - 0.7):
             cyl("v_wheel", 0.42, 0.3, (x, y, 0.42), D, e, rot=(0, math.pi / 2, 0))
     ld = bpy.data.lights.new("v_in", "POINT")
-    ld.energy = 45; ld.color = (1, 0.8, 0.55); ld.shadow_soft_size = 0.3
+    ld.energy = 95; ld.color = (1, 0.8, 0.55); ld.shadow_soft_size = 0.3
     lo = bpy.data.objects.new("v_in", ld); lo.location = (0.3, 0.35, 2.5)
     link(lo, e)
     return e

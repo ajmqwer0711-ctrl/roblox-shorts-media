@@ -58,7 +58,7 @@ def build(shot):
         blanket("blk", (-0.55, 2.55, 0.3))
         pup = Dog("Pup", 0.42); pup.add_scarf()
         man = make_oldman()
-        lan = lantern("lan", man.sh["R"], (0, -0.15, -1.15), energy=110)
+        lan = lantern("lan", man.sh["L"], (0, -0.15, -1.15), energy=130)
         bpy.ops.object.light_add(type="AREA", location=(-3, -4, 7))
         bolt = bpy.context.object; bolt.data.size = 3; bolt.data.color = (0.75, 0.85, 1.0); look_at(bolt, (0.3, 2, 1))
 
@@ -69,9 +69,9 @@ def build(shot):
             bend = ramp(t, 2.7, 4.2)
             if k < 0.99:
                 man.walk(t, 0.55, head=(0.15, 0, 0))
-                man.sh["R"].rotation_euler = (-0.55, 0, 0)
+                man.sh["L"].rotation_euler = (-0.75, 0, 0.1)
             else:
-                man.pose(armL=(-1.5 * bend, 0, 0.1), armR=(-0.55 - 0.3 * bend, 0, 0), head=(0.2 + 0.1 * bend, 0, 0),
+                man.pose(armL=(-0.75 - 0.35 * bend, 0, 0.1), armR=(-1.25 * bend, 0, 0), head=(0.2 + 0.1 * bend, 0, 0),
                          body_rot=(0.3 * bend, 0, 0))
             man.expr("neutral", t)
             pup.place((-0.45, 2.3 + 0.2 * bend, 0.27), 0.3)
@@ -80,7 +80,7 @@ def build(shot):
             fl = max(math.exp(-abs(t - 0.35) * 9), 0.8 * math.exp(-abs(t - 0.6) * 14), math.exp(-abs(t - 4.4) * 9))
             bolt.data.energy = 5200 * fl if fl > 0.02 else 0
             k2 = smooth(t / DUR[0])
-            cam(vlerp((-1.0, -3.4, 1.35), (-0.9, -2.2, 1.15), k2), (0.25, 2.0, 1.25), lens=26, fstop=3.2, focus=(0.0, 2.0, 1.0))
+            cam(vlerp((-1.0, -3.4, 1.35), (-0.85, -1.6, 1.1), k2), vlerp((0.25, 2.0, 1.25), (0.1, 2.0, 1.15), k2), lens=26, fstop=3.2, focus=(0.0, 2.0, 1.0))
         S["up"] = up
 
     elif shot == 1:  # the van drives away, the puppy cries at the rear window
@@ -132,7 +132,7 @@ def build(shot):
                 pup.pose(t, head=(-0.1, 0.05 * math.sin(t * 1.5), 0.15 * math.sin(t * 0.9)), shiver=0.4)
             man.expr("neutral", t); man.idle(t, 0.4, head=(0.25, 0, 0.1))
             k = smooth(t / DUR[2])
-            cam(vlerp((0.5, -4.6, 1.7), (0.25, -3.5, 1.35), k), (0, 1.2, 1.05), lens=30, fstop=3.0, focus=(0, 0.8, 0.8))
+            cam(vlerp((0.5, -4.6, 1.7), (0.25, -3.5, 2.0), k), (0, 1.2, 1.1), lens=30, fstop=3.0, focus=(0, 0.8, 0.8))
         S["up"] = up
 
     elif shot == 3:  # one winter night he catches the boy's scent, escapes and runs through the storm
@@ -147,9 +147,9 @@ def build(shot):
             if t < 1.7:
                 dog.place((0, 1.0, 0), 0.45)
                 dog.mood("neutral", t)
-                dog.pose(t, wag=0.0, head=(-0.35 - 0.06 * math.sin(t * 16), 0, 0.25 * math.sin(t * 2.2)))
+                dog.pose(t, wag=0.0, head=(-0.12 - 0.07 * math.sin(t * 16), 0, 0.2 * math.sin(t * 2.2)))
                 man.place((40, 40, 0), 0)
-                cam((0.9, -1.9, 1.0), (0.05, 0.6, 1.45), lens=32, fstop=2.2, focus=(0.2, 0.1, 1.4))
+                cam((0.95, -2.4, 1.65), (0.1, 0.6, 1.4), lens=32, fstop=2.2, focus=(0.2, 0.1, 1.4))
             else:
                 u = t - 1.7
                 x = -5.0 + 3.1 * u
@@ -158,7 +158,7 @@ def build(shot):
                 g = math.sin(u * 17)
                 dog.pose(t, wag=0.0, head=(0.0, 0, -0.25), legs=(0.8 * g, 0.8 * g + 0.15, -0.8 * g, -0.8 * g + 0.15),
                          body_z=0.12 + 0.13 * abs(math.cos(u * 17)), body_rot=(0.1 * math.sin(u * 17 + 1), 0, 0))
-                man.place((x - 3.0, 6.5, 0), 1.2)
+                man.place((x - 3.6, 6.5, 0), 1.2)
                 man.walk(t, 1.1); man.sh["R"].rotation_euler = (-1.5, 0, 0)
                 cam((x + 1.5, -4.0, 1.25), (x - 0.15, 1.2, 1.25), lens=32, fstop=2.8, focus=(x, 0.8, 1.0))
         S["up"] = up
@@ -174,7 +174,7 @@ def build(shot):
         def up(t):
             precip_update(P, t, drift=-0.3)
             k = ramp(t, 0.0, 4.4)
-            man.place((lerp(1.6, 0.1, k), lerp(12.0, 3.3, k), 0), lerp(-0.15, 0.0, k))
+            man.place((lerp(-1.4, -0.35, k), lerp(12.0, 3.1, k), 0), lerp(0.12, 0.0, k))
             if k < 0.995:
                 man.walk(t, 0.5, head=(0.15, 0, 0))
             else:
@@ -211,7 +211,7 @@ def build(shot):
                 leo.pose(armL=(0, -1.35 * k, 0), armR=(0, 1.35 * k, 0), head=(-0.28 + sob, 0, 0.05 * math.sin(t * 5)), legL=(0.12, 0, 0), legR=(-0.12, 0, 0),
                          body_z=abs(sob) * 0.5)
                 leo.expr("cry", t)
-                dog.place((-1.3, 1.9, 0), 0.75)
+                dog.place((-1.45, 1.6, 0), 0.75)
                 dog.mood("sad", t); dog.pose(t, head=(0.1, 0, 0.1), shiver=0.5)
                 step = ramp(t, 2.6, 3.6)
                 man.place((lerp(1.55, 1.2, step), 0.75, 0), -0.95)
@@ -221,7 +221,7 @@ def build(shot):
                     man.idle(t, 0.4, head=(0.25, 0, 0))
                 man.expr("neutral", t)
                 k2 = smooth(t / DUR[5])
-                cam(vlerp((0.1, -5.0, 1.05), (-0.1, -3.9, 1.0), k2), (0.05, 0.8, 1.5), lens=30, fstop=4.0, focus=(-0.4, 0.3, 1.3))
+                cam(vlerp((0.1, -5.8, 1.05), (0.0, -4.7, 1.0), k2), (0.05, 0.8, 1.5), lens=30, fstop=4.0, focus=(-0.4, 0.3, 1.3))
         else:
             def up(t):
                 precip_update(P, t, drift=-0.4)
@@ -240,10 +240,10 @@ def build(shot):
                     low = ramp(t, 2.2, 3.2)
                     leo.pose(armL=(0, -1.35 * (1 - low), 0), armR=(0, 1.35 * (1 - low), 0), head=(-0.2 + 0.2 * low, 0, 0))
                     leo.expr("cry" if t < 1.5 else "shock", t)
-                    dog.place((-1.3, 1.9, 0), 0.75)
+                    dog.place((-1.45, 1.6, 0), 0.75)
                     dog.mood("neutral" if t > 1.5 else "sad", t); dog.pose(t, head=(0, 0, 0.1))
                     show(po, False)
-                    cam(vlerp((-0.1, -3.9, 1.0), (0.1, -3.5, 1.0), smooth(t / 3.9)), (0.2, 0.7, 1.4), lens=30, fstop=4.0, focus=(0.6, 0.5, 1.4))
+                    cam(vlerp((0.0, -4.7, 1.0), (0.25, -3.9, 1.0), smooth(t / 3.9)), (0.25, 0.7, 1.4), lens=30, fstop=4.0, focus=(0.6, 0.5, 1.4))
                 else:
                     u = t - 3.9
                     man.place((0.25, 1.1, 0), -0.05)
@@ -253,12 +253,12 @@ def build(shot):
                     show(po, True)
                     po.location = (0.25, 0.0, lerp(0.55, 0.78, ramp(u, 0.0, 0.5)))
                     po.rotation_euler = (-0.12, 0, 0.02 * math.sin(t * 2))
-                    leo.place((-1.35, 0.0, 0), 2.25)
+                    leo.place((-1.2, -0.1, 0), 2.1)
                     leo.pose(head=(0.12, 0, 0)); leo.expr("shock", t)
-                    dog.place((1.75, 1.5, 0), -0.75)
+                    dog.place((1.6, 0.9, 0), -0.55)
                     dog.mood("happy", t); dog.pose(t, wag=0.9, head=(0.1, 0, -0.1))
-                    lan.location = (1.0, -0.45, 0.24)
-                    cam(vlerp((0.2, -4.4, 1.35), (0.22, -3.2, 1.2), smooth(u / 4.1)), (0.2, 0.6, 1.12), lens=32, fstop=5.0, focus=(0.25, 0.1, 1.0))
+                    lan.location = (1.2, -0.5, 0.24)
+                    cam(vlerp((0.2, -5.9, 1.45), (0.22, -4.3, 1.3), smooth(u / 4.1)), (0.2, 0.6, 1.15), lens=32, fstop=5.0, focus=(0.25, 0.1, 1.0))
         S["up"] = up
 
     elif shot == 7:  # warm home, half a sandwich again... and a photo on the mantel
@@ -299,7 +299,7 @@ def build(shot):
                 man.expr("happy", t)
                 cam(vlerp((0.1, -4.6, 1.7), (0.1, -3.8, 1.55), smooth(t / 4.7)), (0.1, 1.6, 1.25), lens=30, fstop=4.0, focus=(0, 1.1, 1.0))
             elif t < 6.4:  # the photo
-                show(man.root, False); man.place((30, 30, 0), 0)
+                man.place((30, 30, 0), 0)
                 leo.place((-20, 1, 0), 0); dog.place((-20, 4, 0), 0)
                 u = (t - 4.7) / 1.7
                 cam(vlerp((0.35, 0.3, 2.5), (0.55, 1.6, 2.75), smooth(u)), (0.62, 3.2, 2.8), lens=38, fstop=4.0, focus=(0.62, 3.2, 2.82))
@@ -309,7 +309,7 @@ def build(shot):
                 leo.pose(armL=(-0.3, 0, 0.1), armR=(-0.3, 0, -0.1), head=(-0.05, 0, 0.03 * math.sin(t * 3)))
                 leo.expr("shock", t)
                 show(half_b, False); show(dogs, False)
-                dog.place((-20, 4, 0), 0)
+                dog.place((-20, 4, 0), 0); man.place((30, 30, 0), 0)
                 cam(vlerp((0.1, -1.5, 2.15), (0.0, -0.75, 2.2), smooth(u)), (0.12, 2.2, 2.35), lens=32, fstop=6.0, focus=(-0.3, 1.5, 2.2))
         S["up"] = up
     return S

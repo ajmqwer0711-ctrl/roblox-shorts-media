@@ -189,7 +189,20 @@ def sfx(kind, dur=1.0):
                 th = amp * np.sin(2 * np.pi * (55 - 60 * t) * t) * np.exp(-t * 28)
                 add(out, th * 0.9, k * 0.9 + off)
         return out
-    t = np.arange(int({"yip": 0.16, "whimper": 0.7, "chime": 2.5}[kind] * SR)) / SR
+    t = np.arange(int({"yip": 0.16, "whimper": 0.7, "chime": 2.5, "thunder": 2.6, "boom": 1.6, "bark": 0.2}[kind] * SR)) / SR
+    if kind == "thunder":  # low rumble: heavily smoothed noise with a sharp start
+        nz = np.random.default_rng(int(3)).standard_normal(len(t))
+        lo = np.convolve(nz, np.hanning(260) / 40, mode="same")
+        mid = np.convolve(nz, np.hanning(40) / 14, mode="same")
+        lo /= np.abs(lo).max(); mid /= np.abs(mid).max()
+        return (0.55 * lo * np.exp(-t * 1.5) + 0.3 * mid * np.exp(-t * 7)) * (1 - np.exp(-t * 90))
+    if kind == "boom":  # soft cinematic hit
+        return 0.6 * np.sin(2 * np.pi * (48 * t + 9 * (1 - np.exp(-t * 9)))) * np.exp(-t * 3.2) * (1 - np.exp(-t * 200))
+    if kind == "bark":
+        f = 520 - 1100 * t
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        env = np.sin(np.pi * t / t[-1]) ** 0.5
+        return 0.3 * env * np.tanh(2.5 * (np.sin(ph) + 0.6 * np.sin(2 * ph) + 0.4 * np.sin(3 * ph)))
     if kind == "yip":
         f = 950 + 2600 * t
         ph = 2 * np.pi * np.cumsum(f) / SR
