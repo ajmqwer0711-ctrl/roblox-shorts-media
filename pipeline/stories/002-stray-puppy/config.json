@@ -1,0 +1,165 @@
+{
+ "title_slug": "stray-puppy",
+ "voice": null,
+ "dur": [
+  5.0,
+  5.5,
+  6.5,
+  5.5,
+  5.5,
+  7.0,
+  7.0,
+  6.0
+ ],
+ "music": [
+  [
+   "sad",
+   0
+  ],
+  [
+   "sad",
+   1
+  ],
+  [
+   "warm",
+   2
+  ],
+  [
+   "sad",
+   3
+  ],
+  [
+   "tense",
+   4
+  ],
+  [
+   "tense",
+   5
+  ],
+  [
+   "swell",
+   6
+  ],
+  [
+   "swell",
+   7
+  ]
+ ],
+ "rain_shots": [
+  0,
+  2
+ ],
+ "wind_shots": [
+  4,
+  5,
+  6,
+  7
+ ],
+ "sfx": [
+  [
+   "whimper",
+   1.0
+  ],
+  [
+   "heartbeat",
+   28.3,
+   6.0
+  ],
+  [
+   "yip",
+   35.4
+  ],
+  [
+   "yip",
+   36.4
+  ],
+  [
+   "yip",
+   38.6
+  ],
+  [
+   "chime",
+   42.2
+  ]
+ ],
+ "cards": [
+  [
+   0.15,
+   2.5,
+   "Hook",
+   "HE ONLY HAD ONE SANDWICH..."
+  ],
+  [
+   2.6,
+   5.0,
+   "Hook",
+   "...AND HE GAVE HALF AWAY 🥺"
+  ],
+  [
+   5.3,
+   10.4,
+   "Card",
+   "At school, he had\\Nnothing to eat."
+  ],
+  [
+   11.0,
+   13.8,
+   "Card",
+   "But every night,\\Nhe came back for him."
+  ],
+  [
+   14.0,
+   16.9,
+   "Card",
+   "He even gave him\\Nhis only scarf ❤️"
+  ],
+  [
+   17.2,
+   19.6,
+   "Card",
+   "Then one morning..."
+  ],
+  [
+   19.7,
+   22.4,
+   "Card",
+   "...the puppy was GONE 💔"
+  ],
+  [
+   22.6,
+   27.8,
+   "Card",
+   "Months later, he got lost\\Nin a snowstorm..."
+  ],
+  [
+   28.6,
+   31.5,
+   "Card",
+   "Then he saw something..."
+  ],
+  [
+   32.0,
+   35.0,
+   "Card",
+   "...a RED SCARF 😳"
+  ],
+  [
+   35.5,
+   42.0,
+   "Card",
+   "It was HIM. 😭\\NHe never forgot."
+  ],
+  [
+   42.2,
+   45.0,
+   "Card",
+   "You saved me once.\\NNow I'll save you. ❤️"
+  ],
+  [
+   45.0,
+   48.0,
+   "End",
+   "PART 2: WHO TOOK HIM AWAY? 👀\\NFOLLOW FOR PART 2"
+  ]
+ ]
+}

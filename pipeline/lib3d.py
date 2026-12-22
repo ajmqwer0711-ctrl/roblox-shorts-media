@@ -446,11 +446,11 @@ def umbrella(parent=None, loc=(0, 0, 0)):
 
 
 # ---------------- sets ----------------
-def set_interior(night_window=True):
+def set_interior(night_window=True, decor=True, wall_col=(0.55, 0.78, 0.82)):
     BG.inputs[0].default_value = (0.02, 0.02, 0.03, 1)
     BG.inputs[1].default_value = 1.0
     floor = box("floor", (30, 30, 0.2), (0, 0, -0.1), mat("wood", (0.62, 0.42, 0.25), 0.55))
-    wall = box("wall", (30, 0.3, 12), (0, 4, 6), mat("wallc", (0.55, 0.78, 0.82), 0.8))
+    wall = box("wall", (30, 0.3, 12), (0, 4, 6), mat("wallc", wall_col, 0.8))
     box("wall2", (0.3, 30, 12), (-6, 0, 6), mat("wallc2", (0.5, 0.72, 0.78), 0.8))
     box("skirt", (30, 0.35, 0.35), (0, 3.85, 0.17), mat("skirt", (1, 1, 1), 0.5))
     # window with night + rain streaks
@@ -458,7 +458,8 @@ def set_interior(night_window=True):
     plane("winglass", 2.3, 1.9, (2.6, 3.72, 3.2), mat("night", (0.05, 0.08, 0.2), 0.1, emit=1.2, emit_col=(0.08, 0.12, 0.35)))
     box("winbar", (0.08, 0.05, 1.9), (2.6, 3.7, 3.2), mat("frame", (1, 1, 1), 0.4))
     box("winbar2", (2.3, 0.05, 0.08), (2.6, 3.7, 3.2), mat("frame", (1, 1, 1), 0.4))
-    # rug
+    if not decor:
+        return _interior_lights()
     cyl("rug", 2.6, 0.02, (0, 0.5, 0.01), mat("rug", (0.95, 0.75, 0.3), 0.9), seg=48)
     # banner
     ban = text_obj("banner", "HAPPY BIRTHDAY MIA", 0.42, (-1.2, 3.8, 5.0), mat("bantext", (1, 0.3, 0.55), 0.4))
@@ -466,7 +467,10 @@ def set_interior(night_window=True):
         sphere("flag", (0.12, 0.03, 0.16), (-4.2 + i * 0.42, 3.75, 4.5 + 0.12 * math.sin(i * 0.7)), mat(f"flag{i%5}", col, 0.5), seg=8)
     for p, col in [((-3.8, 3.2, 0), (1, 0.2, 0.3)), ((-3.3, 3.4, 0), (0.25, 0.55, 1)), ((3.9, 3.0, 0), (1, 0.8, 0.1)), ((4.4, 3.3, 0), (0.6, 0.3, 1))]:
         balloon(p, col, h=2.2)
-    # lights
+    return _interior_lights()
+
+
+def _interior_lights():
     bpy.ops.object.light_add(type="AREA", location=(-2.5, -6, 7))
     key = bpy.context.object; key.data.energy = 2600; key.data.size = 6; key.data.color = (1, 0.92, 0.82)
     look_at(key, (0, 0, 1.5))
@@ -573,6 +577,268 @@ def make_dad():
     return Char("Dad", (0.18, 0.45, 0.85), (0.25, 0.25, 0.28), 1.06, hair_dad, (0.15, 0.08, 0.04))
 
 
+
+
+# ---------------- extra cast & props (story 002+) ----------------
+def hair_messy(c, m):
+    """Messy brown hair: cap plus a few chunky tufts (no hat)."""
+    h = c.head
+    box(c.name + "_hcap", (1.04, 0.97, 0.26), (0, 0.02, 0.4), m, h, bevel=0.1, seg=4)
+    box(c.name + "_hback", (1.04, 0.24, 0.5), (0, 0.36, 0.18), m, h, bevel=0.08)
+    for x, rz in ((-0.28, 0.3), (0.05, -0.2), (0.3, 0.25)):
+        t = box(c.name + "_tuft", (0.3, 0.32, 0.2), (x, -0.36, 0.44), m, h, bevel=0.06)
+        t.rotation_euler = (0.35, rz, 0)
+
+
+def scarf(name, parent, loc=(0, 0, 0), size=(1.08, 0.62, 0.2), col=(0.85, 0.06, 0.08)):
+    """Red knitted scarf ring + hanging end. Parent to a neck/body empty."""
+    e = empty(name, loc, parent)
+    M = mat("scarf", col, 0.85)
+    box(name + "_ring", size, (0, 0, 0), M, e, bevel=0.07)
+    tail = box(name + "_end", (0.2, 0.08, 0.5), (size[0] * 0.25, -size[1] * 0.55, -0.22), M, e, bevel=0.04)
+    for k in range(3):  # stripes
+        box(name + "_st", (0.205, 0.085, 0.04), (size[0] * 0.25, -size[1] * 0.55, -0.1 - 0.13 * k), mat("scarf2", (1, 0.95, 0.9), 0.8), e)
+    return e
+
+
+class Dog:
+    """Blocky original dog. Faces -Y like Char. s=0.55 puppy, 1.0 grown."""
+
+    def __init__(self, name, s=1.0, coat=(0.85, 0.52, 0.22), light=(1.0, 0.9, 0.72)):
+        self.name = name
+        self.root = empty(name)
+        self.root.scale = (s,) * 3
+        self.body = empty(name + "_body", (0, 0, 0), self.root)
+        C = mat(name + "coat", coat, 0.75)
+        L = mat(name + "light", light, 0.75)
+        self.torso = box(name + "_torso", (0.9, 1.5, 0.75), (0, 0, 1.0), C, self.body, bevel=0.14, seg=4)
+        box(name + "_belly", (0.7, 1.1, 0.1), (0, -0.05, 0.63), L, self.body, bevel=0.04)
+        self.legs = []
+        for x, y in ((0.28, -0.5), (-0.28, -0.5), (0.28, 0.5), (-0.28, 0.5)):
+            p = empty(name + "_hip", (x, y, 0.75), self.body)
+            box(name + "_leg", (0.26, 0.28, 0.72), (0, 0, -0.36), C, p, bevel=0.06)
+            box(name + "_paw", (0.28, 0.34, 0.12), (0, -0.03, -0.7), L, p, bevel=0.05)
+            self.legs.append(p)
+        self.neck = empty(name + "_neck", (0, -0.65, 1.25), self.body)
+        h = self.head = box(name + "_head", (0.86, 0.78, 0.76), (0, -0.22, 0.32), C, self.neck, bevel=0.2, seg=5)
+        box(name + "_snout", (0.48, 0.4, 0.3), (0, -0.48, -0.12), L, h, bevel=0.1, seg=3)
+        sphere(name + "_nose", (0.1, 0.07, 0.07), (0, -0.69, -0.02), BLACK, h, seg=12)
+        self.eyes = []
+        for x in (0.2, -0.2):
+            e = sphere(name + "_eye", (0.085, 0.03, 0.11), (x, -0.39, 0.1), BLACK, h)
+            sphere(name + "_hl", (0.03, 0.012, 0.03), (0.035, -0.5, 0.35), WHITE_E, e, seg=12)
+            self.eyes.append(e)
+        self.brows = [box(name + "_brow", (0.15, 0.03, 0.035), (x, -0.395, 0.27), mat(name + "brow", (0.35, 0.18, 0.06), 0.6), h, bevel=0.01)
+                      for x in (0.2, -0.2)]
+        self.tongue = box(name + "_tongue", (0.16, 0.12, 0.04), (0, -0.62, -0.3), mat("tongue", (1, 0.4, 0.5), 0.4), h, bevel=0.03)
+        self.ears = []
+        for x, sgn in ((0.4, 1), (-0.4, -1)):
+            p = empty(name + "_earp", (x, 0.02, 0.3), h)
+            box(name + "_ear", (0.12, 0.3, 0.46), (sgn * 0.05, 0, -0.2), mat(name + "ear", tuple(c * 0.7 for c in coat), 0.8), p, bevel=0.05)
+            self.ears.append((p, sgn))
+        self.tailp = empty(name + "_tailp", (0, 0.72, 1.25), self.body)
+        box(name + "_tail", (0.14, 0.14, 0.55), (0, 0, 0.25), C, self.tailp, bevel=0.06)
+        self.scarf = None
+        self.mood("happy", 0)
+
+    def add_scarf(self):
+        self.scarf = scarf(self.name + "_scarf", self.neck, (0, -0.05, 0.0), size=(0.92, 0.7, 0.18))
+        return self.scarf
+
+    def mood(self, kind, t):
+        rot = {"happy": 0.05, "sad": -0.35, "scared": -0.45, "neutral": 0.0}.get(kind, 0)
+        for b, sgn in zip(self.brows, (1, -1)):
+            b.rotation_euler = (0, sgn * rot, 0)
+        es = 0.75 if kind == "happy" else (1.15 if kind == "scared" else 1.0)
+        blink = 0.15 if ((t * 0.37 + len(self.name) * 0.1) % 1.0) < 0.04 else 1.0
+        for e in self.eyes:
+            e.scale = (0.085, 0.03, 0.11 * es * blink)
+        self.tongue.hide_render = kind != "happy"
+        for p, sgn in self.ears:
+            p.rotation_euler = (0, sgn * (0.15 if kind == "happy" else 0.55), 0)
+
+    def pose(self, t, wag=0.0, head=(0, 0, 0), legs=(0, 0, 0, 0), body_z=0.0, body_rot=(0, 0, 0), shiver=0.0):
+        self.tailp.rotation_euler = (-0.6, math.sin(t * 22) * 0.7 * wag, 0)
+        hx, hy, hz = head
+        self.neck.rotation_euler = (hx, hy + math.sin(t * 40) * 0.03 * shiver, hz)
+        for p, a in zip(self.legs, legs):
+            p.rotation_euler = (a, 0, 0)
+        self.body.location = (math.sin(t * 45) * 0.012 * shiver, 0, body_z)
+        self.body.rotation_euler = body_rot
+
+    def walk(self, t, speed=1.0, wag=0.6, head=(0, 0, 0)):
+        s = math.sin(t * 10 * speed) * 0.5
+        self.pose(t, wag, head, (s, -s, -s, s), abs(math.cos(t * 10 * speed)) * 0.04)
+
+    def lie(self, t, wag=0.0, head=(0.2, 0, 0)):
+        self.pose(t, wag, head, (-1.45, -1.45, 1.45, 1.45), -0.5)
+
+    def place(self, loc, rz=0.0):
+        self.root.location = loc
+        self.root.rotation_euler = (0, 0, rz)
+
+    def head_world(self):
+        bpy.context.view_layer.update()
+        return self.head.matrix_world.translation.copy()
+
+
+def sandwich(name, loc=(0, 0, 0), parent=None, s=1.0):
+    e = empty(name, loc, parent)
+    e.scale = (s,) * 3
+    BREAD = mat("bread", (0.95, 0.78, 0.48), 0.7)
+    box(name + "_b1", (0.34, 0.3, 0.07), (0, 0, 0.035), BREAD, e, bevel=0.025)
+    box(name + "_lt", (0.36, 0.32, 0.03), (0, 0, 0.08), mat("lettuce", (0.3, 0.8, 0.2), 0.6), e, bevel=0.01)
+    box(name + "_ch", (0.33, 0.29, 0.025), (0, 0, 0.105), mat("cheese", (1, 0.8, 0.15), 0.5), e)
+    box(name + "_b2", (0.34, 0.3, 0.07), (0, 0, 0.15), BREAD, e, bevel=0.025)
+    return e
+
+
+def cardboard_box(name, loc, rz=0.0, open_front=True):
+    e = empty(name, loc)
+    e.rotation_euler = (0, 0, rz)
+    M = mat("cardboard", (0.62, 0.43, 0.24), 0.9)
+    box(name + "_bot", (1.5, 1.1, 0.05), (0, 0, 0.025), M, e)
+    box(name + "_back", (1.5, 0.05, 0.9), (0, 0.53, 0.45), M, e)
+    box(name + "_l", (0.05, 1.1, 0.9), (0.73, 0, 0.45), M, e)
+    box(name + "_r", (0.05, 1.1, 0.9), (-0.73, 0, 0.45), M, e)
+    box(name + "_top", (1.5, 1.1, 0.05), (0, 0, 0.9), M, e)
+    if not open_front:
+        box(name + "_front", (1.5, 0.05, 0.9), (0, -0.53, 0.45), M, e)
+    flap = box(name + "_flap", (1.5, 0.05, 0.4), (0, -0.55, 1.05), M, e)
+    flap.rotation_euler = (-0.5, 0, 0)
+    return e
+
+
+def blanket(name, loc, parent=None, col=(0.35, 0.55, 0.95)):
+    return box(name, (1.2, 0.85, 0.08), loc, mat("blanket", col, 0.95), parent, bevel=0.035)
+
+
+def precip(kind="rain", xr=7.0, ymin=-1.0, ymax=3.6, n=900, zr=12.0):
+    """Two stacked layers of rain streaks or snow flakes, scrolled by precip_update."""
+    objs = []
+    if kind == "rain":
+        M = mat("rain", (0.7, 0.8, 1.0), 0.1, emit=0.9, emit_col=(0.6, 0.75, 1.0))
+        sx, sz = 0.008, 0.35
+    else:
+        M = mat("snow", (1, 1, 1), 0.6, emit=1.2, emit_col=(0.85, 0.9, 1.0))
+        sx, sz = 0.045, 0.045
+    for k in range(2):
+        me = bpy.data.meshes.new(kind)
+        bm = bmesh.new()
+        for i in range(n):
+            x, y, z = random.uniform(-xr, xr), random.uniform(ymin, ymax), random.uniform(0, zr)
+            res = bmesh.ops.create_cube(bm, size=1.0)
+            j = random.uniform(0.6, 1.3) if kind == "snow" else 1.0
+            for v in res["verts"]:
+                v.co.x = v.co.x * sx * j + x
+                v.co.y = v.co.y * sx * j + y
+                v.co.z = v.co.z * sz * j + z
+        bm.to_mesh(me); bm.free()
+        o = bpy.data.objects.new(kind, me)
+        o.data.materials.append(M)
+        link(o)
+        objs.append(o)
+    return dict(objs=objs, kind=kind, zr=zr)
+
+
+def precip_update(P, t, speed=None, drift=0.0):
+    zr = P["zr"]
+    sp = speed if speed is not None else (9.0 if P["kind"] == "rain" else 1.3)
+    off = (t * sp) % zr
+    o0, o1 = P["objs"]
+    o0.location.z = -off
+    o1.location.z = zr - off
+    dx = math.sin(t * 0.7) * 0.4 + t * drift
+    o0.location.x = o1.location.x = dx
+
+
+def set_street(night=True, wet=True):
+    """Narrow city alley: brick wall, sidewalk, street lamp, trash can."""
+    if night:
+        BG.inputs[0].default_value = (0.006, 0.01, 0.035, 1)
+    else:
+        BG.inputs[0].default_value = (0.35, 0.42, 0.5, 1)
+    BG.inputs[1].default_value = 1.0
+    box("asphalt", (40, 40, 0.2), (0, 0, -0.1), mat("asph", (0.07, 0.07, 0.08), 0.35 if wet else 0.8))
+    box("sidewalk", (40, 4.0, 0.22), (0, 2.2, 0.11), mat("sidew", (0.4, 0.4, 0.42), 0.55 if wet else 0.85))
+    BR = mat("brick", (0.55, 0.22, 0.16), 0.85)
+    MO = mat("mortar", (0.75, 0.7, 0.65), 0.9)
+    box("wallb", (40, 0.4, 12), (0, 4.4, 6), MO)
+    for row in range(16):
+        off = 0.45 if row % 2 else 0.0
+        z = 0.25 + row * 0.38
+        for i in range(-12, 12):
+            box("brk", (0.82, 0.1, 0.32), (i * 0.9 + off, 4.17, z), BR)
+    # street lamp
+    POLE = mat("polec", (0.12, 0.13, 0.15), 0.4, metal=0.6)
+    cyl("lpole", 0.08, 5.2, (-2.6, 3.2, 2.6), POLE)
+    box("larm", (1.0, 0.1, 0.1), (-2.15, 3.2, 5.15), POLE)
+    LMP = mat("lampg", (1, 0.85, 0.55), 0.3, emit=12.0 if night else 0.5, emit_col=(1, 0.78, 0.45))
+    sphere("lbulb", (0.22, 0.22, 0.14), (-1.7, 3.2, 5.0), LMP)
+    lamp = None
+    if night:
+        bpy.ops.object.light_add(type="SPOT", location=(-1.7, 3.0, 4.9))
+        lamp = bpy.context.object; lamp.data.energy = 900; lamp.data.color = (1, 0.75, 0.45)
+        lamp.data.spot_size = 1.5; lamp.data.spot_blend = 0.6; lamp.data.shadow_soft_size = 0.3
+        lamp.rotation_euler = (0.25, 0, 0)
+        bpy.ops.object.light_add(type="SUN", location=(0, 0, 10))
+        sun = bpy.context.object; sun.data.energy = 0.5; sun.data.color = (0.55, 0.65, 1.0); sun.rotation_euler = (0.9, -0.3, 0.4)
+        bpy.ops.object.light_add(type="AREA", location=(0, -8, 5))
+        f = bpy.context.object; f.data.energy = 300; f.data.size = 8; f.data.color = (0.6, 0.7, 1.0)
+        look_at(f, (0, 1, 1.2))
+    else:
+        bpy.ops.object.light_add(type="SUN", location=(0, 0, 10))
+        sun = bpy.context.object; sun.data.energy = 2.2; sun.data.color = (0.92, 0.95, 1.0); sun.rotation_euler = (0.7, -0.2, 0.5)
+        bpy.ops.object.light_add(type="AREA", location=(0, -8, 5))
+        f = bpy.context.object; f.data.energy = 900; f.data.size = 10; f.data.color = (0.85, 0.9, 1.0)
+        look_at(f, (0, 1, 1.2))
+    # trash can + puddles
+    cyl("trash", 0.45, 1.1, (3.2, 3.4, 0.77), mat("trashc", (0.25, 0.35, 0.3), 0.5, metal=0.4))
+    cyl("trashlid", 0.5, 0.08, (3.2, 3.4, 1.36), mat("trashc", (0.25, 0.35, 0.3), 0.5, metal=0.4))
+    if wet:
+        for x, y, r in ((-1.0, -0.8, 0.9), (1.8, -1.6, 0.6)):
+            cyl("puddle", r, 0.01, (x, y, 0.005), mat("puddle", (0.02, 0.03, 0.05), 0.02, metal=0.3), seg=24)
+    return dict(lamp=lamp)
+
+
+def pine(loc, s=1.0, snowy=True):
+    e = empty("pine", loc)
+    e.scale = (s,) * 3
+    cyl("trunk", 0.18, 1.0, (0, 0, 0.5), mat("bark", (0.3, 0.18, 0.08), 0.9), e)
+    G = mat("pineg", (0.05, 0.22, 0.12), 0.85)
+    S = mat("snowc", (0.92, 0.95, 1.0), 0.7)
+    for i, (r, z) in enumerate(((1.3, 1.0), (1.0, 2.0), (0.7, 2.9))):
+        cyl("cone", r, 1.4, (0, 0, z + 0.7), G, e, r2=0.05, seg=8)
+        if snowy:
+            cyl("snowcap", r * 0.75, 0.5, (0, 0, z + 1.2), S, e, r2=0.05, seg=8)
+    return e
+
+
+def set_snow():
+    """Snowy forest edge at night, cold blue light."""
+    BG.inputs[0].default_value = (0.02, 0.03, 0.07, 1)
+    BG.inputs[1].default_value = 1.0
+    SN = mat("snowg", (0.85, 0.9, 1.0), 0.75)
+    box("snowground", (60, 60, 0.2), (0, 0, -0.1), SN)
+    random.seed(11)
+    for i in range(22):
+        x, y = random.uniform(-14, 14), random.uniform(-2, 16)
+        sphere("drift", (random.uniform(0.8, 2.2), random.uniform(0.8, 2.0), random.uniform(0.15, 0.4)), (x, y, 0), SN, seg=16)
+    for x, y, s in ((-5, 6, 1.4), (-8, 10, 1.8), (6, 7, 1.5), (9, 12, 2.0), (-2, 14, 1.7), (3, 16, 2.1), (-11, 4, 1.3), (12, 3, 1.4)):
+        pine((x, y, 0), s)
+    bpy.ops.object.light_add(type="SUN", location=(0, 0, 10))
+    sun = bpy.context.object; sun.data.energy = 1.1; sun.data.color = (0.6, 0.72, 1.0); sun.rotation_euler = (0.8, -0.3, 0.5)
+    bpy.ops.object.light_add(type="AREA", location=(0, -8, 5))
+    f = bpy.context.object; f.data.energy = 420; f.data.size = 10; f.data.color = (0.6, 0.72, 1.0)
+    look_at(f, (0, 0, 1.0))
+    WORLD.node_tree.nodes["Background"].inputs[0].default_value = (0.03, 0.045, 0.1, 1)
+    return {}
+
+
+def make_leo():
+    c = Char("Leo", (0.2, 0.55, 0.33), (0.25, 0.27, 0.36), 0.78, hair_messy, (0.33, 0.18, 0.08), shoes=(0.85, 0.85, 0.88))
+    c.scarf = scarf("Leo_scarf", c.neck, (0, 0, 0.02))
+    return c
 
 
 def run(build, DUR):

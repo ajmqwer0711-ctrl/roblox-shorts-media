@@ -20,6 +20,34 @@ publish. Times are Korea time (Asia/Seoul, KST).
 5. Commit and push straight to `main`. End commit messages with the attribution lines your
    session gives you. Never put a model name in the repo.
 
+## What the biggest Roblox story videos do (research, Dec 2026)
+
+Measured as views ÷ the channel's median (TubeLab free tools + public search listings):
+
+| Video | Views | Multiple / note |
+|---|---|---|
+| "The Rise of Purple" (sad origin story of a game monster) | 40.7M | wordless, music + creature sounds |
+| "THE BACON HAIR Sad Story Part 3" | 45M | 12.9x, part 3 of a series |
+| "ROBLOX BULLY STORY - Alone" | 25.7M | music video, 52K comments |
+| "She Saved the Village… But Someone Else Took the Credit 💔" (made with code) | 376K in 6 days | 8.6x, 54 s, Part 2 teased |
+| "DEER SAVED little NOOB's life?! 😱" | 103K | 69 s, recurring cast (noob + deer) |
+
+What they share, and what to do:
+1. **No narrator.** Music, sound effects, small creature sounds and short text cards carry the story,
+   so it works in every language. Default to `"voice": null` + `cards` in config.json.
+2. **A cute, harmless character is mistreated → kindness → a tiny payoff moment** (Purple's
+   "thank you" is the most-liked comment). Build anger first, then relief.
+3. **Recurring cast and parts.** Keep Leo and Max (the dog) and continue as Part 2, Part 3; end every
+   video with a Part 2 teaser card. Alternate: new one-off stories at most every other day.
+4. **50–60 s.** Longer than 30 s, still one sitting.
+5. Titles: hook + "..." or "?!" + emoji (😱 💔 🥺). Description asks a "would YOU…?" question.
+6. What fails: generic "poor noob became a millionaire" AI shorts get 1–30 views. Be specific,
+   emotional and visual; never a template with new names.
+7. Do not use other games' characters, names in thumbnails, or copyrighted songs. Our own cast and
+   synthesized music only.
+
+Render budget: ~4 s/frame at 540 px / 6 samples → a 50 s video takes ~80 min.
+
 ## Steps
 
 1. **Setup**: see README "Setup" (venv in the repo root, `BPY_PYTHON`). `apt-get install -y` the
@@ -27,16 +55,17 @@ publish. Times are Korea time (Asia/Seoul, KST).
 2. **Pick a topic.** Optionally check what is working right now (TubeLab free tools:
    `get_channel_videos` for story channels such as `@NoobRobloxStory`; rank by views ÷ channel
    median). Then pick a premise from the idea bank below, or a new one, that is not in `topics.md`.
-   Emotional arc in ~30 s: hook (problem in the first 2 s) → escalation → low point → twist →
+   Public search listings also work: `yt-dlp --proxy "$HTTPS_PROXY" --flat-playlist -J "ytsearch50:<query>"`
+   gives views and durations (read only, no downloads). Emotional arc in ~50 s: hook (problem in the first 2 s) → escalation → low point → twist →
    payoff → a question that invites comments.
-3. **Write the story**: `stories/NNN-slug/` with `lines.json` (6–8 short lines, first person or
-   narrator, ≤ 10 words each, hook line first), `config.json`, `meta.json`, `shots.py`, and
-   `make_tex.py` if needed. Start from `stories/001-forgotten-birthday` as a template only. Add
+3. **Write the story**: `stories/NNN-slug/` with `config.json` (shot durations, music moods per shot,
+   `sfx`, text `cards`), `meta.json`, `shots.py`, and `make_tex.py` if needed. Wordless is the
+   default (see `stories/002-stray-puppy`); a narrated story (`lines.json` + `voice`, see 001) only
+   when the idea needs words. Add
    new props/sets/hair to `lib3d.py` when the story needs them (keep old ones working).
    Pick a voice that fits the narrator: `en-US-AnaNeural` (child), `en-US-AndrewNeural`,
    `en-US-AvaNeural`, `en-US-BrianNeural`, `en-US-EmmaNeural`, `en-GB-MaisieNeural` (child).
-4. `tts.py` → set `dur` in config.json and `DUR` in shots.py from its output (≥ the length it
-   prints for each shot). Total 25–40 s.
+4. Narrated stories only: `tts.py` → set `dur` from its output. Total 45–60 s either way.
 5. **Check stills before rendering.** For every shot render 1–2 stills at `--res 270 --samples 4`,
    look at them (Read the png) and fix: faces visible and not blocked, characters not intersecting,
    camera not inside objects, the story beat readable without sound, brightness OK.
