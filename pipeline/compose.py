@@ -395,6 +395,7 @@ Style: Prem,Inter Black,74,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,1,0,0,0,1
 Style: Say,Inter Black,92,&H0000E1FF,&H00FFFFFF,&H00000000,&H78000000,1,0,0,0,100,100,0,0,1,10,3,2,60,60,560
 Style: Hud,Inter Black,84,&H0000E1FF,&H00FFFFFF,&H00141414,&H28141414,1,0,0,0,100,100,0,0,3,20,0,8,60,60,200
 Style: Lab,Inter Black,56,&H00FFFFFF,&H00FFFFFF,&H00000000,&H78000000,1,0,0,0,100,100,0,0,1,7,2,5,0,0,0
+Style: Bub,Inter Black,78,&H00141414,&H00141414,&H00FFFFFF,&H00FFFFFF,1,0,0,0,100,100,0,0,3,24,0,5,60,60,0
 Style: End,Inter Black,84,&H0000E1FF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,9,4,8,60,60,240
 
 [Events]
@@ -425,7 +426,7 @@ for i, wl in enumerate(words):
             ev.append(f"Dialogue: 1,{ts(st)},{ts(en)},Cap,,0,0,0,,{{\\pos(540,{CAP_Y})}}{pop}{' '.join(txt)}")
 if CFG.get("cards"):
     for st, en, style, txt in CFG["cards"]:
-        pop = "{\\fscx125\\fscy125\\t(0,110,\\fscx100\\fscy100)}" if style == "Say" else "" if style == "Hud" else "{\\fad(180,180)\\fscx108\\fscy108\\t(0,160,\\fscx100\\fscy100)}"
+        pop = "{\\fscx125\\fscy125\\t(0,110,\\fscx100\\fscy100)}" if style in ("Say", "Bub") else "" if style == "Hud" else "{\\fad(180,180)\\fscx108\\fscy108\\t(0,160,\\fscx100\\fscy100)}"
         if st < 0.01:
             pop = ""  # text must be readable on the very first frame
         ev.append(f"Dialogue: 2,{ts(st)},{ts(en)},{style},,0,0,0,,{pop}{txt}")
