@@ -63,8 +63,8 @@ for i, wl in enumerate(P["words"]):
     for ci, ch in enumerate(chunks):
         end = base + (chunks[ci + 1][0][0] if ci + 1 < len(chunks) else ch[-1][1] + 0.3); end = min(end, nxt - 0.01)
         for wi, q in enumerate(ch):
-            a = base + q[0]; b = base + ch[wi + 1][0] if wi + 1 < len(ch) else end; f = lambda s: re.sub(r"[.,]+$", "", s.replace("...", "")).upper()
-            txt = " ".join(("{\\c" + bgr(COL[P["who"][i]]) + "}" + f(z[2]) + "{\\c&HFFFFFF&}") if j == wi else f(z[2]) for j, z in enumerate(ch)); pop = "{\\fscx114\\fscy114\\t(0,80,\\fscx100\\fscy100)}" if wi == 0 else ""
+            a = base + q[0]; b = base + ch[wi + 1][0] if wi + 1 < len(ch) else end; f = lambda s: (s if re.search(r"\b[ap]\.m\.$", s, re.I) else re.sub(r"[.,]+$", "", s.replace("...", ""))).upper()
+            txt = " \u2009".join(("{\\c" + bgr(COL[P["who"][i]]) + "}" + f(z[2]) + "{\\c&HFFFFFF&}") if j == wi else f(z[2]) for j, z in enumerate(ch)); pop = "{\\fscx114\\fscy114\\t(0,80,\\fscx100\\fscy100)}" if wi == 0 else ""
             if b > a: ev.append(f"Dialogue: 1,{ts(a)},{ts(b)},Cap,,0,0,0,,{{\\pos(540,{Y})}}{pop}{txt}")
 for a, b, t, y, size in C.get("cards", []): ev.append(f"Dialogue: 2,{ts(a)},{ts(b)},Cap,,0,0,0,,{{\\pos(540,{y})\\fs{size}\\fad(0,120)}}{t}")
 open("build/captions.ass", "w").write("[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"

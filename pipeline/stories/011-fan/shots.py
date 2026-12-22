@@ -141,7 +141,7 @@ def silhouette(tip=False):
     e = doorway(2.4, 34); g = make_halmi(); g.place((0, 3.85, 0)); t1 = 0.05
     def up(t):
         k = ramp(t, t1, t1 + 0.35); e.location.x = 2.28 * k
-        if tip: s_ = math.sin(t * 9); g.place((-0.1 + 0.05 * s_, 3.8 - 1.5 * t, 0)); g.pose(armL=(-0.9, 0, 0.5), armR=(-0.9, 0, -0.5), legL=(-0.5 * max(0, s_), 0, 0), legR=(-0.5 * max(0, -s_), 0, 0), head=(0.15, 0, 0.1 * s_), body_z=0.06 * abs(s_))
+        if tip: s_ = math.sin(t * 9); r_ = ramp(t, 0.26, 0.55); g.place((-0.1 + 0.05 * s_, 4.3 - 2.0 * t, 0)); g.pose(armL=(-0.9 * r_, 0, 0.42 + 0.08 * r_), armR=(-0.9 * r_, 0, -0.42 - 0.08 * r_), legL=(-0.5 * max(0, s_), 0, 0), legR=(-0.5 * max(0, -s_), 0, 0), head=(0.15, 0, 0.1 * s_), body_z=0.06 * abs(s_))
         else: g.pose(armL=(0, 0, 0.42), armR=(0, 0, -0.42), legL=(0, -0.14, 0), legR=(0, 0.14, 0), head=(0.12, 0, 0))
         g.face("deadpan", 0.5); squint(g, 0.55); cam((0.3, -3.6 + (0.5 * t if not tip else 0), 0.55), (0, 2.9, 1.42), 40, 5.6)
     return dict(up=up)
@@ -427,8 +427,8 @@ def s44():
 
 
 def s45():
-    g, m = asleep(); f = EFan((-0.55, -0.6, 0), 1.05, h=1.3); f.root.rotation_euler = (0, 0, 0.35); lamp("AREA", (-2.4, -3.2, 1.2), 40, (1.0, 0.35, 0.3), (-0.5, -0.6, 1.4), 1)
-    def up(t): dream(g, t); k = ramp(t, 0.55, 1.05); f.up(t, 1, lerp(2.4, -0.25, k), 0.05); cam((-0.2 + 0.1 * t, -4.6 + 0.2 * t, 0.95), (-0.05, 0.3, 1.32), 37, 5.6, (-0.5, -0.8, 1.4))
+    g, m = asleep(); kt = sill_cat(); f = EFan((-0.55, -0.6, 0), 1.05, h=1.3); f.root.rotation_euler = (0, 0, 0.35); lamp("AREA", (-2.4, -3.2, 1.2), 40, (1.0, 0.35, 0.3), (-0.5, -0.6, 1.4), 1)
+    def up(t): dream(g, t); kt(t); k = ramp(t, 0.55, 1.05); f.up(t, 1, lerp(2.4, -0.25, k), 0.05); cam((-0.2 + 0.1 * t, -4.6 + 0.2 * t, 0.95), (-0.05, 0.3, 1.32), 37, 5.6, (-0.5, -0.8, 1.4))
     return dict(up=up)
 
 
@@ -444,7 +444,10 @@ def s47():
     return dict(up=up)
 
 
-def s48(): return toe(False, True)
+def s48():
+    r = toe(False, True); kt = sill_cat(loc=(-1.5, 2.82, 2.06)); u = r["up"]
+    def up(t): u(t); kt(t)
+    return dict(up=up)
 
 
 def reverse(close=False):
