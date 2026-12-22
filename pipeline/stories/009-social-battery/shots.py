@@ -100,8 +100,10 @@ def zero_dad(x=1.55, y=2.6):
 def word(txt, size=0.46, m=None):
     """Solid 3D word with a dark outline behind it. Returns an empty; use vis()."""
     e = empty("w" + txt); e["w"] = 1
-    for nm, mm, off, y, ex in (("wf", m or WORD, 0.0, 0, 0.03), ("wo", mat("wout", (0.02, 0.01, 0.05), 0.8), 0.042, 0.06, 0.05)):
-        o = text_obj(nm, txt, size, (0, y, 0), mm, extrude=ex, parent=e); o.data.space_character = 1.14; o.data.offset = off
+    d = 0.075 * size  # outline = four shifted dark copies (curve offset makes spikes on M and W)
+    dark = mat("wout", (0.02, 0.01, 0.05), 0.8)
+    for mm, x, y, z, ex in [(m or WORD, 0, 0, 0, 0.03)] + [(dark, a * d, 0.07, b * d, 0.04) for a in (1, -1) for b in (1, -1)]:
+        o = text_obj("wf", txt, size, (x, y, z), mm, extrude=ex, parent=e); o.data.space_character = 1.14
     return e
 
 
@@ -208,7 +210,7 @@ def build(shot):
                 show(w, sh_); w.location = (0, -1.3, 4.95); w.scale = (max(0.01, elastic(t, 0.72, 0.01, 1, 0.35)),) * 3
                 cam(vlerp((0, -7.0, 2.3), (0, -6.0, 2.35), ramp(t, 0.2, 0.7)), (0, 0, 2.45), lens=29, fstop=11); kick(t, 0.34, 0.07)
         elif shot in (8, 10):
-            j = juno(); sat = own_mats(j); b = Battery(j, 3.5, 0.82); d = Dog("Volt", 0.72, (0.95, 0.95, 0.97), (1.0, 0.85, 0.7)); bd = Battery(d, 2.55, 0.8); bl = bolts(4); w = word("PHOTO TIME!", 0.62)
+            j = juno(); sat = own_mats(j); b = Battery(j, 3.5, 0.82); d = Dog("Volt", 0.72, (0.95, 0.95, 0.97), (1.0, 0.85, 0.7)); bd = Battery(d, 2.55, 0.8); bl = bolts(4); w = word("PHOTO TIME!", 0.54)
             bpy.ops.object.light_add(type="AREA", location=(0, -5, 3)); L = bpy.context.object; L.data.size = 4; look_at(L, (0, 0, 1.6)); L.data.energy = 0; allc = cast + [(j, 0.5, 0.62)]; ab = bt + [b]
             def up(t):
                 hot = shot == 10 and t > 0.22; n = ramp(t, 0.55, 1.45) if shot == 8 else 1; d.place((0, -1.45, 0), 0.0); L.data.energy = 320 if hot else 0
