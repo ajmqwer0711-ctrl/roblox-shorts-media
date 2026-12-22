@@ -646,7 +646,7 @@ class Dog:
         return self.scarf
 
     def mood(self, kind, t):
-        rot = {"happy": 0.05, "sad": -0.35, "scared": -0.45, "neutral": 0.0}.get(kind, 0)
+        rot = {"happy": -0.05, "sad": 0.35, "scared": 0.45, "neutral": 0.0}.get(kind, 0)
         for b, sgn in zip(self.brows, (1, -1)):
             b.rotation_euler = (0, sgn * rot, 0)
         es = 0.75 if kind == "happy" else (1.15 if kind == "scared" else 1.0)
