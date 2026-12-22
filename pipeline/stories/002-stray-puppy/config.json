@@ -87,13 +87,13 @@
    0.15,
    2.5,
    "Hook",
-   "HE ONLY HAD ONE SANDWICH..."
+   "{\\fs66}HE ONLY HAD ONE SANDWICH..."
   ],
   [
    2.6,
    5.0,
    "Hook",
-   "...AND HE GAVE HALF AWAY"
+   "{\\fs66}...AND HE GAVE HALF AWAY"
   ],
   [
    5.3,
@@ -159,7 +159,7 @@
    45.0,
    48.0,
    "End",
-   "PART 2: WHO TOOK HIM AWAY?\\NFOLLOW FOR PART 2"
+   "{\\fs70}PART 2:\\NWHO TOOK HIM AWAY?\\N{\\fs56\\c&HFFFFFF&}FOLLOW FOR PART 2"
   ]
  ]
 }
