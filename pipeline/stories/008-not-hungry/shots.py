@@ -178,7 +178,7 @@ def build(shot):
         def up(t):
             k.place((-0.9, 0.95, 0.5), 0.12); c.place((0.92, 1.0, 0), -0.25); r = ramp(t, 0.42, 0.62); ch = math.sin(t * 34) * (t > 0.66)
             k.pose(armL=(-1.2, 0, -0.1), armR=(-1.2, 0, 0.1), head=(0.12, 0, 0.1 * math.sin(t * 9)), body_z=0.05 * abs(math.sin(t * 9)), **SIT)
-            c.pose(armR=(-1.25 - 0.68 * r, 0, 0.2 + 0.5 * r), armL=(-0.8, 0, -0.1), head=(0.04 + 0.05 * ch, 0, 0.12), **SIT)
+            c.pose(armR=(-1.25 - 0.47 * r, 0, 0.2 + 0.55 * r), armL=(-0.8, 0, -0.1), head=(0.04 + 0.05 * ch, 0, 0.12), **SIT)
             k.face("joy" if t > 0.5 else "grin", t); c.face("happy" if t < 0.42 else "deadpan" if t < 1.0 else "grin", t, look=(-0.5, -0.5))
             cam((0.02, -4.35 + 0.25 * t, 2.55), (0.02, 0.4, 1.88), lens=29, fstop=8)
         S["up"] = up
