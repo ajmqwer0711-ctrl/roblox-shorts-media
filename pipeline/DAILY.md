@@ -137,7 +137,7 @@ Rules from this, for every new video:
 7. Do not copy: several hits get "you copied ..." comments, and YouTube says it favours original content on Shorts.
    No anime faces, game characters, brands or known songs.
 
-**Format rotation** (never the same format two days running): family comedy (main, about half) · "saved me"
+**Format rotation** (never the same format two days running): family comedy (at most half until the scoreboard supports it) · "saved me"
 mini-drama 15–20 s · choices/levels ("which one are you?") · "EVERY ..." rule comedy · Leo & Max story.
 
 **How YouTube ranks Shorts (YouTube Help, answer 11914225):** choose to watch vs ignore/"not interested", then
@@ -175,6 +175,32 @@ Fresh premises from this (own ideas, not in topics.md yet):
 - **Social battery** (comedy, 20 s): at a family party everyone has a battery above the head; the teen drains, Grandma charges by talking, the
   dog is the only charger. Hidden detail: one relative has been at 0% since the first shot.
 - **The runaway sled** (rescue, 16 s): "She Always Annoyed Him... Until The Sled Didn't Stop". A sister uses something silly set up in shot 1.
+
+## Scoreboard: do the lessons hold on our own channel?
+
+Update this at every daily run, before picking topics. Windsor `get_data` (connector `youtube`): `video_view_count` and
+`video_like_count` are live; `views`, `engaged_views`, `average_view_percentage` and the retention fields run about 2.5 days
+late (retention needs a `video eq <id>` filter).
+
+23 Dec 2026, 04:50 KST:
+
+| Video | Lesson it tests | Average shot / length | Public for | Views | Likes |
+|---|---|---|---|---|---|
+| 002 puppy, part 1 | round 1: wordless, mistreated then kindness | 6.0 s / 48 s | 17 h | 2,008 | 86 (4.3%) |
+| 001 birthday | none (made before the study) | 4.6 s / 32 s | 19 h | 1,273 | 11 (0.9%) |
+| 004 every-lie | own data: one absurd rule | 4.8 s / 24 s | 15 h | 972 | 8 (0.8%) |
+| 005 grandma | round 2: fast family comedy | 1.45 s / 20 s | 8 h | 7 | 0 |
+| 9 older uploads | none | | | first-day median 171; 3 of 9 over 900 | 0.5-0.7% on the three biggest |
+
+Reading, all from very few videos, so nothing here is proof:
+- **Round 1 looks right:** the puppy story has the most views of the new videos and about five times the like rate of the others.
+- **Round 2 is unproven.** A view counts from the first frame, so 7 views means the video was hardly shown, not that people
+  rejected it. It was also the fourth upload made public that day, at 21:07 KST. The cut-speed rule comes from only two Shorts
+  measured shot by shot; measure more. Next tests: 006 on 24 Dec, 007 on 25 Dec.
+- **Round 3** (hidden detail, question about the viewer's own life, third-person title) is untested. First test: 008 on 23 Dec.
+- Until then keep one emotional story among each day's candidates.
+- **From about 25-26 Dec** the retention of the 22 Dec videos is readable: note where viewers leave, compare the four, and change
+  or drop the rules that did not hold. Tell the owner in plain Korean.
 
 ## Steps
 
