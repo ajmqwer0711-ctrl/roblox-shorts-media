@@ -841,6 +841,152 @@ def make_leo():
     return c
 
 
+def make_oldman():
+    """Hooded stranger who turns out to be a kind old man. c.hood parts hide/show with c.set_hood()."""
+    c = Char("Walt", (0.05, 0.05, 0.065), (0.09, 0.09, 0.11), 1.0, None, None, shoes=(0.05, 0.04, 0.04))
+    h = c.head
+    COAT = mat("coat", (0.05, 0.05, 0.065), 0.85)
+    GREY = mat("greyhair", (0.75, 0.75, 0.78), 0.7)
+    box("coat_skirt", (1.06, 0.6, 0.5), (0, 0, 0.88), COAT, c.body, bevel=0.06)
+    for z in (1.25, 1.5, 1.75):
+        sphere("button", (0.045, 0.02, 0.045), (0, -0.27, z), mat("btn", (0.5, 0.4, 0.2), 0.3, metal=0.6), c.body, seg=10)
+    c.hood = [box("hood_top", (1.16, 1.12, 0.22), (0, 0.02, 0.47), COAT, h, bevel=0.09),
+              box("hood_back", (1.16, 0.2, 1.05), (0, 0.5, 0.02), COAT, h, bevel=0.08),
+              box("hood_l", (0.14, 1.1, 1.05), (0.54, 0.0, 0.02), COAT, h, bevel=0.06),
+              box("hood_r", (0.14, 1.1, 1.05), (-0.54, 0.0, 0.02), COAT, h, bevel=0.06),
+              box("hood_brim", (1.1, 0.3, 0.12), (0, -0.55, 0.37), COAT, h, bevel=0.05)]
+    c.old = [box("oh_back", (1.04, 0.3, 0.5), (0, 0.33, 0.12), GREY, h, bevel=0.1),
+             box("oh_l", (0.1, 0.5, 0.35), (0.5, 0.05, 0.1), GREY, h, bevel=0.04),
+             box("oh_r", (0.1, 0.5, 0.35), (-0.5, 0.05, 0.1), GREY, h, bevel=0.04)]
+    box("beard", (0.8, 0.16, 0.24), (0, -0.4, -0.38), GREY, h, bevel=0.07)
+    for x in (0.12, -0.12):
+        m = box("stache", (0.24, 0.08, 0.08), (x, -0.47, -0.1), GREY, h, bevel=0.03)
+        m.rotation_euler = (0, 0.3 if x > 0 else -0.3, 0)
+    for b in c.brows:
+        b.data.materials[0] = GREY
+
+    def set_hood(on):
+        for o in c.hood:
+            o.hide_render = not on
+        for o in c.old:
+            o.hide_render = on
+    c.set_hood = set_hood
+    set_hood(True)
+    return c
+
+
+def lantern(name, parent=None, loc=(0, 0, 0), energy=120, col=(1, 0.7, 0.35)):
+    """Hand lantern with a real point light."""
+    e = empty(name, loc, parent)
+    M = mat("lanmetal", (0.12, 0.1, 0.08), 0.4, metal=0.7)
+    box(name + "_base", (0.26, 0.26, 0.06), (0, 0, -0.2), M, e, bevel=0.02)
+    box(name + "_cap", (0.26, 0.26, 0.06), (0, 0, 0.2), M, e, bevel=0.02)
+    for x in (0.11, -0.11):
+        for y in (0.11, -0.11):
+            box(name + "_bar", (0.025, 0.025, 0.4), (x, y, 0), M, e)
+    sphere(name + "_glow", (0.085, 0.085, 0.13), (0, 0, 0), mat("langlow", (1, 0.7, 0.3), 0.3, emit=14.0), e, seg=12)
+    ld = bpy.data.lights.new(name + "_l", "POINT")
+    ld.energy = energy; ld.color = col; ld.shadow_soft_size = 0.18
+    lo = bpy.data.objects.new(name + "_l", ld)
+    lo.location = (0, -0.25, 0.05)
+    link(lo, e)
+    e["light"] = lo.name
+    return e
+
+
+def van(name="van", col=(0.09, 0.1, 0.12)):
+    """Back of a plain dark van, rear window facing -Y. Interior is lit so a face shows in the window."""
+    e = empty(name)
+    M = mat("vanc", col, 0.35, metal=0.3)
+    D = mat("vandark", (0.02, 0.02, 0.025), 0.6)
+    W, H, L = 2.5, 2.3, 4.2
+    box("v_floor", (W, L, 0.12), (0, L / 2, 0.55), M, e)
+    box("v_roof", (W, L, 0.12), (0, L / 2, 0.5 + H), M, e, bevel=0.05)
+    for x in (W / 2, -W / 2):
+        box("v_side", (0.1, L, H), (x, L / 2, 0.5 + H / 2), M, e, bevel=0.03)
+    box("v_front", (W, 0.1, H), (0, L, 0.5 + H / 2), D, e)
+    # rear face with one wide window opening: z 1.45..2.4, x +-0.95
+    box("v_low", (W, 0.1, 0.92), (0, 0, 0.98), M, e, bevel=0.03)
+    box("v_high", (W, 0.1, 0.4), (0, 0, 2.6), M, e, bevel=0.03)
+    for x in (1.1, -1.1):
+        box("v_post", (0.3, 0.1, 1.0), (x, 0, 1.92), M, e)
+    box("v_seam", (0.03, 0.03, 0.9), (0, -0.05, 0.98), D, e)
+    box("v_bump", (W + 0.1, 0.25, 0.2), (0, -0.1, 0.5), mat("vbump", (0.2, 0.2, 0.22), 0.5), e, bevel=0.05)
+    box("v_plate", (0.6, 0.03, 0.2), (0, -0.07, 0.8), mat("vplate", (0.8, 0.8, 0.75), 0.5), e, bevel=0.01)
+    for x in (1.05, -1.05):
+        box("v_tail", (0.2, 0.06, 0.4), (x, -0.05, 1.15), mat("vtail", (1, 0.05, 0.03), 0.3, emit=5.0), e, bevel=0.03)
+        for y in (0.7, L - 0.7):
+            cyl("v_wheel", 0.42, 0.3, (x, y, 0.42), D, e, rot=(0, math.pi / 2, 0))
+    ld = bpy.data.lights.new("v_in", "POINT")
+    ld.energy = 45; ld.color = (1, 0.8, 0.55); ld.shadow_soft_size = 0.3
+    lo = bpy.data.objects.new("v_in", ld); lo.location = (0.3, 0.35, 2.5)
+    link(lo, e)
+    return e
+
+
+def crate(name, loc, size=(1.7, 1.4, 1.35)):
+    """Wire dog crate, bars on the front (-Y) and sides."""
+    e = empty(name, loc)
+    M = mat("wire", (0.45, 0.47, 0.5), 0.35, metal=0.8)
+    w, d, h = size
+    box(name + "_bot", (w, d, 0.08), (0, 0, 0.04), mat("cratebot", (0.12, 0.13, 0.15), 0.6), e)
+    for z in (0.08, h):
+        for y in (-d / 2, d / 2):
+            box(name + "_e", (w, 0.05, 0.05), (0, y, z), M, e)
+        for x in (-w / 2, w / 2):
+            box(name + "_e", (0.05, d, 0.05), (x, 0, z), M, e)
+    n = 7
+    for i in range(n + 1):
+        x = -w / 2 + w * i / n
+        for y in (-d / 2, d / 2):
+            box(name + "_b", (0.028, 0.028, h), (x, y, h / 2), M, e)
+    for i in range(1, 5):
+        for x in (-w / 2, w / 2):
+            box(name + "_b", (0.028, 0.028, h), (x, -d / 2 + d * i / 5, h / 2), M, e)
+    return e
+
+
+def fireplace(loc=(0, 3.6, 0)):
+    """Brick fireplace with a flickering fire. Returns update(t)."""
+    e = empty("fireplace", loc)
+    BR = mat("fbrick", (0.5, 0.2, 0.14), 0.9)
+    box("fp_l", (0.5, 0.7, 1.7), (-1.05, 0, 0.85), BR, e, bevel=0.04)
+    box("fp_r", (0.5, 0.7, 1.7), (1.05, 0, 0.85), BR, e, bevel=0.04)
+    box("fp_t", (2.6, 0.7, 0.6), (0, 0, 1.95), BR, e, bevel=0.04)
+    box("fp_ch", (1.9, 0.55, 5), (0, 0.05, 4.7), BR, e, bevel=0.04)
+    box("fp_m", (3.0, 0.95, 0.16), (0, -0.05, 2.3), mat("mantel", (0.3, 0.16, 0.08), 0.6), e, bevel=0.03)
+    box("fp_b", (1.7, 0.1, 1.7), (0, 0.3, 0.85), mat("soot", (0.03, 0.02, 0.02), 0.95), e)
+    for x, r in ((-0.2, 0.3), (0.2, -0.3)):
+        cyl("log", 0.1, 1.0, (x, -0.05, 0.14), mat("bark", (0.3, 0.18, 0.08), 0.9), e, seg=12, rot=(0, math.pi / 2, r))
+    fl = [cyl("fire", 0.2 - 0.03 * abs(i), 0.75 - 0.12 * abs(i), (i * 0.2, -0.05, 0.5 - 0.05 * abs(i)),
+              mat("firec", (1.0, 0.35 + 0.08 * (i % 2), 0.05), 0.5, emit=7.0), e, r2=0.01, seg=10) for i in (-2, -1, 0, 1, 2)]
+    ld = bpy.data.lights.new("fire_l", "POINT")
+    ld.color = (1, 0.5, 0.18); ld.shadow_soft_size = 0.35
+    lo = bpy.data.objects.new("fire_l", ld); lo.location = (0, -0.75, 0.8)
+    link(lo, e)
+
+    def up(t):
+        for i, f in enumerate(fl):
+            f.scale = (1, 1, 1 + 0.25 * math.sin(t * 11 + i * 1.7) + 0.1 * math.sin(t * 23 + i))
+        ld.energy = 330 * (1 + 0.12 * math.sin(t * 13) + 0.07 * math.sin(t * 29))
+    return up
+
+
+def poster(name, path, w=0.95, h=1.25, parent=None, loc=(0, 0, 0)):
+    """Sheet of paper with a picture on the side facing -Y."""
+    e = empty(name, loc, parent)
+    plane(name + "_f", w, h, (0, -0.006, 0), img_mat(name + "_m", path, emit=0.25), parent=e)
+    box(name + "_b", (w, 0.008, h), (0, 0.0, 0), mat("paperb", (0.9, 0.88, 0.8), 0.9), e)
+    return e
+
+
+def scale_lights(k):
+    """Dim or brighten every light already in the scene."""
+    for o in SC.collection.objects:
+        if o.type == "LIGHT":
+            o.data.energy *= k
+
+
 def run(build, DUR):
     S = build(SHOT)
     if STILL is not None:
