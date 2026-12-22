@@ -1014,6 +1014,69 @@ def scale_lights(k):
             o.data.energy *= k
 
 
+def day_window():
+    """Turn set_interior's night window into a sunny one."""
+    plane("dayglass", 2.3, 1.9, (2.6, 3.715, 3.2), mat("dayg", (0.45, 0.75, 1.0), 0.3, emit=1.6, emit_col=(0.45, 0.75, 1.0)))
+
+
+def set_day_town(houses=True, seed=2):
+    """Bright sunny suburb: lawn, road, colourful houses, round trees, puffy clouds."""
+    BG.inputs[0].default_value = (0.36, 0.64, 1.0, 1)
+    BG.inputs[1].default_value = 1.8
+    box("lawn", (160, 160, 0.2), (0, 0, -0.1), mat("lawn", (0.15, 0.46, 0.11), 0.9))
+    box("road", (160, 5, 0.04), (0, 9, 0.0), mat("dasph", (0.2, 0.2, 0.23), 0.9))
+    for i in range(-14, 15):
+        box("dash", (1.6, 0.16, 0.02), (i * 4, 9, 0.03), mat("dash", (0.95, 0.95, 0.9), 0.7))
+    box("path", (2.0, 7, 0.03), (0, 3.4, 0.0), mat("path", (0.8, 0.76, 0.68), 0.9))
+    rnd = random.Random(seed)
+    cols = [(0.95, 0.75, 0.3), (0.9, 0.42, 0.38), (0.45, 0.7, 0.9), (0.95, 0.92, 0.85), (0.6, 0.8, 0.55)]
+    if houses:
+        for row, y in enumerate((16, 27, 38, -14, -25)):
+            for i in range(-4, 5):
+                x = i * 8.5 + (4 if row % 2 else 0)
+                c = (i + row * 2) % 5
+                box("house", (5.4, 4.6, 3.6), (x, y, 1.8), mat(f"dh{c}", cols[c], 0.8), bevel=0.05)
+                r = cyl("roof", 4.3, 2.2, (x, y, 4.7), mat(f"rf{c % 3}", ((0.5, 0.16, 0.12), (0.25, 0.28, 0.4), (0.45, 0.28, 0.16))[c % 3], 0.85), r2=0.3, seg=4)
+                r.rotation_euler = (0, 0, math.pi / 4)
+                box("door", (0.9, 0.1, 1.8), (x, y - 2.33, 0.9), mat("doorc", (0.4, 0.22, 0.12), 0.6), bevel=0.02)
+                for wx in (-1.7, 1.7):
+                    box("dwin", (1.1, 0.1, 1.1), (x + wx, y - 2.33, 2.1), mat("dwinc", (0.65, 0.88, 1.0), 0.2), bevel=0.02)
+        for i in range(26):
+            x, y = rnd.uniform(-32, 32), rnd.choice((5.2, 12.8, 21.5, 32.5, -8.5, -19.5)) + rnd.uniform(-0.6, 0.6)
+            if abs(x) < 4 and y < 8:
+                continue
+            h = rnd.uniform(0.9, 1.5)
+            cyl("dtrunk", 0.18 * h, 1.5 * h, (x, y, 0.75 * h), mat("bark2", (0.42, 0.25, 0.12), 0.9), seg=10)
+            sphere("dtree", (1.0 * h, 1.0 * h, 1.05 * h), (x, y, 2.1 * h), mat("leaf", (0.16, 0.5, 0.14), 0.9), seg=14)
+    CL = mat("cloud", (1, 1, 1), 0.9, emit=0.5)
+    for i in range(16):
+        x, y, z = rnd.uniform(-40, 40), rnd.uniform(45, 75), rnd.uniform(14, 40)
+        for k in range(3):
+            sphere("cl", (rnd.uniform(2, 3.6), 1.6, rnd.uniform(1.2, 2.0)), (x + (k - 1) * 2.4, y, z + (0.6 if k == 1 else 0)), CL, seg=14)
+    bpy.ops.object.light_add(type="SUN", location=(0, 0, 10))
+    sun = bpy.context.object; sun.data.energy = 6.0; sun.data.color = (1, 0.9, 0.75); sun.data.angle = 0.04; sun.rotation_euler = (0.75, 0.25, 0.4)
+    bpy.ops.object.light_add(type="AREA", location=(-3, -10, 6))
+    f = bpy.context.object; f.data.energy = 1100; f.data.size = 10; f.data.color = (1.0, 0.86, 0.72)
+    look_at(f, (0, 0, 1.5))
+
+
+def elastic(t, t0, a, b, dur=0.55):
+    """Cartoon pop from a to b starting at t0: fast overshoot, then wobble to rest."""
+    u = (t - t0) / dur
+    if u <= 0:
+        return a
+    return b + (a - b) * math.exp(-5.5 * u) * math.cos(13 * u)
+
+
+def make_milo():
+    """Recurring kid of the 'EVERY ...' comedy series."""
+    return Char("Milo", (0.42, 0.2, 0.9), (0.12, 0.14, 0.3), 0.78, hair_messy, (0.05, 0.035, 0.03), shoes=(1, 1, 1))
+
+
+def make_milo_mom():
+    return Char("MiloMom", (0.05, 0.62, 0.58), (0.92, 0.88, 0.8), 0.98, hair_mom, (0.22, 0.09, 0.04), shoes=(0.9, 0.3, 0.3))
+
+
 def run(build, DUR):
     S = build(SHOT)
     if STILL is not None:

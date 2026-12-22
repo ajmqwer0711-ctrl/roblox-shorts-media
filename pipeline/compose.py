@@ -59,9 +59,15 @@ def bell(f, dur, vel=0.08):
     return vel * env * (np.sin(2 * np.pi * f * t) + 0.35 * np.sin(2 * np.pi * f * 2.76 * t) + 0.15 * np.sin(2 * np.pi * f * 5.4 * t))
 
 
+def pluck(f, dur, vel=0.1):
+    t = np.arange(int(dur * SR)) / SR
+    env = np.exp(-t * (9 / max(dur, 0.1)) * 0.6) * (1 - np.exp(-t * 900))
+    return vel * env * (np.sin(2 * np.pi * f * t) + 0.5 * np.sin(4 * np.pi * f * t) + 0.22 * np.sin(6 * np.pi * f * t))
+
+
 def section(mood, t0, t1):
     """Fill music[t0:t1] with one mood. Bars are counted on a global grid so sections join cleanly."""
-    bpm = {"sad": 72, "warm": 80, "tense": 60, "swell": 84}[mood]
+    bpm = {"sad": 72, "warm": 80, "tense": 60, "swell": 84, "funny": 132, "silence": 60}[mood]
     beat = 60 / bpm
     bar = 4 * beat
     prog = SAD if mood in ("sad", "tense") else HAPPY
@@ -69,7 +75,18 @@ def section(mood, t0, t1):
     t = 0.0
     ci = int(t0 // bar)
     while t < t1 - t0:
+        if mood == "silence":
+            break
         ch = prog[ci % 4]
+        if mood == "funny":  # bouncy pizzicato: oom-pah bass, off-beat chords, a cheeky lead
+            for b in range(4):
+                add(seg, pluck(note_hz(ch[0] - 12 if b % 2 == 0 else ch[2] - 12), 0.35, 0.26), t + b * beat)
+                for n in ch:
+                    add(seg, pluck(note_hz(n + 12), 0.16, 0.07), t + (b + 0.5) * beat)
+            for off, i in ((0, 0), (0.5, 1), (1, 2), (2, 1), (2.5, 2), (3.25, 0)):
+                add(seg, pluck(note_hz(ch[(i + ci) % 3] + 24), 0.25, 0.12), t + off * beat)
+            t += bar; ci += 1
+            continue
         if mood == "tense":
             add(seg, pad(note_hz(ch[0] - 24), bar + 0.6, 0.06), t)
             add(seg, pad(note_hz(ch[0] - 12), bar + 0.6, 0.03), t)
@@ -189,7 +206,7 @@ def sfx(kind, dur=1.0):
                 th = amp * np.sin(2 * np.pi * (55 - 60 * t) * t) * np.exp(-t * 28)
                 add(out, th * 0.9, k * 0.9 + off)
         return out
-    t = np.arange(int({"yip": 0.16, "whimper": 0.7, "chime": 2.5, "thunder": 2.6, "boom": 1.6, "bark": 0.2}[kind] * SR)) / SR
+    t = np.arange(int({"yip": 0.16, "whimper": 0.7, "chime": 2.5, "thunder": 2.6, "boom": 1.6, "bark": 0.2, "pop": 0.5, "deflate": dur, "boing": 0.7, "thud": 0.4, "gasp": 0.35}[kind] * SR)) / SR
     if kind == "thunder":  # low rumble: heavily smoothed noise with a sharp start
         nz = np.random.default_rng(int(3)).standard_normal(len(t))
         lo = np.convolve(nz, np.hanning(260) / 40, mode="same")
@@ -198,6 +215,24 @@ def sfx(kind, dur=1.0):
         return (0.55 * lo * np.exp(-t * 1.5) + 0.3 * mid * np.exp(-t * 7)) * (1 - np.exp(-t * 90))
     if kind == "boom":  # soft cinematic hit
         return 0.6 * np.sin(2 * np.pi * (48 * t + 9 * (1 - np.exp(-t * 9)))) * np.exp(-t * 3.2) * (1 - np.exp(-t * 200))
+    if kind == "pop":  # rubbery stretch up, then a pop
+        f = 170 + 900 * np.clip(t / 0.2, 0, 1) ** 1.6
+        x = 0.4 * np.sin(2 * np.pi * np.cumsum(f) / SR) * (t < 0.2) * np.sin(np.pi * np.clip(t / 0.2, 0, 1)) ** 0.4
+        u = np.clip(t - 0.2, 0, None)
+        return x + (t >= 0.2) * 0.75 * np.sin(2 * np.pi * (420 * u - 500 * u * u)) * np.exp(-u * 26)
+    if kind == "deflate":  # balloon letting its air out
+        nz = np.random.default_rng(5).standard_normal(len(t))
+        f = 620 - 380 * t / t[-1] + 90 * np.sin(2 * np.pi * 6.5 * t)
+        saw = np.tanh(3 * np.sin(2 * np.pi * np.cumsum(f) / SR)) * (0.6 + 0.4 * np.sin(2 * np.pi * 34 * t))
+        return (0.2 * saw + 0.05 * nz) * np.minimum(1, (t[-1] - t) * 6) * np.minimum(1, t * 30)
+    if kind == "boing":
+        f = 260 + 120 * np.sin(2 * np.pi * 9 * t) * np.exp(-t * 3)
+        return 0.35 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 5)
+    if kind == "thud":
+        return 0.7 * np.sin(2 * np.pi * (90 * t - 70 * t * t)) * np.exp(-t * 14)
+    if kind == "gasp":
+        nz = np.random.default_rng(9).standard_normal(len(t))
+        return 0.12 * np.convolve(nz, np.ones(6) / 3, mode="same") * np.sin(np.pi * t / t[-1]) ** 2
     if kind == "bark":
         f = 520 - 1100 * t
         ph = 2 * np.pi * np.cumsum(f) / SR

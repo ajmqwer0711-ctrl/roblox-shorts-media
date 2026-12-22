@@ -48,6 +48,20 @@ What they share, and what to do:
 
 Render budget: ~4 s/frame at 540 px / 6 samples → a 50 s video takes ~80 min.
 
+## What our own channel data says (22 Dec 2026, first 9 Shorts, 7,360 views)
+
+- **The first second is the biggest leak.** Only 35% of views became engaged views (2,574 of 7,360).
+  Best: 40% ("MOM CAUGHT ME...") and 38% ("EVERY JUMP..."). Something must visibly change within
+  0.5 s; no slow openings, no dark first frame.
+- **Short + loop wins.** 11-16 s Shorts were watched 111-152% on average. "EVERY JUMP MAKES ME POORER"
+  (11 s) got 3,814 views, more than half of all views: one rule, escalating every few seconds, bright daylight.
+- **Long ones leak in the middle.** The 31 s one: 56% watched; 38% gone by 11 s, half gone by 16 s, a cliff
+  at 17.5 s (repeated staging, no new event). In anything over 20 s, bring a new event every 3-4 s.
+- **Dead endings.** Both curves drop sharply in the last second. End on the twist and cut straight back
+  to the start; no long "follow" card.
+- Two series: Leo & Max (emotional, 45-55 s) and **"EVERY ..."** with Milo (comedy, 20-25 s, bright,
+  one absurd rule, running counter, twist on the last beat). Alternate them.
+
 ## Steps
 
 1. **Setup**: see README "Setup" (venv in the repo root, `BPY_PYTHON`). `apt-get install -y` the
