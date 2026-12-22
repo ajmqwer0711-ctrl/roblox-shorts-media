@@ -164,7 +164,7 @@ def window(loc=(0, 3.02, 2.7), w=1.9, h=1.9, night_=True):
     """Window with sky behind; returns the moon (move its x/z)."""
     F = mat("winf", (0.9, 0.86, 0.78), 0.5); x, y, z = loc
     for a, b, c, d in ((w + 0.3, 0.16, 0, h / 2 + 0.07), (w + 0.3, 0.16, 0, -h / 2 - 0.07), (0.16, h, w / 2 + 0.07, 0), (0.16, h, -w / 2 - 0.07, 0)): box("wf", (a, 0.2, b), (x + c, y - 0.06, z + d), F, bevel=0.02)
-    plane("wsky", w, h, (x, y + 0.02, z), mat("wsky" + str(night_), (0.05, 0.09, 0.32) if night_ else (0.55, 0.85, 1.0), 1, emit=0.6 if night_ else 1.6)); m = None
+    plane("wsky", w, h, (x, y + 0.004, z), mat("wsky" + str(night_), (0.05, 0.09, 0.32) if night_ else (0.55, 0.85, 1.0), 1, emit=0.6 if night_ else 1.6)); m = None
     if night_: m = sphere("wmoon", (0.27, 0.02, 0.27), (x + 0.4, y - 0.02, z + 0.4), mat("wmoon", (1.0, 0.95, 0.78), 1, emit=2.4), None)
     return m
 

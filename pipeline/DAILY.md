@@ -201,6 +201,40 @@ narrator", "14-26 s" and "family comedy first" describe one kind of hit, not the
 7. **No guarantee for a small channel:** 8% of story channels with 5-20 videos have one Short over 100K views; the typical one gets 1-2K.
 8. **Gap found:** old Korean tales told in this style. The English versions found are slideshows with under 100 views and one with 1.1K, so supply is low;
    whether people want them is untested. They are public domain, tested by centuries of telling, and the owner is Korean. First test: story 010.
+9. **Sequels: only after a hit.** 256 pairs of Part 1 and Part 2 from 165 channels: Part 2 gets 0.76x the views of its Part 1 (median) and beats
+   it in 32% of the pairs. After a Part 1 with at least twice the channel's usual views, Part 2 still lands at about 2x the usual; after an
+   ordinary Part 1 it lands at 0.84x, so a new story is the better bet. Other uploads between the two made no clear difference, so a
+   Part 2 may wait a few days. (Our puppy Part 1 was at about 9x our median: Part 2 is justified. Make Part 3 only if Part 2 does well too.)
+
+### Two channels of our size, video by video (read 23 Dec 06:40 KST; public listings, publish times and transcripts)
+
+**@roboloxtales: first public video 17 Dec, 258 subscribers, 23 Shorts.** Same method as ours (3D block people, free models, a synthetic narrator).
+
+| Published (UTC) | What | Length | Views |
+|---|---|---|---|
+| 17 Dec 07:28 / 07:31 / 07:32 | three standalone stories | 53-83 s | 29.8K / 5.6K / 1.5K |
+| 17 Dec 08:30-08:34 | a six-part series, all at once | about 50 s | 12-31 each |
+| 17 Dec 15:30-20:30 | a second six-part series, one an hour | about 60 s | 28-49 each |
+| 18 Dec 12:30 | standalone: "Every lie makes you smaller, why is Mom shrinking?" | 79 s | 21.5K |
+| 19 Dec 07:56 / 08:03 / 10:04 / 12:33 | four standalone stories | 94-176 s | 10.8K / 10.5K / 25.4K / 1.2K |
+| 20 Dec 14:27 | the folktale of Baba Yaga, own version | 105 s | 17.0K |
+| 22 Dec 13:18 / 15:39 | two standalone stories | 112 / 68 s | 9.1K in 8 h / 4.3K in 6 h |
+
+**@BloxTales.officially: 48 Shorts of 20-29 s in about two days, one every 15 minutes.** Ten in a row got 700-3,500 views each; the other 38 got 0-15.
+
+What to take from it (three small channels including ours, so a strong hint, not proof):
+- **Only the first few uploads of a day get shown.** On both days with four or more uploads the first three did well and the rest did not; the twelve
+  episodes of 17 Dec still have under 50 views five days later. **A video wasted this way does not come back.** The next single upload,
+  16 hours later, did 21.5K. Ours looked the same on 22 Dec: 1.3K, 2.1K, 1.0K, then 7 and 0.
+- **Every video must stand alone.** "Last time..." and episode numbers: under 50 views. Same maker, same week, complete stories: 1.2K-29.8K.
+- **Narrated 70-110 s stories work on a tiny channel too**, also with a mom, a sibling or an old folktale in them. What was weak is the short
+  wordless family joke, not family itself.
+- **What the good ones share:** the strange rule is said in the first 3.5 s; one funny logical detail ("Grandpa forgot his knock. He's lived in the
+  garden since March"); a sibling pair; a skill or sound shown early as a joke that later solves everything; a countdown; the monster turns out to have a
+  reason; the last line repeats the rule or turns to the viewer ("count the plates in your house").
+- **The weakest standalone (1.2K)** was third person, 176 s, about one real university: an inside joke, nobody to love, no rule a stranger can feel.
+- **One sound returns in all of their stories** (a knock). Ours can have a signature of its own: the orange cat who used to be a tiger (story 010)
+  sitting somewhere in every later video, for viewers to find.
 
 Format to test (story 010): 90-120 s, first person, free narration, 40+ shots, planted clues, own version of an old tale.
 

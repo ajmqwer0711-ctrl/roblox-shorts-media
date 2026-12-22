@@ -321,9 +321,9 @@ def s20():
 
 
 def s21():
-    path("night", clear=9); T = Tiger(1.35); T.dress(True, skirt=False); T.place((-0.72, 0, 0), 0.0); H = hut((3.0, 15, 1.5), glow=6.0, detail=False); H.scale = (0.3,) * 3; sphere("knoll", (3.4, 2.2, 1.6), (3.0, 15.3, 0), mat("pgr2", (0.04, 0.08, 0.1), 0.95)); lamp("AREA", (-1.6, -4, 1.0), 150, (1.0, 0.5, 0.25), (-0.5, 0, 3.2), 1.0)
+    path("night", clear=9); T = Tiger(1.35); T.dress(True, skirt=False); T.place((-0.6, 0, 0), 0.0); H = hut((3.75, 15, 1.7), glow=6.0, detail=False); H.scale = (0.3,) * 3; sphere("knoll", (3.4, 2.2, 1.6), (3.75, 15.3, 0.2), mat("pgr2", (0.04, 0.08, 0.1), 0.95)); lamp("AREA", (-1.6, -4, 1.0), 150, (1.0, 0.5, 0.25), (-0.5, 0, 3.2), 1.0)
     def up(t):
-        k = ramp(t, 0.5, 1.0); T.pose(armL=(-1.5, 0, -0.95 + 0.06 * math.sin(t * 12)), armR=(-1.5, 0, 0.95 + 0.06 * math.sin(t * 12)), head=(0.08, 0, 0.75 * k)); T.tail(t, sp=4); T.ear(1.25, 0.05 * math.sin(t * 6)); T.claws(1.0); T.face("evil", t, (0.9 * ramp(t, 0.3, 0.5), 0)); cam((0.0, -5.4, 2.8), (0.05, 0, 3.0), 38, 9, (0, 0, 3))
+        k = ramp(t, 0.5, 1.0); T.pose(armL=(-1.5, 0, -0.95 + 0.06 * math.sin(t * 12)), armR=(-1.5, 0, 0.95 + 0.06 * math.sin(t * 12)), head=(0.08, 0, 0.75 * k)); T.tail(t, sp=4); T.ear(1.25, 0.05 * math.sin(t * 6)); T.claws(1.0); T.face("evil", t, (0.9 * ramp(t, 0.3, 0.5), 0)); cam((0.0, -6.7, 2.8), (0.03, 0, 2.95), 38, 9, (0, 0, 3))
     return dict(up=up)
 
 

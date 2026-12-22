@@ -409,13 +409,18 @@ def asleep(fan=True):
     m = bedroom(110, 230, 30, win=(-0.75, 3.02, 3.35), ward=False); bedding(0.75, 0.55); g = make_halmi(s=0.86); head_only(g); g.place((0.75, 1.5, 0.62 - 1.72), -0.08); return g, m
 
 
+def sill_cat(rz=0.8, loc=(-1.2, 2.82, 2.41), s=0.4):
+    """Signature of the channel: the cat who used to be a tiger (story 010) sits somewhere in every later video. Here: on the sill, watching the moon."""
+    e, up = cat(loc, s); e.rotation_euler = (0, 0, rz); return lambda t: up(t, (-0.2 + 0.03 * math.sin(t * 1.7), 0, 0.3))
+
+
 def dream(g, t): shut(g); g.neck.rotation_euler = (-0.42 + 0.03 * math.sin(t * 2.4), 0, 0.0)
 
 
 def s44():
-    g, m = asleep(); f = EFan((-0.75, 1.15, 0), 0.92, h=1.45); f.root.rotation_euler = (0, 0, 0.55); Z = [text_obj("zz", "Z", 0.26 + 0.1 * i, (0, 0, 0), mat("zz2", (0.75, 0.88, 1.0), 0.6, emit=0.7)) for i in range(3)]
+    g, m = asleep(); kt = sill_cat(); f = EFan((-0.75, 1.15, 0), 0.92, h=1.45); f.root.rotation_euler = (0, 0, 0.55); Z = [text_obj("zz", "Z", 0.26 + 0.1 * i, (0, 0, 0), mat("zz2", (0.75, 0.88, 1.0), 0.6, emit=0.7)) for i in range(3)]
     def up(t):
-        dream(g, t); f.up(t, 1, 0.3 * math.sin(t * 1.5))
+        dream(g, t); kt(t); f.up(t, 1, 0.3 * math.sin(t * 1.5))
         for i, z in enumerate(Z): p = (t * 0.6 + i * 0.33) % 1; z.location = (1.15 + 0.3 * p, 1.2, 1.35 + 1.0 * p); z.scale = (0.4 + 0.6 * p,) * 3
         cam((0.1, -5.1 + 0.25 * t, 2.8), (0.05, 0.9, 1.3), 40, 5.6)
     return dict(up=up)
@@ -444,9 +449,10 @@ def s48(): return toe(False, True)
 
 def reverse(close=False):
     g, m = asleep(); b = make_boy(); b.place((-1.0, 1.05, 0), 0.62); pf = paper_fan(b.sh["R"], (0, -0.12, -0.95)); b.fan = pf; f = EFan((-1.75, 2.35, 0), 0.8, h=1.3); f.root.rotation_euler = (0, 0, 0.3)
+    kt = sill_cat()
     if close: lamp("AREA", (0.2, -1.4, 2.6), 32, (0.95, 0.92, 0.95), (0.75, 1.4, 0.7), 0.8)
     def up(t):
-        f.up(0, 0); bow(f, 0.8); sit_down(b, t=t); fanning(b, t + 1.0, x=0.12, up=-0.92, tilt=1.36); b.face("happy", 0.5, (0.5, -0.5)); b.neck.rotation_euler = (0.18, 0, 0.12); dream(g, t)
+        kt(t); f.up(0, 0); bow(f, 0.8); sit_down(b, t=t); fanning(b, t + 1.0, x=0.12, up=-0.92, tilt=1.36); b.face("happy", 0.5, (0.5, -0.5)); b.neck.rotation_euler = (0.18, 0, 0.12); dream(g, t)
         if close:
             o = ramp(t, 0.3, 0.42) - ramp(t, 1.02, 1.12); wake(g); shut(g, both=o < 0.3, smile=t > 0.35); g.eyes[1].scale = (g.eyes[1].scale[0], g.eyes[1].scale[1], 0.15 * max(0.3, o)); cam((0.62, -2.2 + 0.15 * t, 2.0), (0.66, 1.4, 1.02), 44, 5.6)
         else: cam((0.05, -5.2 + 0.25 * t, 2.75), (0.0, 0.9, 1.55), 39, 5.6)
