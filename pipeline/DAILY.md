@@ -254,6 +254,21 @@ university: an inside joke, nobody to love. (Its numbered episodes got under 50,
   from the real dad). Last picture: a burnt pancake. **Take: a family story does travel when it has a strange premise, a countdown and a twist that changes what
   we already saw.** Our story 011 (fan, counting nights, "one enemy") has the same bones; the wordless Dad video has none of them.
 
+**Same channel, same slot, same narrator, all first upload of the day: only the story differs** (Roblox Story Vault, six days, so an observation, not proof):
+
+| Views | Length | Who tells it | What stands in the first 10 s | When "I" appears |
+|---|---|---|---|---|
+| 59.7K | 123 s | I, the insulted one | an insult, then it comes true (3-6 s) | 1 s |
+| 28.6K | 119 s | I, the forgotten best friend | "he completely forgot I existed" | 7 s |
+| 16.7K | 109 s | I, the kid of a busy dad | "the dad who came home was a robot, and he's way better" | 0 s |
+| 8.9K | 152 s | I, the hunted one | "everyone is hunting me. They think I'm the monster" | 1 s |
+| 1.7K (15 h old) | 111 s | I, a rich boy | a tour of a world: two sides, wings, cars, a gate, guards | 17 s |
+| 1.2K | 26 s | nobody ("a guy named Max") | a tour of a world: levels, chores, the mayor | never |
+
+**Take: open with something being done TO someone we can be, by someone they love or fear. Explaining the world first loses.** The rule of the world belongs
+after the first event, in one sentence. The 28.6K story also shows a clean plant: a matching key ring at 0:20, ignored, recognised at 1:40. A 26-second
+version of a story with a twist got only the test exposure, so short is not a shortcut either.
+
 **4. A signature.** One sound (a knock) returns in all of their stories. Ours: the orange cat who used to be a tiger (story 010) sits somewhere in every
 later video, for viewers to find.
 
