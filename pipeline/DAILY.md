@@ -36,7 +36,7 @@ family, pets, waiting, work), and keep `made_for_kids: false`.
    (support.google.com/youtube/answer/1311392).
 2. **Nothing of anyone else's.** No other animation, TikTok clip, TV or film voice, meme sound or fan art, not even
    as background. No story copied beat for beat. Learn only the pace and the kind of topic.
-3. **Own music and sound only.** Everything is synthesised in `compose.py`. No YouTube Audio Library song in Shorts
+3. **Own music and sound only.** Everything is synthesised in `compose.py` or `folk.py`. No YouTube Audio Library song in Shorts
    (part of the ad share goes to music costs), no trending sounds.
 4. **Nothing harsh.** No blood, torture, weapons, real injury, sexual or suggestive scenes, abuse, kidnapping,
    self-harm, drugs or alcohol, swearing. No jokes about someone's weight or looks (say "hungry", not
@@ -82,7 +82,7 @@ Measured as views ÷ the channel's median (TubeLab free tools + public search li
 | "DEER SAVED little NOOB's life?! 😱" | 103K | 69 s, recurring cast (noob + deer) |
 
 What they share, and what to do:
-1. **No narrator.** Music, sound effects, small creature sounds and short text cards carry the story,
+1. **No narrator** in this group (the 23 Dec study found narrated hits that are just as big). Music, sound effects, small creature sounds and short text cards carry the story,
    so it works in every language. Default to `"voice": null` + `cards` in config.json.
 2. **A cute, harmless character is mistreated → kindness → a tiny payoff moment** (Purple's
    "thank you" is the most-liked comment). Build anger first, then relief.
@@ -204,6 +204,14 @@ narrator", "14-26 s" and "family comedy first" describe one kind of hit, not the
 
 Format to test (story 010): 90-120 s, first person, free narration, 40+ shots, planted clues, own version of an old tale.
 
+**Say "folktale" or "legend", never "bedtime story" or "for kids"** in title, description and comments: the channel is not made for kids, and
+wording like that can get a video classified as children's content (no comments, fewer ads).
+
+Public-domain Korean tales still free to retell (check each with `ideachk.py`, find our own angle and ending, never retell one straight):
+the tiger and the dried persimmon (the tiger thinks "persimmon" is a monster scarier than him) · the green frog who always did the opposite ·
+the magpie bridge (two people who may meet one day a year) · the rabbit who said he left his liver at home · the gold axe and the silver axe ·
+the dokkaebi goblin's club · Heungbu and Nolbu (the swallow's gourd seeds) · Shim Cheong (the daughter and her blind father).
+
 ## Scoreboard: do the lessons hold on our own channel?
 
 Update this at every daily run, before picking topics. Windsor `get_data` (connector `youtube`): `video_view_count` and
@@ -242,13 +250,10 @@ Reading, all from very few videos, so nothing here is proof:
    gives views and durations (read only, no downloads). Emotional arc in ~50 s: hook (problem in the first 2 s) → escalation → low point → twist →
    payoff → a question that invites comments.
 3. **Write the story**: `stories/NNN-slug/` with `config.json` (shot durations, music moods per shot,
-   `sfx`, text `cards`), `meta.json`, `shots.py`, and `make_tex.py` if needed. Wordless is the
-   default (see `stories/002-stray-puppy`); a narrated story (`lines.json` + `voice`, see 001) only
-   when the idea needs words. Add
+   `sfx`, text `cards`), `meta.json`, `shots.py`, and `make_tex.py` if needed. Wordless: see
+   `stories/002-stray-puppy`. Narrated: see `stories/010-tail` and "Narrated stories" below; the old `lines.json` + `tts.py` way (001) is retired. Add
    new props/sets/hair to `lib3d.py` when the story needs them (keep old ones working).
-   Pick a voice that fits the narrator: `en-US-AnaNeural` (child), `en-US-AndrewNeural`,
-   `en-US-AvaNeural`, `en-US-BrianNeural`, `en-US-EmmaNeural`, `en-GB-MaisieNeural` (child).
-4. Narrated stories only: `tts.py` → set `dur` from its output. Total 45–60 s either way.
+4. Narrated stories only: voices and timeline first (`voices.py`, then the story's `plan.py`), pictures after. Total 90-120 s; wordless ones 14-60 s.
 5. **Check stills before rendering.** For every shot render 1–2 stills at `--res 270 --samples 4`,
    look at them (Read the png) and fix: faces visible and not blocked, characters not intersecting,
    camera not inside objects, the story beat readable without sound, brightness OK.
@@ -268,6 +273,19 @@ Reading, all from very few videos, so nothing here is proof:
 10. **Ask the owner** (push notification, then the summary in Korean): video link, title,
     description, tags, "08:00 KST에 공개할까요?". Wait for the answer and
     follow rule 3. If they ask for changes, make them first.
+
+## Narrated stories (`stories/010-tail` is the model)
+
+1. `script.json`: cast + lines `[speaker, "Text.", "caption if different"]`. Short present or past sentences, one idea each, a clue early, a returning
+   object, a last line that lands the feeling. Read it aloud: about 230 words for 100 s.
+2. `/home/user/ttsenv/bin/python voices.py <story>`: free voices that run offline (Kokoro, Apache-2.0; setup in README). Prints how much of every line a speech
+   recogniser understood; rewrite or respell lines below 100%. **Do not use Edge TTS** (`tts.py`) for new videos: its commercial terms are unclear.
+3. `plan.py` of the story: pauses and cuts are tied to words, so the picture changes on the word. Writes `plan.json`. Average shot 1.6 s.
+4. `shots.py`: `joseon.py` has old-Korea sets, hanbok, a tiger with faces, a cat, lanterns, paper doors; mouths follow the loudness in `plan.json`.
+   `stills2.sh <story> <sheet> "<shot> <t>" ...` makes a contact sheet. Look at **every** shot before the full render.
+5. `render_plan.sh <story> 720` in the background (about 70-90 min for 100 s). While it runs: `score.py` (music and effects from `folk.py`, placed on
+   shots and words), then `compose_plan.py <story> --audio`; it lists lines where the background is too loud.
+6. `compose_plan.py <story>` for the finished file. Then check: contact sheet of the finished video, speech recogniser on the mix, loudness -14 LUFS.
 
 ## Title / description / tags
 

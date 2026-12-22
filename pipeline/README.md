@@ -15,6 +15,11 @@ pipeline/
   tts.py          narration + word timings      python3 tts.py <story_dir>
   render.sh       render every shot              pipeline/render.sh <story_dir> [res=540] [samples=6]
   compose.py      frames + audio + captions      python3 compose.py <story_dir>   -> <story_dir>/final.mp4
+  comedy.py       faces, props and effects for fast comedy;  joseon.py  old-Korea sets, hanbok, tiger, cat, lanterns
+  folk.py         folk instruments and sound effects (synthesised)
+  voices.py       free offline voices + word timings;  compose_plan.py  frames + voices + score + captions for narrated stories
+  render_plan.sh  render a story that has a plan.json;  stills2.sh  contact sheet of chosen moments
+  ideachk.py      does this idea already exist as a Short?
   DAILY.md        runbook for the daily scheduled session
   topics.md       log of every story made (do not repeat a premise)
   stories/NNN-slug/
@@ -37,7 +42,16 @@ apt-get install -y fonts-nanum fonts-nanum-extra fonts-inter ffmpeg
 export BPY_PYTHON=$PWD/.venv/bin/python
 ```
 
-Edge TTS needs `speech.platform.bing.com` reachable; behind a proxy `tts.py` passes `$HTTPS_PROXY`.
+Voices for narrated stories (free, offline, Apache-2.0 models; used by `voices.py`):
+
+```bash
+python3 -m venv /home/user/ttsenv && /home/user/ttsenv/bin/pip install kokoro-onnx soundfile sherpa-onnx numpy
+mkdir -p /home/user/tts-models/asr && cd /home/user/tts-models
+K=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0; curl -LO $K/kokoro-v1.0.onnx; curl -LO $K/voices-v1.0.bin
+curl -L https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-zipformer-gigaspeech-2023-12-12.tar.bz2 | tar xj -C asr --strip-components=1
+```
+
+Old way, not for new videos: Edge TTS needs `speech.platform.bing.com` reachable; behind a proxy `tts.py` passes `$HTTPS_PROXY`.
 
 ## Making a story
 
