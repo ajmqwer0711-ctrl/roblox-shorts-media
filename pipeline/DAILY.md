@@ -55,7 +55,7 @@ days; **from 1 Feb 2027 new applicants need 20M**. Fan funding: 500 subscribers 
    Say it is an estimate: nobody can promise that a video goes viral.
 3. Send the owner all files with the ranking, title, description, tags, pinned-comment text, privacy and KST time,
    recommend one, and ask. Unapproved candidates stay in stock; list them in `topics.md`.
-4. Suggested slot 08:00 KST; at most 2 uploads a day, hours apart.
+4. Suggested slot 08:00 KST, **one upload a day** (two at most, 12 h apart): see "Spacing" under the scoreboard.
 5. After 2-3 days compare the ranking with the real numbers and note here what was wrong.
 
 On-screen systems used so far, so the next one can be different: LIES counter (004), premise line + name labels
@@ -236,6 +236,9 @@ Reading, all from very few videos, so nothing here is proof:
 - **Round 3** (hidden detail, question about the viewer's own life, third-person title) is untested. First test: 008, public since 23 Dec 04:56 KST.
 - **Round 4** (narrated 90-120 s story) is untested. First test: 010, once the owner approves it.
 - Until then keep one emotional story among each day's candidates.
+- **Spacing (all 14 public videos, read 23 Dec 06:30 KST).** Uploads already made public in the 24 h before a video, against its views:
+  0-2 before: 29, 54, 220, 249, 981, 1,273, 1,296, 1,680, 2,067 (median 981). 3 or more before: 0, 5, 7, 20, 3,815 (median 7; the 0 was only
+  1.6 h old). Suggestive, not proof (about 6% by chance), but waiting costs nothing: publish one a day and never put a strong video behind others.
 - **From about 25-26 Dec** the retention of the 22 Dec videos is readable: note where viewers leave, compare the four, and change
   or drop the rules that did not hold. Tell the owner in plain Korean.
 
