@@ -1,0 +1,217 @@
+{
+ "cast": {
+  "N": {
+   "voice": "am_puck",
+   "speed": 1.0,
+   "semi": 4.2
+  },
+  "G": {
+   "voice": "am_onyx",
+   "speed": 0.92,
+   "semi": -3.0
+  }
+ },
+ "lines": [
+  [
+   "N",
+   "I lent a goblin three dollars."
+  ],
+  [
+   "N",
+   "He wouldn't say what for."
+  ],
+  [
+   "N",
+   "He's been paying me back every night, for two years."
+  ],
+  [
+   "G",
+   "Three dollars. As promised."
+  ],
+  [
+   "N",
+   "In Korea, goblins are huge, and very forgetful."
+  ],
+  [
+   "N",
+   "He pays me. He goes home. He forgets he paid me."
+  ],
+  [
+   "N",
+   "He forgets everything. Except nine o'clock."
+  ],
+  [
+   "G",
+   "Three dollars. As promised."
+  ],
+  [
+   "N",
+   "I was going to tell him. But I was ten. And I wanted a bike."
+  ],
+  [
+   "N",
+   "Then, he ran out of coins."
+  ],
+  [
+   "G",
+   "This is worth three dollars."
+  ],
+  [
+   "N",
+   "The next night, a lamp. Then, half a couch. Then, the other half. Then, a door.",
+   "The next night, a lamp. Then, half a couch. Then, the other half. Then... a door."
+  ],
+  [
+   "N",
+   "Whose door is this?"
+  ],
+  [
+   "G",
+   "Nobody's.",
+   "...Nobody's.",
+   {
+    "speed": 0.82
+   }
+  ],
+  [
+   "N",
+   "My mom works nights. She thinks I have a very weird hobby."
+  ],
+  [
+   "N",
+   "Then he brought his club. A goblin never gives away his club."
+  ],
+  [
+   "N",
+   "The next night, nine o'clock came. He didn't.",
+   "",
+   {
+    "speed": 0.9
+   }
+  ],
+  [
+   "N",
+   "Ten.",
+   "",
+   {
+    "speed": 0.84
+   }
+  ],
+  [
+   "N",
+   "Eleven.",
+   "",
+   {
+    "speed": 0.84
+   }
+  ],
+  [
+   "N",
+   "So I took the lamp, and climbed the mountain."
+  ],
+  [
+   "N",
+   "His cave had no door. No lamp. No couch.",
+   "",
+   {
+    "speed": 0.92
+   }
+  ],
+  [
+   "N",
+   "Just a doorbell.",
+   "",
+   {
+    "speed": 0.88
+   }
+  ],
+  [
+   "N",
+   "It still had the price on it.",
+   "",
+   {
+    "speed": 0.86
+   }
+  ],
+  [
+   "N",
+   "Three dollars.",
+   "",
+   {
+    "speed": 0.8
+   }
+  ],
+  [
+   "N",
+   "So I rang it.",
+   "",
+   {
+    "speed": 0.88
+   }
+  ],
+  [
+   "G",
+   "Is that for me?",
+   "...Is that... for me?",
+   {
+    "speed": 0.8
+   }
+  ],
+  [
+   "G",
+   "I'm sorry. I have nothing left.",
+   "",
+   {
+    "speed": 0.84
+   }
+  ],
+  [
+   "N",
+   "You paid me back the first night.",
+   "",
+   {
+    "speed": 0.92
+   }
+  ],
+  [
+   "G",
+   "I know.",
+   "...I know.",
+   {
+    "speed": 0.8
+   }
+  ],
+  [
+   "N",
+   "He never forgot. He just didn't know you can visit without a reason.",
+   "",
+   {
+    "speed": 0.88
+   }
+  ],
+  [
+   "N",
+   "We carried everything home. The chicken walked."
+  ],
+  [
+   "N",
+   "I finally bought my bike. It has two seats."
+  ],
+  [
+   "N",
+   "And I borrowed three dollars from him.",
+   "",
+   {
+    "speed": 0.92
+   }
+  ],
+  [
+   "N",
+   "Three dollars. As promised.",
+   "",
+   {
+    "speed": 0.92
+   }
+  ]
+ ]
+}
