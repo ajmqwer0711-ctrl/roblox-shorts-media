@@ -1,1 +1,1 @@
-{"cap_y": 1395, "colors": {"N": "FFE100", "G": "C9A2FF"}, "voice_gain": 1.0, "music_gain": 0.42, "fx_gain": 0.6, "duck": 0.66, "fx_duck": 0.5, "bloom": 0.35, "title_slug": "three-dollars"}
+{"cap_y": 1395, "colors": {"N": "FFE100", "G": "C9A2FF"}, "voice_gain": {}, "music_gain": 0.42, "fx_gain": 0.6, "duck": 0.66, "fx_duck": 0.5, "bloom": 0.35, "title_slug": "three-dollars"}

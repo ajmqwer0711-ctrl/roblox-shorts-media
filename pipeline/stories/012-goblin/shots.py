@@ -369,10 +369,11 @@ def s28():
 
 
 def s29():
-    e, d = outside(warm=320, key=500); lamp("AREA", (7, -3.4, 4), 460, (1.0, 0.86, 0.7), (0, -1.6, 1.8), 2.5); g = Goblin(); j = make_jun(); c = club(s=1.15); k = at(15, 11) + 0.12
-    def up(t):
-        tug = 0.09 * math.sin(max(0, t - 0.25) * 11) * (t < k) ; r = ramp(t, k, k + 0.16); g.place((-0.55, -4.25, 0), PI); g.lean(1.0, -0.42, (0.12, 0, 0)); g.face("sad", 0.5 + t, (0.0, -0.9)); g.ear(-0.8); g.rest(); y0 = -0.95 + tug + 0.42 * r; c.location = (0.0, y0, 1.12); c.rotation_euler = (1.52, 0, 0); g.reach("L", (-0.42, -1.95 + tug * (1 - r), 1.0), palm=(0.25, 0.1, 1), fingers=(1, 0.35, 0), pole=(-0.7, 0.5, -1), curl=lerp(0.55, 0.0, r)); g.reach("R", (0.5, -1.55 + tug * (1 - r), 1.0), palm=(-0.25, 0.1, 1), fingers=(-1, 0.35, 0), pole=(0.7, 0.5, -1), curl=lerp(0.55, 0.05, r))
-        j.place((0.0, -0.32 + 0.35 * r, 0.12), 0); pose(j, armL=(-1.4, 0, -0.32), armR=(-1.4, 0, 0.32), head=(-0.1, 0, 0), body_rot=(-0.16 - 1.2 * tug - 0.25 * r, 0, 0)); j.face("neutral" if t < k else "shock", 0.5, (0, 0.3)); cam((6.6, -3.7, 1.8), (0.0, -1.55, 1.85), 38, 8, (0, -1.6, 1.6))
+    e, d = outside(warm=320, key=500); lamp("AREA", (6, -1.2, 4.4), 420, (1.0, 0.86, 0.7), (0, -2.6, 1.8), 2.5); g = Goblin(); j = make_jun(); c = club(s=1.25); k = at(15, 11) + 0.12
+    def up(t):  # he holds on to it one second too long
+        tug = 0.09 * math.sin(max(0, t - 0.25) * 11) * (t < k); r = ramp(t, k, k + 0.16); g.place((-0.35, -5.95, 0), PI); g.lean(0.86, -0.36, (0.16, 0, -0.62)); g.face("sad", 0.5 + t, (0.0, -0.9)); g.ear(-0.8); g.rest(); y0 = -1.65 + tug + 0.3 * r; c.location = (0.0, y0, 1.14); c.rotation_euler = (1.5, 0, 0)
+        g.reach("L", (-0.62, -3.6 + tug * (1 - r), 1.06), palm=(0.35, 0.1, 1), fingers=(1, 0.2, 0), pole=(-0.7, 0.5, -1), curl=lerp(0.6, 0.0, r)); g.reach("R", (0.72, -4.2, 0.75), palm=(-0.6, -1, 0.1), fingers=(0, 0.1, -1), pole=(0.8, 0.5, -0.6), curl=0.3)
+        j.place((0.0, -0.97 + 0.24 * r, 0.12), 0); pose(j, armL=(-1.4, 0, -0.32), armR=(-1.4, 0, 0.32), head=(-0.1, 0, 0.5), body_rot=(-0.16 - 1.2 * tug - 0.25 * r, 0, 0)); j.face("neutral" if t < k else "shock", 0.5, (0, 0.3)); cam((6.1, -1.25, 1.9), (-0.1, -2.2, 1.75), 27.5, 8, (0, -2.6, 1.8))
     return dict(up=up)
 
 
