@@ -271,6 +271,23 @@ university: an inside joke, nobody to love. (Its numbered episodes got under 50,
 after the first event, in one sentence. The 28.6K story also shows a clean plant: a matching key ring at 0:20, ignored, recognised at 1:40. A 26-second
 version of a story with a twist got only the test exposure, so short is not a shortcut either.
 
+**Read 23 Dec 11:00 KST: two channels that work the way we do (scripts and public view counts; what to learn, never to copy)**
+
+*@roboloxtales, 22 Dec: four uploads in one day, all four tested* (306 subscribers now, 258 five hours before): "Never Answer Your Own Voice" 20.3K after 12.6 h (112 s),
+"Don't Blink When The Snowmen Turn Around" 9.0K after 10 h (68 s), "Every Word He Says Falls Out Of His Mouth" 4.4K after 5 h (69 s), "Never Count The Stars"
+1.0K after 2.5 h (97 s). So the number of uploads a day that get shown differs from channel to channel; ours is still being measured. What the four share:
+- The rule has a number in it and one small person who cannot keep it (60 seconds to lock the windows; a brother who cannot go 3 seconds without blinking; 99).
+- The one silly thing the hero does at the start is the thing that wins (the embarrassing knock, the stutter word, shouting wrong numbers).
+- The last line takes the happy ending back in at most eight words ("Then my phone rang. It was mom." / "And then it blinked." / "One hundred.").
+
+*@goedamrox (Korean narrator, English titles added; first video 10 Nov, 76 Shorts of 160-180 s, 30.5K subscribers).* Of the nine I looked up, Korean folklore leads:
+the tiger that copies Mom's voice 231K, wrestling a goblin 160K, the ghost that tries on shoes 130K, the ghost without a face 66K. World-rule stories: tear gems 44K, dog on
+the last bus 34K, Mom's text message 20K, snowman 17K, group photo 5K (two days old). Two things follow:
+- **Korean folklore is wanted, and in English that shelf is still nearly empty.** But "nobody has it in block style" is no longer true: check this channel
+  before writing a folktale, and keep our own story (ours: a goblin who pays back three dollars every night because he is lonely; theirs: a wrestling match).
+- Every script has the same frame (village rule, three comic victims, the hero's flaw, "subscribe quick", the flaw becomes the weapon, "didn't hit like?"). The first ones
+  got 130-231K, the ones of the last week 5-34K. It may be the subject, the season or the sameness; for us it is one more reason to change the frame each time.
+
 **A 23.6M story, shot by shot** (oLwFSXEk3wM, 3 Dec, 151 s, 430K likes; two towns hang from a giant hand, two friends must play rock-paper-scissors against each
 other; watched scene by scene 23 Dec 09:20 KST). What to learn, never to copy:
 - *Cut speed:* 61 shots, 2.0 s per shot in the first 10 s, about 2.5 s after. **Ours are already faster (010: 1.6 s, 011: 1.45 s), so cutting faster is not the lever.**
@@ -427,9 +444,9 @@ Reading, all from very few videos, so nothing here is proof:
 
 **First ideas are everybody's ideas (searched 23 Dec 06:50 KST with `ideachk.py`).** A machine that sells what you lost: 40+ versions, most from this month.
 Mom's eyes in the back of her head: two hits (3.2M, 1.5M) and a row of copies at 1-25K. Mom packs two lunches, selling memories, grandpa forgets me: the same.
-What comes to mind in the first minute has come to everyone's mind. **Search before writing, and start from Korean material: that shelf is nearly empty.**
+What comes to mind in the first minute has come to everyone's mind. **Search before writing, and start from Korean material: in English that shelf is nearly empty** (one Korean-language block channel, @goedamrox, does folktales: check it too).
 
-Next stories, best first (own angle on public-domain Korean tales; nobody has them in block style yet):
+Next stories, best first (own angle on public-domain Korean tales):
 
 1. ~~The goblin who pays me back every night.~~ Built: story 012.
 2. **The tiger and the persimmon**, told by the tiger: "I am the scariest thing on this mountain. Then I heard about Persimmon." Full draft in
