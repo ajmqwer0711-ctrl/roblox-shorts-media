@@ -119,9 +119,9 @@ def pair(x=0.0):
 def s6():
     d, m, L = pair(); u = at(4, 3) - 0.14
     def up(t):
-        k = ramp(t, u - 0.1, u + 0.02); m.place((0.78, -2.6, 0), -0.55); pose(m, armL=(-0.35, 0, -0.1), armR=(-0.35, 0, 0.1), head=(0.12 - 0.22 * k, 0, 0), body_rot=(0.2 - 0.16 * k, 0, 0)); m.face("happy" if t < u else "shock", 0.5, (-0.4, -0.5)); talk_mouth(m, 0.8 * abs(math.sin(t * 15))) if t < u - 0.04 else None
+        k = ramp(t, u - 0.1, u + 0.02); m.place((0.66, -2.6, 0), -0.4); pose(m, armL=(-0.35, 0, -0.1), armR=(-0.35, 0, 0.1), head=(0.12 - 0.16 * k, 0, 0), body_rot=(0.2 - 0.16 * k, 0, 0)); m.face("happy" if t < u else "shock", 0.5, (-0.4, -0.5)); talk_mouth(m, 0.8 * abs(math.sin(t * 15))) if t < u - 0.04 else None
         if t >= u: [setattr(o, "hide_render", True) for o in m.mouths.values()]; m.mouths["flat"].hide_render = False; m.kids_follow()
-        d.place((-0.62, -2.95, 0), 0.8); pose(d, armL=(0, 0, 0.45), armR=(lerp(-0.4, -2.42, k), 0, lerp(-0.1, 0.12, k)), head=(-0.3, 0, 0.1)); d.face("angry", 0.5, (0.4, 0.5)); cam((0.0, -7.7, 1.75), (0.1, -2.7, 1.48), 40, 7, (0, -2.9, 1.6)); kick(t, u, 0.03)
+        d.place((-0.4, -3.0, 0), 0.95); pose(d, armL=(0, 0, 0.45), armR=(lerp(-0.4, -2.22, k), 0, lerp(-0.1, 0.7, k)), head=(-0.3, 0, -0.1)); d.face("angry", 0.5, (0.4, 0.5)); cam((0.0, -7.7, 1.75), (0.1, -2.7, 1.48), 40, 7, (0, -2.9, 1.6)); kick(t, u, 0.03)
     return dict(up=up)
 
 
@@ -217,7 +217,7 @@ def big_jar(loc, s=1.0):
 
 
 def s16():
-    yard("night", 1.5, 0.75, warm=60, moon=(6, 40, 17)); m = make_seya(); carry(m, "meat"); big_jar((-1.0, -4.1, 0)); d = make_dol(pot_=False); J = mat("onggi", (0.24, 0.1, 0.05), 0.25); cyl("lid", 0.98, 0.12, (0, 0.02, 0.66), J, d.head, r2=0.9, seg=30); sphere("lidk", (0.2, 0.2, 0.14), (0, 0.02, 0.8), J, d.head, seg=16); lamp("AREA", (-2.4, -7.5, 2.8), 70, (0.9, 0.9, 1.0), (-0.6, -4, 1.3), 1.0); lamp("AREA", (2.6, -6.0, 2.6), 110, (0.86, 0.9, 1.0), (0.4, -1.9, 1.8), 1.2)
+    yard("night", 1.5, 0.75, warm=60, moon=(6, 40, 17)); m = make_seya(); carry(m, "meat"); big_jar((-1.0, -4.1, 0)); d = make_dol(pot_=False); [setattr(o, "hide_render", True) for p in d.hip.values() for o in p.children_recursive]; J = mat("onggi", (0.24, 0.1, 0.05), 0.25); cyl("lid", 0.98, 0.12, (0, 0.02, 0.66), J, d.head, r2=0.9, seg=30); sphere("lidk", (0.2, 0.2, 0.14), (0, 0.02, 0.8), J, d.head, seg=16); lamp("AREA", (-2.4, -7.5, 2.8), 70, (0.9, 0.9, 1.0), (-0.6, -4, 1.3), 1.0); lamp("AREA", (2.6, -6.0, 2.6), 110, (0.86, 0.9, 1.0), (0.4, -1.9, 1.8), 1.2)
     def up(t):
         x = lerp(-0.4, 0.72, t / D); s = abs(math.sin(t * 8)); g = 0.7 * math.sin(t * 5.2); m.place((x, -1.9, 0.09 * s), PI / 2 - 0.62); pose(m, head=(0.05, 0, -0.35 + g), body_rot=(0.14, 0, 0), **ARMS); m.skirt.rotation_euler = (0.1 * math.sin(t * 8), 0, 0); m.face("neutral", 0.5, (0.6 * g, 0)); k = ramp(t, 0.3, 0.55); d.place((-1.0, -4.1, lerp(-1.02, -0.3, k)), 0.35); pose(d, head=(0, 0, 0.45 * ramp(t, 0.5, D))); d.face("neutral", 0.5, (0.7, 0.2)); squint(d, 0.62); cam((0.05, -9.6, 1.85), (0.12, -2.4, 1.5), 38, 8, (0, -3.2, 1.5))
     return dict(up=up)
@@ -226,7 +226,7 @@ def s16():
 SL = 0.3
 def path(up_=True, moon=(5.8, 40, 13.5)):
     """The mountain path seen from the side. up_: rises to the right."""
-    moon_sky(moon, 4.2, n=90, glow=1.8); ridge(5.0, 3.0, 36, (0.018, 0.03, 0.075), 6); g = 1 if up_ else -1; o = box("slope", (60, 14, 6), (0, 4.0, 0), mat("kground2", (0.075, 0.12, 0.095), 0.95)); o.rotation_euler = (0, -SL * g, 0); o.location = (0, 4.0, -3.0 / math.cos(SL)); lamp("AREA", (-3, -9, 5), 420, (0.6, 0.72, 1.0), (0, 0, 1.2), 3.5); lamp("AREA", (6, 5, 8), 420, (0.5, 0.62, 1.0), (0, 0, 1.2), 2.5); r = random.Random(3)
+    moon_sky(moon, 4.2, n=90, glow=1.8); ridge(5.0, 3.0, 36, (0.018, 0.03, 0.075), 6); g = 1 if up_ else -1; o = box("slope", (60, 14, 6), (0, 4.0, 0), mat("kground2", (0.12, 0.18, 0.14), 0.95)); o.rotation_euler = (0, -SL * g, 0); o.location = (0, 4.0, -3.0 / math.cos(SL)); lamp("AREA", (-3, -9, 5), 780, (0.66, 0.76, 1.0), (0, 0, 1.2), 3.5); lamp("AREA", (6, 5, 8), 420, (0.5, 0.62, 1.0), (0, 0, 1.2), 2.5); r = random.Random(3)
     for i in range(26): x, y = r.uniform(-7, 7), r.choice((r.uniform(1.6, 6), r.uniform(-2.8, -1.4))); rock((r.uniform(0.12, 0.4),) * 3, (x, y, slope(x, g)), i, None, 2)
     for x, y, s in ((-4.6, 5.5, 1.3), (4.4, 6.5, 1.1), (0.3, 8.0, 1.5)): pine_k((x, y, slope(x, g) - 0.4), s)
     return g
@@ -285,7 +285,7 @@ def s20():
 
 def s21():
     place_night(0, lan=60); m = sitter(); B = Beast(); B.place((1.25, 5.4 + NOSE, 0), 0.05); tl = at(10, 5)
-    def up(t): calm(m, t, head=(0.03 * math.sin(t * 2), 0, 0)); B.stand(t, 0, 1, (0.0, 0, 0)); show(B.root, t > tl - 0.1); B.look("glow", t + 0.9); [setattr(o, "scale", (0.19, 0.05, 0.2 * max(0.05, ramp(t, tl - 0.08, tl + 0.12)) * (0.1 if tl + 0.62 < t < tl + 0.72 else 1))) for o in B.glow] if t > tl - 0.1 else None; cam((-0.02, -7.2 + 0.28 * t, 1.75), (-0.12, -2.7, 1.5), 42, 4.0, (SX, LINE_Y - 0.4, 1.45))
+    def up(t): calm(m, t, head=(0.03 * math.sin(t * 2), 0, 0)); B.stand(t, 0, 1, (0.0, 0, 0)); B.look("glow", 0.5); show(B.root, False); [(setattr(o, "hide_render", t < tl - 0.1), setattr(o, "scale", (0.19, 0.05, 0.2 * max(0.05, ramp(t, tl - 0.1, tl + 0.12)) * (0.1 if tl + 0.5 < t < tl + 0.6 else 1)))) for o in B.glow]; cam((-0.02, -7.2 + 0.28 * t, 1.75), (-0.12, -2.7, 1.5), 42, 4.0, (SX, LINE_Y - 0.4, 1.45))
     return dict(up=up)
 
 
@@ -323,7 +323,7 @@ def s24():
 
 
 def nights(n, moon):
-    b = place_night(n, moon=moon); m = sitter(); B = Beast(); return m, B, hops(8, (OX, 0.8), 1.5, n + 5)
+    b = place_night(n, lan=70, moon=moon); m = sitter(); B = Beast(); return m, B, hops(8, (OX, 0.8), 1.5, n + 5)
 NINE, EIGHT, SEVEN = 2.1, 1.0, -0.1  # how far his nose is from us (y)
 
 
@@ -397,11 +397,11 @@ def s32():
 
 
 def s33():
-    m, B, H = lap(); g, op = scissors(None, (0, 0, 0), 0.62); st = [box("glt", (0.025, 0.01, l), (0, 0, 0), mat("glint", (1, 1, 1), 0.5, emit=14), bevel=0) for l in (0.62, 0.42)]; ts = at(16, 5)
+    m, B, H = lap(); lamp("AREA", (-2.6, -5.6, 2.4), 40, (0.86, 0.92, 1.0), (-1.4, -3.2, 1.9), 0.8); g, op = scissors(None, (0, 0, 0), 0.72); st = [box("glt", (0.025, 0.01, l), (0, 0, 0), mat("glint", (1, 1, 1), 0.5, emit=14), bevel=0) for l in (0.62, 0.42)]; ts = at(16, 5)
     def up(t):
-        k = ramp(t, 0.45, 0.95); o = elastic(t, ts, 0.05, 0.42, 0.45) if t > ts else 0.05; on_lap(B, t, 1, 0.6); B.look("sleep"); seat(m, (LX, LINE_Y, 0), 0.1, t, (0.1, 0, 0.18 * k), (-0.7, 0, -0.1), (lerp(-0.4, -2.05, k), 0, -0.12)); m.face("neutral", 0.5, (-0.6 * k, 0.1 * k - 0.4 * (1 - k))); q = W(m.sh["R"], (0, -0.12, -0.86)); g.location = q + V3((-0.05, -0.1, 0.42)); g.rotation_euler = (0.1, 0.12, 0.3); op(o); show(g, k > 0.05); f = bump(t, ts + 0.02, ts + 0.4); c = g.location + V3((-0.22, -0.12, 0.55))
+        k = ramp(t, 0.45, 0.95); o = elastic(t, ts, 0.05, 0.42, 0.45) if t > ts else 0.05; on_lap(B, t, 1, 0.6); B.look("sleep"); seat(m, (LX, LINE_Y, 0), 0.1, t, (0.1, 0, 0.18 * k), (-0.7, 0, -0.1), (lerp(-0.4, -1.95, k), 0, 0.02)); m.face("neutral", 0.5, (-0.6 * k, 0.1 * k - 0.4 * (1 - k))); q = W(m.sh["R"], (0, -0.12, -0.86)); g.location = q + V3((-0.05, -0.1, 0.42)); g.rotation_euler = (0.1, 0.12, 0.3); op(o); show(g, k > 0.05); f = bump(t, ts + 0.02, ts + 0.4); c = g.location + V3((-0.22, -0.12, 0.55))
         for i, b in enumerate(st): b.location = c; b.rotation_euler = (0, PI2 * i + t * 2, 0); b.scale = (f + 0.001,) * 3; show(b, f > 0.02)
-        H(t, None, 0.5); cam((-0.3, -7.2 + 0.1 * t, 3.5), (-0.42, -2.9, 1.42), 42, 8, (-0.5, -3, 1.6))
+        H(t, None, 0.5); cam((-0.75, -7.5 + 0.12 * t, 3.2), (-0.92, -2.9, 1.52), 36, 8, (-1.0, -3.1, 1.7))
     return dict(up=up)
 
 
@@ -414,7 +414,7 @@ def s34():
 def s35():
     m, B, H = lap(); g, op = scissors(None, (0, 0, 0), 0.62); seat(m, (SX, LINE_Y, 0), 0.04, 0); tc = 0.3; w2 = big_whisker(None, (0, 0, 0), 0.95, 0.017)
     def up(t):
-        on_lap(B, 0.4, 1, 0.0); R = B.head; c = W(R, (0.42, -2.5, 0.42)); q = W(R, (0.12, -0.5, -0.02)); p = W(R, (0.62, -0.92, -0.22)); k = ramp(t, tc - 0.12, tc); g.location = p + V3((0.0, 0, -0.3)); g.rotation_euler = (0.0, 0.5, 0.95); op(lerp(0.42, 0.0, k) if t < tc + 0.12 else 0.2); show(B.one, t < tc); show(w2, t >= tc); u = max(0, t - tc); w2.location = W(R, (0.72, -0.9, -0.2)) + V3((0.03 * u, -0.05 * u, 0.12 * u)); w2.rotation_euler = (0, PI2 - 0.2 - 1.2 * u, 0.9); B.look("one" if tc + 0.12 < t < tc + 0.5 else "sleep", 0.5, (0.2, -0.2)); m.root.location.z = -9; cam(tuple(c), tuple(q), 40, 6, tuple(W(R, (0.3, -0.7, -0.1)))); kick(t, tc, 0.02)
+        on_lap(B, 0.4, 1, 0.0); R = B.head; c = W(R, (0.8, -2.95, 0.42)); q = W(R, (0.56, -0.5, -0.04)); p = W(R, (0.86, -0.9, -0.2)); k = ramp(t, tc - 0.12, tc); g.location = p + V3((0.0, -0.05, -0.36 - 0.5 * (1 - ramp(t, 0.0, 0.16)) - 0.7 * ramp(t, tc + 0.18, tc + 0.4))); g.rotation_euler = (0.0, 0.1, 0.0); op(lerp(0.42, 0.0, k) if t < tc + 0.12 else 0.2); show(B.one, t < tc); show(w2, t >= tc); u = max(0, t - tc); w2.location = W(R, (0.72, -0.9, -0.2)) + V3((0.03 * u, -0.05 * u, 0.12 * u)); w2.rotation_euler = (0, PI2 - 0.2 - 1.2 * u, 0.9); B.look("one" if tc + 0.12 < t < tc + 0.5 else "sleep", 0.5, (0.2, -0.2)); m.root.location.z = -9; cam(tuple(c), tuple(q), 40, 6, tuple(W(R, (0.3, -0.7, -0.1)))); kick(t, tc, 0.02)
     return dict(up=up)
 
 
@@ -575,11 +575,11 @@ def s50():
 
 
 def s51():
-    f, h, m, w = two(); tb = at(25, 0) + 0.04; FL = [sphere("blu", (0.2, 0.18, 0.5), (0.1, 0.5, 0.3), mat("bluef", (0.25, 0.5, 1.0), 0.6, emit=12.0), seg=14) for _ in range(5)]; L = lamp("POINT", (0.1, 0.2, 1.0), 0, (0.35, 0.55, 1.0), size=0.4)
+    f, h, m, w = two(); tb = at(25, 0) + 0.04; FL = [sphere("blu", (0.2, 0.18, 0.5), (0.1, 0.5, 0.3), mat("bluef", (0.06, 0.22, 1.0), 0.6, emit=5.0), seg=14) for _ in range(5)]; L = lamp("POINT", (0.1, 0.2, 1.0), 0, (0.2, 0.42, 1.0), size=0.4)
     def up(t):
         f(t); u = t - tb; k = ramp(t, tb, tb + 0.16); low(h, HL, 0.6, 0.55, armL=(-1.25, 0, -0.35), armR=(-0.4, 0, 0.1), head=(0.15, 0, 0.0)); h.face("neutral", 0.5, (0.3, -0.5)); low(m, (SY[0] - 0.12 * k, SY[1], 0), -0.8, 0.6, armL=(lerp(-0.6, -1.7, k), 0, 0), armR=(lerp(-0.6, -1.7, k), 0, 0.2), body_rot=(0.12 + 0.35 * k, 0, 0), head=(-0.2 * k, 0, 0)); m.face("shock", 0.5, (-0.4, -0.6)); talk_mouth(m, say("M", t)); a = W(h.sh["L"], (0, -0.16, -0.95)); w.location = V3((lerp(a.x, 0.1, min(1, t / tb)), 0.5, lerp(a.z, 0.4, min(1, (t / tb) ** 2)))); w.rotation_euler = (0, 0.6 + 2 * t, 0); show(w, t < tb); g = bump(t, tb, tb + 0.6)
         for i, o in enumerate(FL): show(o, g > 0.02); q = g * (0.8 + 0.3 * math.sin(t * 19 + i * 2)); o.location = (0.1 + 0.2 * math.cos(i * 1.3), 0.5 + 0.1 * math.sin(i * 1.3), 0.3 + 0.5 * q); o.scale = (0.2 * q + 0.001, 0.16 * q + 0.001, 0.75 * q + 0.001)
-        L.data.energy = 700 * g; cam(ROOM[0], ROOM[1], ROOM[2], 8, (0, 1.0, 1.5)); kick(t, tb, 0.04)
+        L.data.energy = 330 * g; cam(ROOM[0], ROOM[1], ROOM[2], 8, (0, 1.0, 1.5)); kick(t, tb, 0.04)
     return dict(up=up)
 
 
@@ -637,7 +637,7 @@ def s56():
 def s57():
     h, d, b, bu, st, du = on_porch(); ck = [sphere("chk", (0.2, 0.16, 0.19), (0.34 * x, -0.4, -0.19), KSKIN, d.head, seg=18) for x in (1, -1)]; tg = at(28, 7); FY = [sphere("fly", (0.07, 0.06, 0.05), (0, 0, 0), mat("dump", (1.0, 0.96, 0.86), 0.5), seg=10) for _ in range(5)]; T = [sphere("ter", (0.05, 0.03, 0.05), (0, 0, 0), TEAR, d.head, seg=12) for _ in "abcd"]; q0 = tuple(b.location)
     def up(t):
-        g = ramp(t, tg - 0.12, tg + 0.12); s = math.sin(t * 26); porch_sit(d, t, (lerp(-1.75 + 0.28 * s, -1.95, g), 0, lerp(0.42, 0.42, g)), (0.02 + 0.05 * s * (1 - g) - 0.38 * g, 0, 0.0), z=0.03 * abs(s) * (1 - g)); d.sh["L"].rotation_euler = (lerp(-1.05, -1.95, g), 0, -0.42); st.rotation_euler = (1.0, 0, 0.2); show(st, g < 0.5); b.location = tuple(V3(q0).lerp(V3((0, -0.82, 2.42)), g)); b.rotation_euler = (1.25 * g, 0, 0); bu(t); d.face("grin", 0.5)
+        g = ramp(t, tg - 0.12, tg + 0.12); s = math.sin(t * 26); porch_sit(d, t, (lerp(-1.75 + 0.28 * s, -1.95, g), 0, lerp(0.42, 0.42, g)), (0.02 + 0.05 * s * (1 - g) - 0.38 * g, 0, 0.0), z=0.03 * abs(s) * (1 - g)); d.sh["L"].rotation_euler = (lerp(-1.05, -1.95, g), 0, -0.42); st.rotation_euler = (1.0, 0, 0.2); show(st, g < 0.5); b.location = tuple(V3(q0).lerp(V3((0, -1.02, 2.3)), g)); b.rotation_euler = (-1.15 * g, 0, 0); bu(t); d.face("grin", 0.5)
         for i, o in enumerate(ck): u = 0.5 + 0.5 * math.sin(t * 13 + i * PI); o.scale = (0.17 + 0.06 * u, 0.14 + 0.05 * u, 0.16 + 0.05 * u)
         for i, o in enumerate(T): u = (t * 1.1 + i * 0.25) % 1.0; o.location = ((0.24 if i % 2 else -0.24), -0.475, -0.02 - 0.36 * u); o.scale = (0.045, 0.03, 0.055 * (1 - 0.4 * u))
         for i, o in enumerate(FY): u = (t * 1.7 + i * 0.2) % 1.0; show(o, g < 0.4); o.location = (BX + (i - 2) * 0.22 * (0.4 + u), 3.05 - 0.25 * u, 1.35 + 1.5 * u - 1.9 * u * u)
@@ -692,9 +692,9 @@ def s63():
     return dict(up=up)
 
 
-HUG = (SX + 0.6, LINE_Y + 0.42)
+HUG = (SX + 0.93, LINE_Y + 0.06)
 def hug(m, d, t, k=1.0, rock_=0.0):
-    r = 0.05 * math.sin(t * 2.6) * rock_; seat(m, (SX, LINE_Y, 0), 0.1 + r * 0.5, t, (0.02, 0.0, -0.2 * k), (-1.25 * k - 0.62 * (1 - k), 0, -0.55), (-0.95 * k - 0.62 * (1 - k), 0, 0.5)); d.place((HUG[0], HUG[1], -0.06), -0.42 + r); pose(d, armL=(-1.5, 0, 0.05), armR=(-1.62, 0, 0.62), head=(0.1, -0.3 * k, 0.1), body_rot=(0.2, 0, 0))
+    r = 0.05 * math.sin(t * 2.6) * rock_; seat(m, (SX, LINE_Y, 0), 0.12 + r * 0.5, t, (0.02, 0.16 * k, 0.12 * k), (-0.5 * k - 0.62 * (1 - k), 0, 0.35 * k), (-1.2 * k - 0.62 * (1 - k), 0, 0.72)); d.place((HUG[0], HUG[1], -0.02), -0.5 + r); pose(d, armL=(-1.02, 0, -0.66), armR=(-1.5, 0, 0.2), head=(0.0, -0.26 * k, 0.12), body_rot=(0.12, 0, 0))
 
 
 def s64():
@@ -712,7 +712,7 @@ def s65():
     def up(t):
         hug(m, d, t, 1, 0.7); sn = bump(t, 0.12, 0.42); d.neck.rotation_euler.x += 0.12 * sn; lids(m, t); lids(d, t); q = ramp(t, 0.1, 0.5); r = (t * 0.6) % 1.0
         for i, o in enumerate(T): x = 0.21 if i % 2 else -0.21; dn = r if i > 1 else 0; o.location = W(m.head, (x * 1.05, -0.47, -0.06 - 0.34 * dn)); v = q * (1 - 0.7 * dn); o.scale = (0.055 * v + 0.001, 0.03, 0.045 * v + 0.001); show(o, v > 0.03)
-        cam((-0.12, -6.35 + 0.14 * t, 1.75), (-0.22, -2.6, 1.52), 42, 5, (-0.3, LINE_Y - 0.2, 1.5))
+        cam((-0.02, -6.75 + 0.14 * t, 1.78), (-0.13, -2.6, 1.5), 42, 5, (-0.2, LINE_Y - 0.3, 1.5))
     return dict(up=up)
 
 
