@@ -677,9 +677,9 @@ def s46():
 def s47():
     f, ph, g, B, b = supper(); sw = D * 0.5; [show(o, False) for o in (B[0],)]
     def up(t):
-        f(t); k = t < sw; show(g.root, k); show(b.root, not k); u = t if k else t - sw
-        if k: g.sit((0, 0.75, 0), 0, 0.72, 0.0, (0.0, 0, 0)); g.rest(); g.face("sad", 0.5, (0, -0.15)); g.c.mouths["frown"].hide_render = False; h = g.head.matrix_world; bpy.context.view_layer.update(); c = g.head.matrix_world.translation; cam((c.x, c.y - 2.0 + 0.1 * u, c.z + 0.08), (c.x, c.y, c.z + 0.05), 53, 5.6, (c.x, c.y - 0.45, c.z))
-        else: at_table(b, t, (0, 0, 0)); b.face("sad", 0.5, (0, 0.15)); bpy.context.view_layer.update(); c = b.head.matrix_world.translation; cam((c.x, c.y - 1.36 + 0.07 * u, c.z + 0.05), (c.x, c.y, c.z + 0.035), 53, 5.6, (c.x, c.y - 0.32, c.z))
+        f(t); k = t < sw; show(g.root, k); show(b.root, not k); show(b.sc, False); u = t if k else t - sw
+        if k: g.sit((0, 0.75, 0), 0, 0.72, 0.0, (0.0, 0, 0)); g.rest(); g.face("sad", 0.5, (0, -0.15)); g.c.mouths["frown"].hide_render = False; h = g.head.matrix_world; bpy.context.view_layer.update(); c = g.head.matrix_world.translation; cam((c.x, c.y - 2.0 + 0.1 * u, c.z + 0.08), (c.x, c.y, c.z + 0.05), 37, 5.6, (c.x, c.y - 0.45, c.z))
+        else: at_table(b, t, (0, 0, 0)); b.face("sad", 0.5, (0, 0.15)); bpy.context.view_layer.update(); c = b.head.matrix_world.translation; cam((c.x, c.y - 1.36 + 0.07 * u, c.z + 0.05), (c.x, c.y, c.z + 0.035), 35, 5.6, (c.x, c.y - 0.32, c.z))
     return dict(up=up)
 
 
