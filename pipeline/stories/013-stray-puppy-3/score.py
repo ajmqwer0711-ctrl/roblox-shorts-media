@@ -111,7 +111,7 @@ for x in (w(21, 9) - 0.02, w(21, 11) - 0.05): on("knock", x, 1.0); on("tick", x,
 sp = w(21, 12) - 0.02; [M.add(zither(n, 0.6, 0.16, 0), sp + 0.07 * k) for k, n in enumerate((64, 67, 72))]; on("whoosh", sp, 0.3, 0.2)
 [on("munch", S[44] + 0.05 + 0.18 * k, 0.6) for k in range(2)]; lk = w(22, 2) - 0.02; play(mbox, [(0, 67, 2), (2, 76, 1), (3, 74, 3)], lk, 0.34, 0.085); chord((45, 52, 57, 60), lk + 0.1, 2.3, 0.02, a=0.8)
 # ---- 11. silence
-r0 = S[46] + 0.2; on("clink", r0 + 0.2, 1.1); on("splat", r0 + 0.2, 0.35); on("fire", S[46], 0.5, S[48] - S[46]); M.gate(S[46] - 0.1, S[46] + 0.02); M.add(deong(0.55), S[47] + 0.02); M.add(deong(0.35), S[47] + 0.2); M.add(deong(0.55), S[47] + 0.42); M.add(deong(0.35), S[47] + 0.6); M.add(mbox(79, 1.4, 0.06), S[47] + 0.02); M.add(mbox(79, 1.6, 0.06), S[47] + 0.42)
+r0 = S[46] + 0.2; on("clink", r0 + 0.2, 1.1); on("splat", r0 + 0.2, 0.35); on("fire", S[46], 0.5, S[48] - S[46]); M.gate(S[46] - 0.1, S[46] + 0.02); M.add(deong(0.2), S[47] + 0.04); M.add(deong(0.12), S[47] + 0.2); M.add(deong(0.2), S[47] + 0.44); M.add(deong(0.12), S[47] + 0.6)  # two pairs of the same eyes, two heartbeats
 # ---- 12. he looked lost
 warm(48, 51, 0.8); b48 = 0.56; play(zither, MIN[:12], S[48] + 0.05, b48, 0.1, S[51] - 0.4); pads(S[48], b48, (2, 5, 6), 0.022, a=0.6)
 on("flick", S[51], 0.9); on("rain", S[51], 1.3, S[52] - S[51]); on("yip", S[51] + 0.5, 0.45); warm(52, 53, 0.7); chord((45, 52, 57, 60), S[51], 2.4, 0.024, a=0.5); M.add(mbox(72, 1.8, 0.07), S[51] + 0.1); M.add(mbox(76, 1.8, 0.07), S[52] + 0.5); M.add(mbox(79, 1.8, 0.07), S[52] + 1.1)
