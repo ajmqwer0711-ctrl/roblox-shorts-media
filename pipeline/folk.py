@@ -193,4 +193,43 @@ def fx(kind, d=1.0):
         t = T(0.24); f = 300 + 190 * np.sin(np.pi * t / 0.24); return 0.7 * voicebox(f, (760, 1500), 0.24, 0.4, 0.35) * np.clip(t * 60, 0, 1) * np.exp(-t * 9)
     if kind == "flap":  # one stroke of a paper fan
         t = T(d); x = nz(t); return 0.26 * norm(smoothn(x, 34) - smoothn(x, 220)) * np.sin(np.pi * t / d) ** 2.4
+    if kind == "dingdong":  # door chime, E then C
+        x = np.zeros(int(2.8 * SR))
+        for n, a in ((76, 0.0), (72, 0.42)):
+            t = T(2.3); f = float(hz(n)); y = 0.3 * (1 - np.exp(-t * 700)) * (np.sin(2 * np.pi * f * t) * np.exp(-t * 1.9) + 0.4 * np.sin(2 * np.pi * f * 2.0 * t) * np.exp(-t * 3) + 0.22 * np.sin(2 * np.pi * f * 2.76 * t) * np.exp(-t * 5) + 0.1 * np.sin(2 * np.pi * f * 5.4 * t) * np.exp(-t * 12)); i = int(a * SR); x[i:i + len(y)] += y
+        return fade(x, 0, 0.2)
+    if kind == "toll":  # one stroke of a big old clock
+        t = T(2.6); f = 196.0; return 0.3 * (1 - np.exp(-t * 300)) * sum(a * np.sin(2 * np.pi * f * r * t) * np.exp(-t * q) for r, a, q in ((0.5, .5, 1.2), (1, 1, 1.5), (1.19, .5, 2.2), (1.5, .3, 2.6), (2, .5, 3), (2.74, .25, 5), (3.76, .15, 8)))
+    if kind == "bok":  # one word of a chicken
+        t = T(0.1); return 0.5 * voicebox(470 - 900 * t, (950, 2100), 0.1, 0.35, 0.05) * np.sin(np.pi * t / 0.1) ** 0.7
+    if kind == "cluck":  # bok bok bokaaw
+        x = np.zeros(int(0.85 * SR))
+        for a in (0.0, 0.15): y = fx("bok"); i = int(a * SR); x[i:i + len(y)] += y
+        t = T(0.42); u = t / 0.42; y = 0.6 * voicebox(430 + 420 * np.sin(np.pi * u ** 0.6) - 60 * u, (1000 + 300 * u, 2400), 0.42, 0.35, 0.06) * np.clip(u * 12, 0, 1) * (1 - u) ** 0.7; i = int(0.31 * SR); x[i:i + len(y)] += y; return x
+    if kind == "rain":
+        t = T(d); x = nz(t); y = norm(smoothn(x, 3) - smoothn(x, 40)) * 0.075 + 0.05 * norm(smoothn(x, 300)); g = np.zeros_like(t)
+        for a in rng.uniform(0, max(0.05, d - 0.05), int(26 * d)): i = int(a * SR); u = T(0.03); m = min(len(u), len(t) - i); g[i:i + m] += (rng.uniform(.3, 1) * np.sin(2 * np.pi * rng.uniform(1400, 3600) * u) * np.exp(-u * 190))[:m]
+        return (y + 0.05 * g) * np.clip(t * 8, 0, 1) * np.clip((d - t) * 8, 0, 1)
+    if kind == "ring":  # bicycle bell, twice
+        x = np.zeros(int(1.3 * SR))
+        for a in (0.0, 0.3): t = T(0.9); y = 0.16 * sum(b * np.sin(2 * np.pi * f * t) for f, b in ((2340, 1), (2352, .8), (3890, .5), (5620, .25))) * np.exp(-t * 7) * (0.55 + 0.45 * (np.sin(2 * np.pi * 19 * t) > 0) * (t < 0.22) + 0.45 * (t >= 0.22)); i = int(a * SR); x[i:i + len(y)] += y
+        return x
+    if kind == "needle":  # two wooden needles touching
+        t = T(0.05); return 0.3 * (np.sin(2 * np.pi * 1850 * t) + 0.6 * np.sin(2 * np.pi * 2960 * t)) * np.exp(-t * 150) + 0.12 * nz(t) * np.exp(-t * 500)
+    if kind == "fire":  # logs in the fireplace
+        t = T(d); x = nz(t); g = np.zeros_like(t)
+        for a in rng.uniform(0, max(0.05, d - 0.05), int(9 * d) + 1): i = int(a * SR); m = min(700, len(t) - i); g[i:i + m] += rng.uniform(.15, 1) ** 2 * x[i:i + m] * np.exp(-np.arange(m) / rng.uniform(40, 160))
+        return (0.09 * norm(smoothn(x, 200)) + 0.12 * (g - smoothn(g, 5))) * np.clip(t * 6, 0, 1) * np.clip((d - t) * 6, 0, 1)
+    if kind == "thunder":
+        t = T(d); x = nz(t); y = norm(smoothn(x, 500)) * np.exp(-t * 1.6) + 0.5 * norm(smoothn(x, 160)) * np.exp(-t * 7) + 0.25 * norm(smoothn(x, 20)) * np.exp(-t * 16); return 0.9 * np.tanh(1.5 * y) * np.clip(t * 60, 0, 1) * np.clip((d - t) * 3, 0, 1) * (0.75 + 0.25 * np.sin(2 * np.pi * 3.1 * t + 1))
+    if kind == "whimper":
+        t = T(d); u = t / d; f = 760 - 240 * u + 26 * np.sin(2 * np.pi * 9 * t); return 0.32 * voicebox(f, (800, 1700), d, 1.1, 0.03) * np.sin(np.pi * u) ** 0.7 * (0.8 + 0.2 * np.sin(2 * np.pi * 9 * t))
+    if kind == "yip":
+        t = T(0.13); return 0.55 * voicebox(560 + 420 * np.sin(np.pi * t / 0.13), (950, 1900), 0.13, 0.5, 0.15) * np.clip(t * 90, 0, 1) * np.exp(-t * 13)
+    if kind == "sneeze":  # a small dog
+        t = T(0.5); x = nz(t); a = 0.35 * voicebox(420 + 500 * t, (900, 1900), 0.5, 0.7, 0.4) * np.clip(t / 0.2, 0, 1) ** 2 * (t < 0.22); u = np.clip(t - 0.24, 0, 1); return a + 0.75 * norm(smoothn(x, 3) - smoothn(x, 14)) * (t > 0.24) * np.exp(-u * 17) + 0.4 * np.sin(osc(900 - 1500 * u, 0.5)) * (t > 0.24) * np.exp(-u * 24)
+    if kind == "quack":
+        t = T(0.2); return 0.5 * voicebox(265 - 260 * t, (1150, 2500), 0.2, 0.15, 0.1) * np.sin(np.pi * t / 0.2) ** 0.5 * (0.75 + 0.25 * np.sin(2 * np.pi * 47 * t))
+    if kind == "flick":  # flash cut
+        t = T(0.5); x = nz(t); return 0.3 * norm(smoothn(x, 8) - smoothn(x, 60)) * np.exp(-t * 11) + 0.35 * np.sin(2 * np.pi * 70 * t) * np.exp(-t * 9)
     raise KeyError(kind)
