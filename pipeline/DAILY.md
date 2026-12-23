@@ -452,10 +452,16 @@ Next stories, best first (own angle on public-domain Korean tales):
 2. **The tiger and the persimmon**, told by the tiger: "I am the scariest thing on this mountain. Then I heard about Persimmon." Full draft in
    `stories/014-persimmon/SCRIPT.md`, with our own twist (the baby looked at HIM: big, round, orange, a leaf on his head). Pure comedy, good after the sad ones.
    Uses the set and the tiger of story 010, so build it only if 010 does at least as well as an ordinary upload.
-3. **The mouse who ate my fingernails.** Hook: "I came down to breakfast. I was already there." Searched again 23 Dec 10:50 KST: "my clone stole my mom" is crowded
+3. **My stepmom is feeding a tiger. I know why.** ("The Tiger's Whisker", told by the stepson.) Draft in `stories/015-whisker/SCRIPT.md`; twist line "I'm the
+   tiger". Strongest hook in the bank: danger from someone at home, a count of steps, and a twist that re-reads the first 25 seconds.
+4. **A thief breaks into my house every night. He leaves rice.** (The good brothers, as a burglar comedy.) Draft in `stories/016-rice-thief/SCRIPT.md`.
+5. **The mouse who ate my fingernails.** Hook: "I came down to breakfast. I was already there." Searched again 23 Dec 10:50 KST: "my clone stole my mom" is crowded
    now (16K, 13K, 2K, most of it days old), one even with the same turn ("then I found out why"). Keep only our own part, which nobody has: the family tests both
    boys, and the boy is sure that Mom loves fish heads, because she has always eaten them. The mouse under the floor knows the truth: she has always
    given him the better half. Needs another door than a clone at the table before it is worth building.
+
+**Searched and dropped (23 Dec 11:00 KST):** the grim reaper who comes for Grandma and gets fed. The reaper is the trend of the week (203K and 108K within a day, 242K), but
+"shoes off", "cookies" and "muffin" versions are all out since yesterday, and our turn (the name on the list was MINE, Grandma fed him to keep me) was used twice this week.
 
 Older ideas (plain family moments; only with a strange premise, a countdown or a rule on top):
 
