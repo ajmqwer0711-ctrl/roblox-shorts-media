@@ -130,7 +130,7 @@ def s3():
     def up(t):
         o = 0.3 - 0.6 * t
         for i, (e, u) in enumerate([M] + B): e.location = (X[i] + o, 0, 0); e.rotation_euler = (0, 0, -PI / 2 + 0.25); u(t, i * 0.9)
-        s = math.sin(t * 13 + 3.6); r.place((1.0 + o, 0.05, 0), -1.1); w = 0.25 * abs(math.cos(t * 13)); pose(r, armL=(0.25, -0.95 - w, 0), armR=(0.25, 0.95 + w, 0), legL=(0.45 * s, 0, 0), legR=(-0.45 * s, 0, 0), head=(-0.1, -0.12 * s, 0.35), body_rot=(0.0, 0.17 * s, 0), body_z=0.04 * abs(s)); r.face("happy", 0.5); cam((-0.1 + o * 0.7, -5.6, 0.95), (-0.12 + o * 0.7, 0, 0.62), 38, 11)
+        s = math.sin(t * 13 + 3.6); r.place((1.0 + o, 0.05, 0), -1.1); w = 0.25 * abs(math.cos(t * 13)); pose(r, armL=(0.25, -0.95 - w, 0), armR=(0.25, 0.95 + w, 0), legL=(0.45 * s, 0, 0), legR=(-0.45 * s, 0, 0), head=(-0.1, -0.12 * s, 0.35), body_rot=(0.0, 0.17 * s, 0), body_z=0.04 * abs(s)); r.face("happy", 0.5); cam((-0.1 + o * 0.85, -6.7, 1.05), (-0.12 + o * 0.85, 0, 0.72), 38, 11)
     return dict(up=up)
 
 
@@ -361,7 +361,7 @@ def s23():
 
 
 def s24():
-    R = alley(80, 40, 700); d = pup((0.0, 1.35, 0.35), 0.25); H = {x: Arm3(x, s=0.72) for x in (1, -1)}; a = at(12, 3) - 0.42; ic = [cyl("ice", 0.02, 0.1, (0.03 * i, -0.66, -0.13), mat("ice", (0.7, 0.88, 1.0), 0.1, emit=0.3), d.head, r2=0.002, seg=8, rot=(PI, 0, 0)) for i in (-1, 1)]
+    R = alley(80, 40, 700, ymin=0.3); d = pup((0.0, 1.35, 0.35), 0.25); H = {x: Arm3(x, s=0.72) for x in (1, -1)}; a = at(12, 3) - 0.42; ic = [cyl("ice", 0.02, 0.1, (0.03 * i, -0.66, -0.13), mat("ice", (0.7, 0.88, 1.0), 0.1, emit=0.3), d.head, r2=0.002, seg=8, rot=(PI, 0, 0)) for i in (-1, 1)]
     def up(t):
         k = ramp(t, a, a + 0.32); f = at(12, 2); q = 1 + 1.4 * (t > f and t < f + 0.4); d.look("sad", 0.5, (0, 0.5)); d.place((0.01 * q * math.sin(t * 71), 1.35, 0.35 + 0.05 * k), 0.25); d.pose(t, 0, (-0.12 - 0.1 * k, 0.03 * q * math.sin(t * 60), -0.1), (0.1, -0.1, 0.1, -0.1), body_z=-0.1, shiver=2.6 * q); [p.__setattr__("rotation_euler", (0, s * 0.75, 0)) for p, s in d.ears]
         for x, h in H.items(): h.put(vlerp((1.1 * x, 0.1, 0.35), (0.36 * x, 0.72, 0.5), k), (-0.75 * x, 0.1, 0.6), (-0.25 * x, 1, 0.1), (0.75 * x, -1, -0.25), 0.25, 0.1)

@@ -55,7 +55,7 @@ def warm(i0, i1, g=0.6): on("fire", S[i0], g, S[i1] - S[i0])
 
 # ---- 1. my daughter's scarf
 on("rain", 0.0, 0.85, S[2]); play(mbox, LULL[:4], 0.05, 0.3, 0.1); chord((45, 52, 60), 0.0, 1.5, 0.028, a=0.2)
-sn = w(1, 3) - 0.02; on("sneeze", sn - 0.24, 0.9); on("whimper", S[1] + 0.05, 0.3, 0.35); M.gate(S[1] - 0.02, S[2]); M.add(zither(60, 0.6, 0.18, 0), sn + 0.36); M.add(zither(48, 0.8, 0.2, 0), sn + 0.36)
+sn = w(1, 3) - 0.02; on("sneeze", sn - 0.30, 0.9); on("whimper", S[1] + 0.05, 0.3, 0.35); M.gate(S[1] - 0.02, S[2]); M.add(zither(60, 0.6, 0.18, 0), sn + 0.36); M.add(zither(48, 0.8, 0.2, 0), sn + 0.36)
 # ---- 2. he knits, she wanders off
 bt = (S[5] - S[2]) / 9; waltz(S[2], S[5], bt, 0.13); play(mbox, LULL, S[2], bt, 0.045, S[5], up=12); warm(2, 3); knit(S[2] + 0.05, S[3] - 0.05); on("quack", S[3] + 0.12, 0.6); on("quack", S[3] + 0.42, 0.5); on("quack", S[3] + 0.6, 0.45); on("quack", S[3] + 0.86, 0.5)
 for k in range(5): on("munch", S[4] + 0.08 + 0.14 * k, 0.5)
