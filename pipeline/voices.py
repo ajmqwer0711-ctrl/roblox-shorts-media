@@ -1,7 +1,7 @@
 """Several free voices for a narrated story, with word timings.  Kokoro (Apache-2.0 model, runs offline: fine for a monetized channel).
 Usage: <ttsenv>/bin/python voices.py <story_dir> [line numbers to redo]
 script.json = {"cast": {"N": {"voice": "af_heart", "speed": 1.05, "semi": 1.5}, ...},
-               "lines": [["N", "Text to say.", "optional caption text"], ...]}
+               "lines": [["N", "Text to say.", "optional caption text", {"gaps": {"3": 0.3}, "speed": 0.9}], ...]}   (gaps: extra silence before word 3)
 Writes audio/v<i>.wav and voices.json: [{who, dur, words: [[start, end, word], ...]}].
 Models (GitHub releases of thewh1teagle/kokoro-onnx and k2-fsa/sherpa-onnx) live in $TTS_MODELS (default /home/user/tts-models)."""
 import difflib, json, os, re, subprocess, sys
@@ -70,6 +70,13 @@ for i, ln in enumerate(J["lines"]):
         seg = W[lo:hi] if hi is not None else W[lo:]; tot = sum(len(z) + 2 for z in seg); T.append(st[lo] + (hi_t - st[lo]) * sum(len(z) + 2 for z in W[lo:q]) / tot)
     for q in range(1, len(T)): T[q] = max(T[q], T[q - 1] + 0.05)
     ok = sum(m.size for m in sm.get_matching_blocks()) / max(1, len(W))
+    if c.get("gaps"):  # {"word number": seconds of silence before it}: cut at the quietest point just before the word
+        parts, last, T0, f = [], 0, list(T), int(.006 * sr)
+        for q, g in sorted((int(a), b) for a, b in c["gaps"].items()):
+            lo, hi = int(max(0, T0[q] - .16) * sr), int((T0[q] + .05) * sr); cut = lo + int(np.argmin(np.convolve(np.abs(y[lo:hi]), np.ones(int(.02 * sr)), "same")[f:-f])) + f
+            seg = y[last:cut].copy(); seg[-f:] *= np.linspace(1, 0, f); parts += [seg, np.zeros(int(g * sr))]; last = cut
+            for z in range(q, len(T)): T[z] += g
+        seg = y[last:].copy(); seg[:f] *= np.linspace(0, 1, f); y = np.concatenate(parts + [seg]); sf.write(p, y, sr); dur = len(y) / sr
     res.append({"who": who, "dur": round(dur, 3), "words": [[round(T[q], 3), round(T[q + 1] if q + 1 < len(T) else dur, 3), words[q]] for q in range(len(words))]})
     print(f"{i:3} {who} {dur:5.2f}s understood {ok:4.0%}  {cap}" + ("" if ok > 0.99 else "   HEARD: " + " ".join(w for _, w in h)), flush=True)
 json.dump(res, open(out_p, "w"))

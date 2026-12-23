@@ -1,0 +1,279 @@
+{
+"cast": {
+"N": {
+"voice": "af_jessica",
+"speed": 1.0,
+"semi": 3.5
+},
+"M": {
+"voice": "af_bella",
+"speed": 0.98,
+"semi": 0
+},
+"H": {
+"voice": "bf_emma",
+"speed": 0.92,
+"semi": -2.5,
+"fx": "vibrato=f=5.2:d=0.045"
+}
+},
+"lines": [
+[
+"N",
+"My stepmom is feeding a tiger."
+],
+[
+"N",
+"I know why."
+],
+[
+"N",
+"First, she feeds him meat. Then, she feeds him... me!",
+"",
+{
+"gaps": {
+"5": 0.22,
+"9": 0.2
+}
+}
+],
+[
+"N",
+"Dad brought her home in spring. I gave her three rules."
+],
+[
+"N",
+"Don't talk to me. Don't look at me. And stay ten steps away.",
+"",
+{
+"gaps": {
+"4": 0.12,
+"8": 0.12
+}
+}
+],
+[
+"N",
+"She said okay. That's how I knew she was evil.",
+"",
+{
+"gaps": {
+"3": 0.25
+}
+}
+],
+[
+"N",
+"Every night, she left dinner outside my door. Obviously poison.",
+"",
+{
+"gaps": {
+"8": 0.22
+}
+}
+],
+[
+"N",
+"So I gave it to the chicken. The chicken got... big.",
+"",
+{
+"gaps": {
+"7": 0.25,
+"10": 0.3
+}
+}
+],
+[
+"N",
+"Then one night, she took our best meat. And went up the mountain.",
+"",
+{
+"gaps": {
+"8": 0.12
+}
+}
+],
+[
+"N",
+"She put it down. She took ten steps back. And sat down.",
+"",
+{
+"gaps": {
+"4": 0.3,
+"9": 0.3
+}
+}
+],
+[
+"N",
+"She didn't talk. She didn't look.",
+"",
+{
+"gaps": {
+"3": 0.3
+}
+}
+],
+[
+"N",
+"And he came."
+],
+[
+"N",
+"Every night, one step closer. Nine. Eight. Seven.",
+"",
+{
+"gaps": {
+"5": 0.35,
+"6": 0.35,
+"7": 0.35
+}
+}
+],
+[
+"N",
+"I started sleeping with a pot on my head."
+],
+[
+"N",
+"Three. Two. One.",
+"",
+{
+"gaps": {
+"1": 0.5,
+"2": 0.6
+}
+}
+],
+[
+"N",
+"He put his head in her lap."
+],
+[
+"N",
+"Then she took out the scissors."
+],
+[
+"N",
+"One whisker. That's all she took.",
+"",
+{
+"gaps": {
+"2": 0.3
+}
+}
+],
+[
+"N",
+"She ran straight to the old healer. I listened at the wall.",
+"",
+{
+"gaps": {
+"7": 0.15
+}
+}
+],
+[
+"M",
+"I got it! Now make the medicine. The one that makes him love me!"
+],
+[
+"N",
+"Who? The tiger? He already does.",
+"",
+{
+"gaps": {
+"1": 0.12,
+"3": 0.2
+}
+}
+],
+[
+"H",
+"How did you get so close to a tiger?"
+],
+[
+"M",
+"I stayed ten steps away. I didn't talk. I didn't look. And every night, I brought him dinner.",
+"",
+{
+"gaps": {
+"5": 0.25,
+"8": 0.25,
+"11": 0.3
+}
+}
+],
+[
+"N",
+"Oh."
+],
+[
+"N",
+"I'm the tiger."
+],
+[
+"M",
+"No! That was for my son!"
+],
+[
+"H",
+"A tiger trusts you. And you need medicine for a boy?",
+"",
+{
+"gaps": {
+"4": 0.35
+}
+}
+],
+[
+"N",
+"That night, I opened my door."
+],
+[
+"N",
+"It wasn't poison. It was really, really good.",
+"",
+{
+"gaps": {
+"3": 0.25
+}
+}
+],
+[
+"N",
+"She sat down. Ten steps away.",
+"",
+{
+"gaps": {
+"3": 0.25
+}
+}
+],
+[
+"N",
+"So I got up. Nine. Eight. Seven.",
+"",
+{
+"gaps": {
+"4": 0.45,
+"5": 0.4,
+"6": 0.35
+}
+}
+],
+[
+"N",
+"She smelled like tiger."
+],
+[
+"N",
+"Ten steps!"
+],
+[
+"N",
+"Nine.",
+"...Nine."
+]
+]
+}
