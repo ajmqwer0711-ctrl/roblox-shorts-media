@@ -565,7 +565,7 @@ def s49():
 
 
 def s50():
-    outside(win=False, lan=False, tree=False); d = make_dol(); L = lantern_ko(None, (-1.25, -2.3, 0.36), 60, 0.6); A = dol_shadow(None, (0.62, 1.17, 2.35), 1.42, True); B_ = dol_shadow(None, (0.62, 1.165, 2.35), 1.42, False); tf = 1.62; tl = tf + 0.27; q = pot(None, (0, 0, 0), 0.98 * 0.66); show(q, False); H = lamp("AREA", (-1.2, -3.2, 0.5), 40, (1.0, 0.72, 0.42), (0, 0.4, 1.5), 0.6)
+    outside(win=False, lan=False, tree=False); d = make_dol(); L = lantern_ko(None, (-1.25, -2.3, 0.36), 60, 0.6); A = dol_shadow(None, (0.62, 1.17, 2.35), 1.42, True); B_ = dol_shadow(None, (0.62, 1.165, 2.35), 1.42, False); tf = 1.5; tl = tf + 0.34; q = pot(None, (0, 0, 0), 0.98 * 0.66); show(q, False); H = lamp("AREA", (-1.2, -3.2, 0.5), 40, (1.0, 0.72, 0.42), (0, 0.4, 1.5), 0.6)
     def up(t):
         a = ramp(t, 0.35, 0.8); b = ramp(t, 1.15, 1.45); d.place((-0.62, -0.4, 0), 0.15 + 0.3 * a * (1 - b)); tl_ = 0.35 * ramp(t, tf - 0.35, tf); pose(d, armL=(0.05, 0, 0.1), armR=(0.05, 0, -0.1), head=(-0.12 * a * (1 - b) + 0.22 * b, tl_ * 0.4, 0.6 * a * (1 - b))); d.face("shock" if t < 1.2 else "sad", 0.5, (0.7 * a * (1 - b), 0.4 * a * (1 - b) - 0.3 * b)); d.pot.rotation_euler = (0.1 + tl_ * 1.4, 0.2, 0); d.helmet(t < tf); f = t >= tf; show(q, f); u = max(0, t - tf)
         if f:
