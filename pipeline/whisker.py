@@ -35,10 +35,10 @@ class Beast:
         r = self.root = empty("beast"); r.scale = (s,) * 3; self.s = s; b = self.body = empty("bb", (0, 0, 0), r); q = self.tr = empty("btr", (0, 1.0, 1.2), b); self.neck = empty("bnk", (0, -2.12, 0.42), q); h = self.head = empty("bhd", (0, -0.3, 0.3), self.neck)
         box("bt", (1.26, 2.5, 1.08), (0, -0.95, 0.06), TG, q, bevel=0.34, seg=6); box("bch", (0.92, 0.5, 0.86), (0, -2.02, -0.08), CREAM, q, bevel=0.2, seg=4); box("bbl", (0.98, 2.0, 0.34), (0, -0.95, -0.36), CREAM, q, bevel=0.14, seg=4); sphere("bnc", (0.5, 0.5, 0.5), (0, -2.05, 0.3), TG, q)
         for i, y in enumerate((-1.72, -1.4, -1.06, -0.72, -0.38, -0.06)): band(q, y, 0.19 if i % 2 else 0.15, low=(-0.12, 0.12)[i % 2])
-        self.leg = {}
+        self.leg, self.paw = {}, {}
         for k, x, y in (("FL", 0.4, -1.72), ("FR", -0.4, -1.72), ("RL", 0.42, 0), ("RR", -0.42, 0)):
-            p = empty("bl" + k, (x, y, -0.23), q) if k[0] == "F" else empty("bl" + k, (x, 1.0, 0.97), b); box("blg", (0.46, 0.5, 0.86), (0, 0, -0.36), TG, p, bevel=0.14, seg=4); box("bpw", (0.54, 0.64, 0.27), (0, -0.07, -0.835), CREAM, p, bevel=0.11, seg=4)
-            for i in (-1, 1): box("btoe", (0.025, 0.05, 0.13), (0.1 * i, -0.385, -0.86), STRIPE, p)
+            p = empty("bl" + k, (x, y, -0.23), q) if k[0] == "F" else empty("bl" + k, (x, 1.0, 0.97), b); box("blg", (0.46, 0.5, 0.86), (0, 0, -0.36), TG, p, bevel=0.14, seg=4); j = self.paw[k] = empty("bpj", (0, 0, -0.72), p); box("bpw", (0.54, 0.64, 0.27), (0, -0.07, -0.115), CREAM, j, bevel=0.11, seg=4)
+            for i in (-1, 1): box("btoe", (0.025, 0.05, 0.13), (0.1 * i, -0.385, -0.14), STRIPE, j)
             for z in (-0.22, -0.46): box("bls", (0.475, 0.3, 0.085), (0.0, 0.11, z), STRIPE, p, bevel=0.03)
             if k[0] == "R": sphere("bhn", (0.34, 0.5, 0.5), (0.02 * (1 if x > 0 else -1), -0.02, 0.0), TG, p)
             self.leg[k] = p
@@ -55,7 +55,7 @@ class Beast:
         IR = mat("tgeye", (1.0, 0.74, 0.08), 0.25, emit=0.35); GL = mat("tgglow", (1.0, 0.85, 0.25), 0.4, emit=7.0); self.eye, self.glow, self.arc, self.arcs = [], [], [], []
         for x in (1, -1):
             e = empty("bey", (0.36 * x, -0.545, 0.13), h); sphere("by0", (0.225, 0.045, 0.245), (0, 0.012, 0), STRIPE, e, seg=22); sphere("by1", (0.195, 0.06, 0.215), (0, 0, 0), IR, e, seg=24); p = sphere("by2", (0.09, 0.03, 0.15), (0, -0.05, 0), BLACK, e, seg=18); l = sphere("by3", (0.045, 0.02, 0.05), (0.05, -0.078, 0.075), WHITE_E, e, seg=10); l2 = sphere("by4", (0.022, 0.015, 0.025), (-0.045, -0.076, -0.07), WHITE_E, e, seg=8); self.eye.append((e, p, l, l2, x))
-            self.glow.append(sphere("bgl", (0.19, 0.05, 0.2), (0.36 * x, -0.58, 0.13), GL, h, seg=22)); self.arc.append(arc_curve("bhp", [((0.36 + d) * x, -0.57, 0.08 + 0.13 * (1 - (d / 0.18) ** 2)) for d in (-0.18, -0.1, 0, 0.1, 0.18)], STRIPE, h, 0.026)); self.arcs.append(arc_curve("bsl", [((0.36 + d) * x, -0.57, 0.12 - 0.09 * (1 - (d / 0.18) ** 2)) for d in (-0.18, -0.1, 0, 0.1, 0.18)], STRIPE, h, 0.026))
+            self.glow.append(sphere("bgl", (0.19, 0.05, 0.2), (0.36 * x, -0.58, 0.13), GL, h, seg=22)); self.arc.append(arc_curve("bhp", [((0.36 + d) * x, -0.57, z) for d, z in ((-0.18, 0.08), (0, 0.21), (0.18, 0.08))], STRIPE, h, 0.026)); self.arcs.append(arc_curve("bsl", [((0.36 + d) * x, -0.57, z) for d, z in ((-0.18, 0.13), (0, 0.04), (0.18, 0.13))], STRIPE, h, 0.026))
         self.wh = []
         for x in (1, -1):
             for i, a in enumerate((0.2, 0.02, -0.17)):
@@ -74,7 +74,7 @@ class Beast:
         for i, o in enumerate(self.tl): a = up * min(1.35, -0.5 + 0.17 * i) - (1 - up) * 0.35 * (1 if i < 3 else 0.0); la = amp * math.sin(t * sp - i * 0.33) * min(1, i / 5); p = p + 0.155 * Vector((math.sin(la), math.cos(a) * math.cos(la), math.sin(a) * math.cos(la))); o.location = p; o.scale = (0.14 - 0.003 * i,) * 3
 
     def legs(self, FL=0, FR=0, RL=0, RR=0, out=0.0, fz=1.0):
-        for k, a in (("FL", FL), ("FR", FR), ("RL", RL), ("RR", RR)): x = 1 if k[1] == "L" else -1; self.leg[k].rotation_euler = (a, 0, out * x if k[0] == "R" else 0); self.leg[k].scale = (1, 1, fz if k[0] == "F" else 1)
+        for k, a in (("FL", FL), ("FR", FR), ("RL", RL), ("RR", RR)): x = 1 if k[1] == "L" else -1; self.leg[k].rotation_euler = (a, 0, out * x if k[0] == "R" else 0); self.leg[k].scale = (1, 1, fz if k[0] == "F" else 1); self.paw[k].rotation_euler = (-a if a < -1.2 else 0, 0, 0)  # lying: the sole stays on the ground
 
     def stand(self, t, walk=0.0, sp=1.0, head=(0, 0, 0), crouch=0.0):
         w = math.sin(t * 7 * sp) * walk; self.body.location = (0, 0, 0.05 * abs(math.cos(t * 7 * sp)) * walk + 0.012 * math.sin(t * 2.2) - 0.16 * crouch); self.tr.rotation_euler = (0.05 * crouch, 0.03 * w, 0); self.legs(0.5 * w - 0.35 * crouch, -0.5 * w - 0.35 * crouch, -0.5 * w + 0.35 * crouch, 0.5 * w + 0.35 * crouch); self.neck.rotation_euler = (head[0] + 0.03 * w, head[1], head[2]); self.tail(t, 1.0)
@@ -116,22 +116,33 @@ def make_dol(s=0.66, pot_=True):
     c = Char("Dol", (0.95, 0.92, 0.84), (0.82, 0.78, 0.7), s, hair_cowlick, INK, shoes=(0.45, 0.28, 0.14)); hanbok(c, ribbon=(0.95, 0.55, 0.06)); reskin(c, KSKIN); V = mat("dvest", (0.05, 0.27, 0.78), 0.8); F = mat("dfur", (0.98, 0.96, 0.92), 0.95)
     for x in (1, -1): box("dv", (0.36, 0.58, 0.92), (0.345 * x, 0, 1.5), V, c.body, bevel=0.07); box("dvf", (0.07, 0.05, 0.92), (0.165 * x, -0.29, 1.5), F, c.body, bevel=0.02)
     box("dvb", (1.03, 0.16, 0.92), (0, 0.22, 1.5), V, c.body, bevel=0.06); box("dvl", (1.06, 0.6, 0.08), (0, 0.004, 1.06), F, c.body, bevel=0.03); box("dgap", (0.27, 0.05, 0.12), (0, -0.3, 1.06), mat("Doltop", (0.95, 0.92, 0.84), 0.6), c.body); style2(mega(c), (0.36, 0.17, 0.05), lash=False, k=(1.5, 1.3))
-    c.pot = pot(c.head, (0, 0.02, 0.4), 0.98); c.pot.rotation_euler = (0.1, 0.06, 0); c.crown = [o for o in c.head.children if o.name.startswith(("lick", "cl0"))]
+    c.pot = pot(c.head, (0, 0.02, 0.36), 0.98); c.pot.rotation_euler = (0.1, 0.06, 0); c.crown = [o for o in c.head.children if o.name.startswith(("lick", "cl0", "clf"))]
     def helmet(on=True):
         show(c.pot, on)
         for o in c.crown: o.hide_render = on
     c.helmet = helmet; helmet(pot_); return c
 
 
+def spread(name, m, parent, R=1.3, H=0.5, n=14, seg=112, rings=10):
+    """A wide skirt spread on the ground, with pleats. Lies round (0, -0.16, 1.0) of the body."""
+    vs, fs = [(0, 0, H)], []
+    for j in range(1, rings + 1):
+        u = j / rings
+        for i in range(seg): a = i * math.tau / seg; w = math.cos(n * a) * u ** 1.5; r = R * math.sin(u * PI2) * (1 + 0.035 * w); vs.append((r * math.cos(a), 0.93 * r * math.sin(a), H * math.cos(u * PI2) ** 0.8 + 0.035 * w * (1 - 0.6 * u)))
+    for i in range(seg): fs.append((0, 1 + i, 1 + (i + 1) % seg))
+    for j in range(rings - 1):
+        for i in range(seg): a, b = 1 + j * seg + i, 1 + j * seg + (i + 1) % seg; fs.append((a, a + seg, b + seg, b))
+    me = bpy.data.meshes.new(name); me.from_pydata(vs, [], fs); me.materials.append(m); me.polygons.foreach_set("use_smooth", [True] * len(me.polygons)); o = bpy.data.objects.new(name, me); o.location = (0, -0.16, 1.0); return link(o, parent)
+
+
 def make_seya(s=0.95):
     """The stepmom: green jacket and red skirt, what a bride wears. sit_(True) puts her on the ground in a circle of red."""
     c = Char("Seya", (0.05, 0.4, 0.17), (0.9, 0.9, 0.9), s, hair_bun, INK, shoes=(0.96, 0.96, 0.96)); hanbok(c, skirt=(0.86, 0.035, 0.05), ribbon=(0.98, 0.75, 0.12)); reskin(c, KSKIN); style2(mega(c), (0.3, 0.13, 0.05), k=(1.42, 1.24)); J = mat("jade", (0.35, 0.85, 0.62), 0.2)
     cyl("binyeo", 0.035, 0.98, (0, 0.6, -0.16), GOLD, c.head, seg=12, rot=(0, PI2, 0)); [sphere("bin", (0.075,) * 3, (0.5 * x, 0.6, -0.16), J, c.head, seg=14) for x in (1, -1)]; RS = mat("Seyachima", (0.86, 0.035, 0.05), 0.8)
-    c.dome = sphere("dome", (1.28, 1.2, 0.5), (0, -0.16, 1.0), RS, c.body, seg=40); c.folds = [sphere("fold", (0.2, 0.52, 0.12), (0.92 * math.cos(a), -0.16 + 0.86 * math.sin(a), 1.12), RS, c.body, seg=14) for a in [i * math.tau / 11 for i in range(11)]]
-    for a, o in zip([i * math.tau / 11 for i in range(11)], c.folds): o.rotation_euler = (0, 0, a - PI2)
+    c.dome = spread("dome", RS, c.body); c.folds = [box("bk2", (1.06, 0.3, 0.55), (0, 0.342, -0.2), bpy.data.materials.get("Seyahair") or mat("Seyahair", INK, 0.55), c.head, bevel=0.1, seg=4)]
     keep = [o for o in c.body.children if o.name.startswith("chima")] + [o for h in c.hip.values() for o in h.children]
     def sit_(on=True):
-        for o in [c.dome] + c.folds: o.hide_render = not on
+        c.dome.hide_render = not on
         for o in keep: o.hide_render = on
         c.sat = on
     c.sit_ = sit_; sit_(False); return c
@@ -159,7 +170,7 @@ def hair_healer(c, m):
 
 def make_healer(s=0.74):
     c = Char("Healer", (0.62, 0.5, 0.34), (0.4, 0.34, 0.3), s, hair_healer, (0.93, 0.93, 0.96), shoes=(0.5, 0.36, 0.2)); hanbok(c, skirt=(0.27, 0.2, 0.34), ribbon=(0.35, 0.12, 0.1)); reskin(c, KSKIN); style2(mega(c), (0.12, 0.2, 0.28), lash=False, k=(1.15, 0.95)); W = mat("hbrow", (0.96, 0.96, 0.98), 0.9)
-    for b in c.brows: b.data.materials[0] = W; [sphere("bb", (0.62, 1.3, 1.5), (0, -0.4, 0), W, b, seg=12)]
+    for b in c.brows: b.data.materials[0] = W; [sphere("bb", (0.145, 0.06, 0.062), (0, -0.02, 0.012), W, b, seg=16), sphere("bb", (0.06, 0.05, 0.075), (math.copysign(0.115, b.location.x), -0.02, -0.03), W, b, seg=12)]
     for x in (1, -1): [arc_curve("wr", [((0.33 + 0.04 * i) * x, -0.452, -0.02 - 0.06 * i), ((0.38 + 0.04 * i) * x, -0.44, -0.07 - 0.06 * i), ((0.42 + 0.02 * i) * x, -0.42, -0.14 - 0.05 * i)], mat("wrk", (0.72, 0.42, 0.28), 0.7), c.head, 0.01) for i in range(2)]
     for i in range(9): a = PI2 + 1.5 * (i - 4) / 4; sphere("neckl", (0.075, 0.06, 0.085), (0.42 * math.cos(a), -0.3, 1.98 - 0.5 * math.sin(a)), (mat("garl", (0.97, 0.94, 0.86), 0.6), mat("chil", (0.85, 0.06, 0.04), 0.4))[i % 2], c.body, seg=12)
     return c
@@ -209,7 +220,7 @@ def big_whisker(parent=None, loc=(0, 0, 0), l=0.9, r=0.018): return cyl("onew", 
 
 # ---------------- places ----------------
 def footprints(n, y0, dy=-STEP, x=0.0, m=None):
-    M = m or mat("fprint", (0.2, 0.13, 0.08), 1.0); return [box("fpr", (0.19, 0.34, 0.012), (x + 0.16 * (1 if i % 2 else -1), y0 + dy * (i + 0.5), 0.008), M, bevel=0.005) for i in range(n)]
+    M = m or mat("fprint", (0.13, 0.08, 0.05), 1.0); return [box("fpr", (0.23, 0.38, 0.012), (x + 0.16 * (1 if i % 2 else -1), y0 + dy * (i + 0.5), 0.008), M, bevel=0.005) for i in range(n)]
 
 
 def dirt_line(y=LINE_Y, w=4.4, k=1.0, x0=None):
@@ -241,9 +252,9 @@ def wall_gate(y=0.0, w=2.9, open_=True):
     """Mud wall with a small straw roof and a gap in it."""
     CL = mat("clay", (0.72, 0.55, 0.36), 0.95); r = random.Random(6)
     for x in (1, -1):
-        box("gw", (9, 0.6, 1.7), (x * (w / 2 + 4.6), y, 0.85), CL, bevel=0.05); box("gwr", (9.2, 1.1, 0.34), (x * (w / 2 + 4.6), y, 1.85), STRAW, bevel=0.14); cyl("gp", 0.17, 3.4, (x * w / 2, y, 1.7), WOOD, seg=14)
+        box("gw", (9, 0.6, 1.7), (x * (w / 2 + 4.6), y, 0.85), CL, bevel=0.05); box("gwr", (9.2, 1.1, 0.34), (x * (w / 2 + 4.6), y, 1.85), STRAW, bevel=0.14); cyl("gp", 0.17, 4.1, (x * w / 2, y, 2.05), WOOD, seg=14)
         for i in range(16): rock((0.26, 0.12, 0.2), (x * (w / 2 + 0.5 + r.uniform(0, 7.5)), y - 0.32, r.uniform(0.2, 1.4)), i, mat("kstone", (0.42, 0.42, 0.44), 0.9), 2)
-    box("gb", (w + 0.9, 0.3, 0.26), (0, y, 3.3), WOOD, bevel=0.04); o = cyl("gr1", 2.5, 0.7, (0, y, 3.75), STRAW, r2=1.2, seg=4, rot=(0, 0, math.pi / 4)); o.scale = (1.05, 0.5, 1)
+    box("gb", (w + 0.9, 0.3, 0.26), (0, y, 4.0), WOOD, bevel=0.04); o = cyl("gr1", 2.5, 0.7, (0, y, 4.45), STRAW, r2=1.2, seg=4, rot=(0, 0, math.pi / 4)); o.scale = (1.05, 0.5, 1)
 
 
 def sky_day():
@@ -286,11 +297,22 @@ def clearing(moon=(5.5, 40, 16), r=2.6, key=640, lan=150, gap=True, grass=True):
     """The place on the mountain. Same staging as the yard: she sits at (0, LINE_Y) facing us, the bowl behind her, and behind the bowl a dark gap between two rocks."""
     moon_sky(moon, r, n=90); ridge(7.0, 3.5, 34, (0.018, 0.03, 0.075), 6); ground((0.075, 0.12, 0.095)); lamp("AREA", (-5, -10, 7), key, (0.6, 0.72, 1.0), (0, -1, 1.4), 4); lamp("AREA", (7, 2, 8), key * 0.7, (0.5, 0.62, 1.0), (0, 0, 1.4), 2.5)
     if gap:
-        rock((3.4, 2.4, 4.2), (-4.9, 6.4, 1.2), 3); rock((3.2, 2.2, 3.6), (4.9, 6.2, 1.0), 5); plane("dark", 8, 7, (0, 8.6, 3), mat("blk", (0.004, 0.005, 0.012), 1))
+        rock((3.4, 2.4, 4.2), (-4.9, 6.4, 1.2), 3); rock((3.2, 2.2, 3.6), (4.9, 6.2, 1.0), 5); rock((6.8, 2.2, 5.0), (0.2, 11.5, 0.9), 21, mat("darkrock", (0.012, 0.014, 0.024), 1.0))
     for x, y, s in ((-7.6, 4.0, 1.5), (7.8, 5.0, 1.7), (-9.5, 8.0, 1.9), (10.5, 9.0, 2.0)): pine_k((x, y, 0), s)
     for i, (x, y, s) in enumerate(((-3.5, 0.8, 0.5), (3.7, 1.6, 0.6), (-4.4, -2.4, 0.42), (4.3, -3.4, 0.5), (2.9, -0.6, 0.25))): rock((s, s * 0.8, s * 0.75), (x, y, s * 0.25), i + 11)
     if grass: tuft_grass(34, (-5, -1.7), (-5, 3), 4, m=MOSS); tuft_grass(30, (1.7, 5), (-5, 3), 5, m=MOSS)
     if lan: l = lantern_ko(None, (1.45, LINE_Y + 0.15, 0.42), lan, 0.72); return l
+
+
+def drop(name, m, parent=None):
+    """A flame: round at the foot, pointed at the top. 1 high."""
+    vs, fs, n, k = [(0, 0, 0)], [], 14, 9
+    for j in range(1, k):
+        u = j / k; r = math.sin(math.pi * u ** 0.62) * (1 - 0.35 * u)
+        vs += [(r * math.cos(i * math.tau / n), r * math.sin(i * math.tau / n), u) for i in range(n)]
+    vs.append((0, 0, 1.0)); fs += [(0, 1 + (i + 1) % n, 1 + i) for i in range(n)]; L = len(vs) - 1
+    for j in range(k - 2): fs += [(1 + j * n + i, 1 + j * n + (i + 1) % n, 1 + (j + 1) * n + (i + 1) % n, 1 + (j + 1) * n + i) for i in range(n)]
+    fs += [(L, 1 + (k - 2) * n + i, 1 + (k - 2) * n + (i + 1) % n) for i in range(n)]; me = bpy.data.meshes.new(name); me.from_pydata(vs, [], fs); me.materials.append(m); me.polygons.foreach_set("use_smooth", [True] * len(me.polygons)); return link(bpy.data.objects.new(name, me), parent)
 
 
 def healer_room(key=300, fire=260, win=True):
@@ -315,19 +337,22 @@ def healer_room(key=300, fire=260, win=True):
         for z in (-0.38, 0, 0.38): box("hw4", (1.7, 0.05, 0.035), (0, -0.06, z), WOOD, w)
     for i in range(9): a = i * math.tau / 9; rock((0.2, 0.18, 0.16), (0.1 + 0.78 * math.cos(a), 0.55 + 0.6 * math.sin(a), 0.08), i, mat("kstone", (0.42, 0.42, 0.44), 0.9), 2)
     for i in range(4): cyl("log", 0.075, 0.95, (0.1, 0.55, 0.12 + 0.03 * i), mat("kbark", (0.24, 0.14, 0.09), 0.95), seg=10, rot=(PI2, 0, i * 0.8))
-    F = [(sphere("flm", (0.12, 0.1, 0.3), (0, 0, 0), mat("flm" + str(i % 2), ((1.0, 0.45, 0.06), (1.0, 0.72, 0.2))[i % 2], 0.6, emit=7.0), seg=12), i) for i in range(8)]; L = lamp("POINT", (0.1, 0.3, 0.75), fire, (1.0, 0.52, 0.2), size=0.3); lamp("AREA", (-2.6, -6, 4.8), key, (1.0, 0.8, 0.6), (0, 0.6, 1.3), 3)
+    F = [(drop("flm", mat("flm" + str(i % 2), ((1.0, 0.2, 0.015), (1.0, 0.52, 0.05))[i % 2], 0.6, emit=(2.2, 2.6)[i % 2])), i) for i in range(9)]; L = lamp("POINT", (0.1, 0.3, 0.75), fire, (1.0, 0.52, 0.2), size=0.3); lamp("AREA", (-2.6, -6, 4.8), key, (1.0, 0.8, 0.6), (0, 0.6, 1.3), 3)
     def fup(t, k=1.0, col=None):
-        for o, i in F: a = i * 0.8; q = 0.75 + 0.25 * math.sin(t * 13 + i * 2.1); o.location = (0.1 + 0.24 * math.cos(a), 0.55 + 0.2 * math.sin(a), 0.2 + 0.22 * q * k); o.scale = (0.13, 0.1, 0.3 * q * k)
+        for o, i in F:
+            inn = i % 2; a = i * 0.7; r = 0.12 if inn else 0.25; q = 0.78 + 0.22 * math.sin(t * (12 + i % 3) + i * 2.1); o.location = (0.1 + r * math.cos(a), 0.55 - 0.1 * inn + r * 0.8 * math.sin(a), 0.14); h = (0.5 if inn else 0.72) * q * k; o.scale = (0.12, 0.11, h); o.rotation_euler = (0, 0.12 * math.sin(t * 9 + i) + 0.35 * math.cos(a) * (1 - inn), 0)
         L.data.energy = fire * k * (0.92 + 0.08 * math.sin(t * 17))
         if col: L.data.color = col
     fup(0); return fup, w
 
 
 def pot_shadow(parent, loc=(0, 0, 0), s=1.0, body=True):
-    """His shadow: a round head with two ears."""
-    S = mat("shd15", (0.02, 0.016, 0.03), 1.0, emit=0.02); e = empty("psh", loc, parent); e.scale = (s, 0.02, s); box("s1", (0.98, 0.4, 0.9), (0, 0, 0), S, e, bevel=0.2, seg=4); cyl("s2", 0.66, 0.62, (0, 0, 0.45), S, e, r2=0.46, seg=28); cyl("s3", 0.7, 0.07, (0, 0, 0.18), S, e, seg=28)
-    for x in (1, -1): cyl("s4", 0.21, 0.4, (0.5 * x, 0, 0.82), S, e, seg=20, rot=(PI2, 0, 0))
-    if body: box("s5", (1.05, 0.4, 1.6), (0, 0, -1.15), S, e, bevel=0.15); [box("s6", (0.4, 0.4, 1.2), (0.7 * x, 0, -0.95), S, e, bevel=0.12) for x in (1, -1)]
+    """His shadow with the pot on. It is the tiger's head: wide, small round ears on the corners, whiskers."""
+    S = mat("shd15", (0.02, 0.016, 0.03), 1.0, emit=0.02); e = empty("psh", loc, parent); e.scale = (s, 0.02, s); box("s1", (1.34, 0.4, 1.04), (0, 0, 0.05), S, e, bevel=0.19, seg=5)
+    for x in (1, -1):
+        o = sphere("s4", (0.21, 0.2, 0.25), (0.46 * x, 0, 0.6), S, e, seg=20); o.rotation_euler = (0, 0.3 * x, 0)
+        for i, a in enumerate((0.22, 0.02, -0.18)): o = box("s8", (0.62, 0.3, 0.035), (0.88 * x, 0, -0.12 - 0.07 * i + 0.3 * a), S, e); o.rotation_euler = (0, -a * x, 0)
+    if body: box("s5", (1.0, 0.4, 1.6), (0, 0, -1.2), S, e, bevel=0.15); [box("s6", (0.4, 0.4, 1.2), (0.68 * x, 0, -1.02), S, e, bevel=0.12) for x in (1, -1)]
     return e
 
 
@@ -375,7 +400,7 @@ def draw_then(d, im):
     """Then, she feeds him me: a very round tiger, two feet in his mouth, a pot on the ground."""
     d_paper(d, im); x, y = 470, 300; d_tiger(d, x, y, 1.3, 1.75, None); s = 1.3; d.ellipse((x - 62, y + 20, x + 62, y + 116), fill=(120, 14, 24)); crayon(d, oval(x, y + 68, 64, 50), BK_, 9, 3)
     for q in (-1, 1): crayon(d, [(x + 24 * q, y + 78), (x + 34 * q, y + 176)], BL_, 34, 4 + q); crayon(d, [(x + 34 * q, y + 180), (x + 66 * q, y + 184)], BR_, 26, 6 + q)
-    crayon(d, [(96, 800), (96, 880), (210, 880), (210, 800)], (222, 168, 40), 18, 9); crayon(d, oval(153, 798, 62, 14), (222, 168, 40), 14, 10); [crayon(d, oval(q, 820, 18, 22), (222, 168, 40), 10, 11) for q in (74, 232)]; crayon(d, [(690, 130), (740, 60)], RD_, 22, 12); crayon(d, [(770, 160), (840, 120)], RD_, 22, 13); crayon(d, [(640, 90), (650, 20)], RD_, 22, 14)
+    crayon(d, [(96, 740), (96, 826), (210, 826), (210, 740)], (222, 168, 40), 18, 9); crayon(d, oval(153, 738, 62, 14), (222, 168, 40), 14, 10); [crayon(d, oval(q, 760, 18, 22), (222, 168, 40), 10, 11) for q in (74, 232)]; crayon(d, [(690, 130), (740, 60)], RD_, 22, 12); crayon(d, [(770, 160), (840, 120)], RD_, 22, 13); crayon(d, [(640, 90), (650, 20)], RD_, 22, 14)
 
 
 def draw_rules(d, im):
@@ -384,7 +409,7 @@ def draw_rules(d, im):
     def no(cx, cy, r=150): crayon(d, oval(cx, cy, r, r), RD_, 26, 3); crayon(d, [(cx - r * 0.7, cy - r * 0.7), (cx + r * 0.7, cy + r * 0.7)], RD_, 26, 4)
     cx = n // 2; y = 230; crayon(d, oval(cx, y, 92, 64), BK_, 13, 5); crayon(d, [(cx - 30, y + 58), (cx - 62, y + 104), (cx + 6, y + 64)], BK_, 13, 6); [d.ellipse((cx + 36 * k - 10, y - 10, cx + 36 * k + 10, y + 10), fill=BK_) for k in (-1, 0, 1)]; no(cx, y + 6)
     y = 610; crayon(d, [(cx - 104, y), (cx - 50, y - 56), (cx + 50, y - 56), (cx + 104, y), (cx + 50, y + 56), (cx - 50, y + 56), (cx - 104, y)], BK_, 13, 7); d.ellipse((cx - 36, y - 36, cx + 36, y + 36), fill=BL_); d.ellipse((cx - 16, y - 16, cx + 16, y + 16), fill=BK_); no(cx, y)
-    y = 985; f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 210); d.text((cx - 190, y - 130), "10", font=f, fill=RD_)
+    y = 985; f = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 210); d.text((cx - 262, y - 130), "10", font=f, fill=RD_)
     for i in range(4): fx, fy = cx + 104 + 46 * (i % 2), y + 100 - 66 * i; d.ellipse((fx - 17, fy - 28, fx + 17, fy + 28), fill=BR_)
 
 
