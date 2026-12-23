@@ -271,6 +271,36 @@ university: an inside joke, nobody to love. (Its numbered episodes got under 50,
 after the first event, in one sentence. The 28.6K story also shows a clean plant: a matching key ring at 0:20, ignored, recognised at 1:40. A 26-second
 version of a story with a twist got only the test exposure, so short is not a shortcut either.
 
+**A 23.6M story, shot by shot** (oLwFSXEk3wM, 3 Dec, 151 s, 430K likes; two towns hang from a giant hand, two friends must play rock-paper-scissors against each
+other; watched scene by scene 23 Dec 09:20 KST). What to learn, never to copy:
+- *Cut speed:* 61 shots, 2.0 s per shot in the first 10 s, about 2.5 s after. **Ours are already faster (010: 1.6 s, 011: 1.45 s), so cutting faster is not the lever.**
+- *One sentence, one picture, exactly what the words say:* "scissors are against the law here" is a sign with crossed-out scissors, "our ball is square" is a square
+  ball. No sentence plays over a picture that shows something else.
+- *The consequence is shown at 9 s,* right after the rule: a finger bends, a whole town falls. The personal problem comes at 13 s ("today I have to play my best friend").
+- *The twist is made of facts everybody heard in the first 27 s, dressed up as scenery:* "it's always open", "it shakes three times to start the game", "scissors are
+  against the law". At 2:15 they mean: the hand itself was playing, it always shows paper, and the one move that could beat it was forbidden. No new
+  information at the end, so the viewer feels they could have solved it, and argues about it in the comments.
+- *Everybody who pushes has a good reason* (300 people or 9; a grandpa who wants him to get old). The question is not "who wins" but "will she keep her promise".
+- *The false win is short:* cheering and a hug for about 8 s, then two tiny sentences ("then the pinky bends. The thumb bends too.") and the music stops.
+- *The last sentence was already said once* by the villain at 1:19 and means something else now.
+- Weak spots named by the analysis: world jokes at 0:26-0:32 and a slow talk at 1:21-1:29.
+
+**The Short the owner sent, shot by shot** (pq6JA01rKvM, 178 s, 3.56M views in 2.3 days; four guardians bless babies, one boy ends up "with no colour"; watched
+scene by scene 23 Dec 09:25 KST):
+- *Cut speed:* 109 shots, 1.25 s per shot in the first 10 s, 1.65 s after. Same speed as ours.
+- *We know what he does not.* At 0:27 we SEE all four guardians give him everything. From 0:51 the whole town says nobody wanted him. He learns the truth at 2:02.
+  That gap of 90 s is what holds the viewer: not "what is the secret" but "when will he find out".
+- *Danger arrives at 0:12,* before anyone's daily life is explained.
+- *One object carries the feeling:* the parents light a candle at the gate every night (0:54); at 2:46 the candle falls out of the mother's hand. Nobody explains it.
+- *The enemy wants the same as the hero* (a home) and is won by one sentence that we already know is true ("your parents light a candle for you every night"),
+  not by the sword.
+- *Other voices* say one short line about every 8-10 s, so the narrator never runs on alone.
+- *The last sentence is a question about the viewer's own character* ("which guardian would choose you?"): anyone can answer it in one word.
+- Weak spots named by the analysis: 0:57-1:04 (chores after the big scene) and ten seconds of the same sword moves at 2:11.
+
+**Check for our scripts:** (a) which two or three harmless facts from the first 25 s make the twist? (b) which earlier sentence is the last line? (c) does every line
+have its own literal picture? (d) what does the viewer know that the hero does not, and for how long? (e) which one object carries the feeling to the end?
+
 **4. A signature.** One sound (a knock) returns in all of their stories. Ours: the orange cat who used to be a tiger (story 010) sits somewhere in every
 later video, for viewers to find.
 
@@ -299,6 +329,10 @@ late (retention needs a `video eq <id>` filter).
 | 004 every-lie | own data: one absurd rule | 4.8 s / 24 s | 15 h | 972 | 8 (0.8%) |
 | 005 grandma | round 2: fast family comedy | 1.45 s / 20 s | 8 h | 7 | 0 |
 | 9 older uploads | none | | | first-day median 171; 3 of 9 over 900 | 0.5-0.7% on the three biggest |
+
+23 Dec 2026, 09:13 KST (Windsor): birthday 1,288 (24 h) · puppy part 1 2,148, 93 likes (22 h) · every-lie 987 (19 h) · grandma **8 after 12 h** ·
+Dad **0-1 after 4 h** · puppy part 2 **4 after 73 min** (part 1 had 215 after 69 min). Uploads 4, 5 and 6 of the same UTC day were hardly shown at all; the first
+three got their 1,000-2,000. Next clean test: the video of 24 Dec 08:00 KST is the only one of its UTC day.
 
 Reading, all from very few videos, so nothing here is proof:
 - **Round 1 looks right:** the puppy story has the most views of the new videos and about five times the like rate of the others.
