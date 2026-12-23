@@ -397,6 +397,21 @@ Reading, all from very few videos, so nothing here is proof:
    shots and words), then `compose_plan.py <story> --audio`; it lists lines where the background is too loud.
 6. `compose_plan.py <story>` for the finished file. Then check: contact sheet of the finished video, speech recogniser on the mix, loudness -14 LUFS.
 
+### Mistakes already made once (check these in every contact sheet)
+
+- **Hidden things come back.** `show(x.root, True)`, `d.look()` and `c.face()` switch hidden parts on again. In 013 the boy suddenly wore the scarf in one close-up.
+  Hide them again right after (`show(b.sc, False)`), then compare the prop in every shot of the scene.
+- **The hand hides the prop.** In 012 the goblin's hand covered the club completely, and the whole line was about the club. Side view: hold the thing with the far
+  hand, leave at least half of it free, and put the camera about 30 degrees in front of the face, not beside the ear.
+- **Close-ups lose their edges.** Both eyes must be whole in the picture: lens 35-38 at a distance of 1.4-2.0, not 50.
+- **Things poke through** tables, doors and hands: shoe soles through the table top, a door sweeping through an arm, a dog's eyes through a closed door. Look at the first
+  three frames of every door and every contact.
+- **Rain and snow near the camera** become thick white bars. Keep the first drops 0.8 behind the point the camera looks at.
+- **"Silence" must be silent.** Measure it: the pause has to be at least 7 dB below the voice (`python loudness.py <story>`: loudness per half second with shot and line).
+- **A crossover shot needs its own check of the words:** cover the caption and ask what the picture says. If the answer is not the sentence, change the picture.
+- **Waiting for a program:** `pgrep -f "<name>"` also finds the shell that is waiting. Use the number of the program and `tail --pid=<number> -f /dev/null`.
+- **What the owner asked for by name is rendered first,** our own candidates after it.
+
 ## Title / description / tags
 
 - Title ≤ 70 chars before the hashtags: the hook + the twist tease + one emoji, then `#roblox #shorts`.
