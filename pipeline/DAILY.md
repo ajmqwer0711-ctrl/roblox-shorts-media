@@ -351,13 +351,14 @@ successes, they are the same step. Ours so far: birthday 1.3K, every-lie 1.0K, p
 upload **no. 6** (median; middle half: 3 to 10), 74 had none yet. **Many different good tries, one a day, is the plan; one video proves nothing.**
 
 **2. What does NOT separate step one from step two** (32 channels that have both, same maker, same look, same voice):
-- *Age:* 10 days against 7. *Title style:* "in this town", numbers, emoji, "never", sad or scary words: nearly the same share in both (family words 16% against 27%).
+- *Age:* 10 days against 7. *Title style:* "in this town", numbers, emoji, "never", sad or scary words: nearly the same share in both (family words 16% against 27% here; no reliable difference in the larger check, part 7).
 - *Like rate:* 1.6% at step one, 1.2% at step two; higher at step two in only 9 of 31 channels. **Likes are not the lever**, so do not judge a video by them (our puppy had 4.4% and stopped at 2.3K).
 - *Length:* the passing video was the shorter one in 10 of 16 pairs: a coin toss. Passing videos ran 22 to 122 s. Big hits run 128-178 s (see 23 Dec). A 30-45 s story is therefore not better, only
   **three times cheaper to make**, which means more tries.
 - What is left is what happens inside the video (who swipes away, who stays), and nobody outside the channel can see those numbers.
 
-**3. What I saw in the scripts** (my own reading of 11 of those pairs plus two whole channels, knowing the views, so a hypothesis to test):
+**3. What I saw in the scripts** (my own reading of 11 of those pairs plus two whole channels, knowing the views, so a hypothesis to test).
+**TESTED THE SAME DAY AND NOT CONFIRMED, see part 7. Read this list as craft ideas, not as what makes a video pass:**
 - *Passed:* the first sentence is already the story: one loved person and one impossible fact about THEM ("My mum is 9 feet tall, and it's my fault", "My dad has been holding up our house for nine years",
   "If mom gets your name right the first time, that's not mom", "I saw my sister with a gun"). One question, kept to the end.
 - *Stopped:* a tour of a world with the hero arriving at 10-15 s ("everyone gets a superpower at 10. My sister got... The mailman... Grandma..."), a biography, a first line that tells the ending
@@ -376,11 +377,23 @@ themselves (their own name three times, their cat's name, a town of their own), 
 **5. "In this town / world" is still flooded:** this week alone two lunch ladies who serve what you deserve, two reflections five seconds off, three "mom hears everything", four towns sharing one thing. Run `ideachk.py` first, as before.
 
 **6. What changes in our work**
-1. Before building: the hero, the loved person and the impossible fact all inside the first sentence or two (under 4 s); no list of examples before the problem starts.
+1. (Craft choice, not proven, see part 7.) Before building: the hero, the loved person and the impossible fact all inside the first sentence or two (under 4 s); no list of examples before the problem starts.
 2. Mix lengths: every second or third story 30-45 s, one idea, one twist. It costs a third of the rendering.
 3. One frame for all stories is a risk (see goedamrox); change place, narrator and mood each time.
 4. Judge a video after 3 days by its step: under 100 = not shown; 1-2K = tested and stopped; 20K+ = make more like it.
-5. Story 017 (eyebrows, not rendered yet): the boy who will not sleep, the real story, comes at 14 s, after a list of dads, cops and cats. Move him up before rendering goes on.
+5. Story 017 (eyebrows, not rendered yet): the boy who will not sleep, the real story, comes at 14 s, after a list of dads, cops and cats. Moving him up is a matter of taste, not of evidence (part 7).
+
+**7. Second round: checking our own conclusions**
+- *Blind test of part 3.* Nine new same-channel pairs (one stopped, one passed), scripts read without the views, guess written down first: **3 of 9 right.** "One loved person and the event in the first sentence"
+  does not predict which video passes. A 169 s story with a slow opening passed (28K); "My brother ruined my life" stopped (1.3K). We cannot pick winners from a script; that includes our own candidates, so say so when ranking them.
+- *Length:* the shorter one passed in 6 of these 9, 16 of 25 with the first round. A slight lean, still within chance.
+- *First picture:* brightness looked promising in 32 channels (23 brighter at step two) and vanished on 598 new frames (27 of 45 small channels, 23 of 43 bigger ones). Colour, contrast, detail: nothing.
+  How much the picture changes between 25%, 50% and 75% of the video: nothing (27 of 45).
+- *Title words* (2,628 Shorts of small channels): family, school, Santa, "my", "this town", "never": no reliable difference within the same channel.
+- *The one thing that stood out: numbered sequels on small channels.* Part 2 or later: 2 of 107 reached 20K (1.9%); unnumbered videos of the same channels 38 of 689 (5.5%); other small channels 158 of 1,790 (8.8%).
+  The usual result is the same as for other videos (0.97x), only the jump is rare. On channels over 1,000 subscribers there is no such gap (60 of 96 reached 20K). Few hits, so a hint, not a law, and it cannot tell whether
+  the label or the sequel itself is the cause. **Until about 1,000 subscribers: no new numbered series; every video must stand alone.**
+- What follows: nothing visible from outside explains the step. The useful numbers are our own (who swipes away, where they leave), so read them for every video after three days, and keep the tries different from each other.
 
 Tool: `chlist.py <@handle or channel id> ...` prints a channel's newest 48 Shorts with views and the median (public Shorts tab).
 
