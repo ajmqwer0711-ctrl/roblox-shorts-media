@@ -445,7 +445,7 @@ def bare(kind):
     """Marks where his things used to stand, in the light of the boy's lamp."""
     BG.inputs[0].default_value = (0.03, 0.045, 0.12, 1); BG.inputs[1].default_value = 0.55; F = mat("bfl", (0.27, 0.23, 0.27), 0.95); box("cfl", (20, 20, 0.2), (0, 0, -0.1), F); arch = rock((9, 1.6, 6), (0, 6.0, 1.5), 4, sub=4, k=0.3); r = random.Random(7); PL = mat("pale", (0.72, 0.63, 0.62), 0.95); l = lamp("POINT", (0, 0, 2), 330, (1.0, 0.64, 0.3), size=0.35)
     if kind == "lamp":
-        rock((1.25, 1.0, 0.85), (0, 1.4, 0.5), 9, sub=4, k=0.12); cyl("slab", 1.15, 0.2, (0, 1.4, 1.22), mat("slab", (0.33, 0.29, 0.33), 0.9), seg=9); cyl("ringm", 0.5, 0.02, (0, 1.4, 1.325), mat("ringm", (0.8, 0.72, 0.7), 0.9), seg=40); cyl("ringc", 0.4, 0.024, (0, 1.4, 1.327), mat("slab2", (0.62, 0.55, 0.55), 0.9), seg=40); nail = cyl("nail", 0.05, 0.4, (0.95, 4.6, 3.0), IRON, rot=(PI / 2 - 0.3, 0, 0), seg=10)
+        rock((1.25, 1.0, 0.8), (0, 1.4, 0.3), 9, sub=4, k=0.1); cyl("slab", 1.15, 0.2, (0, 1.4, 1.22), mat("slab", (0.33, 0.29, 0.33), 0.9), seg=9); cyl("ringm", 0.5, 0.02, (0, 1.4, 1.325), mat("ringm", (0.8, 0.72, 0.7), 0.9), seg=40); cyl("ringc", 0.4, 0.024, (0, 1.4, 1.327), mat("slab2", (0.62, 0.55, 0.55), 0.9), seg=40); nail = cyl("nail", 0.05, 0.4, (0.95, 4.6, 3.0), IRON, rot=(PI / 2 - 0.3, 0, 0), seg=10)
     else:
         box("mark", (3.1, 1.25, 0.012), (0, 1.5, 0.007), PL, bevel=0.004); [cyl("dent", 0.11, 0.014, (x, y, 0.012), mat("dent", (0.1, 0.08, 0.1), 0.9), seg=16) for x in (-1.2, -0.2, 0.2, 1.2) for y in (1.05, 1.92)]; [sphere("stf", (0.09, 0.08, 0.07), (r.uniform(-0.4, 0.4), r.uniform(0.9, 2.0), 0.05), mat("stuff", (0.98, 0.95, 0.88), 0.95), seg=10) for _ in range(6)]; ft = sphere("fea", (0.05, 0.16, 0.012), (0.95, 0.75, 0.03), mat("henw", (1.0, 0.97, 0.92), 0.8), seg=10); ft.rotation_euler = (0, 0, 0.7)
     lamp("AREA", (-4, -4, 7), 90, (0.5, 0.62, 1.0), (0, 1.4, 0), 3); return l
@@ -489,9 +489,11 @@ def s42():
 
 
 def s43():
-    e, u = bell_close(); j = make_jun(0.62, True); j.place((-1.12, -1.55, 0.72), PI - 0.75); k = at(24, 2) + 0.04; R = mat("bellr", (1.0, 0.6, 0.12), 0.4, emit=2.5); l = lamp("POINT", (0, -1.0, 1.9), 0, (1.0, 0.7, 0.3), size=0.2)
+    e, u = bell_close(); j = make_jun(0.62, True); k = at(24, 2) + 0.04; R = mat("bellr", (1.0, 0.6, 0.12), 0.4, emit=2.5); l = lamp("POINT", (0, -1.0, 1.9), 0, (1.0, 0.7, 0.3), size=0.2); P = [V3((-1.1, -1.5, 0.75))]
+    def press(a, b): pose(j, armR=(lerp(-0.7, -1.5, a) + 0.25 * b, 0, lerp(-0.1, 0.1, a)), head=(-0.05, 0, 0.12))
+    j.place(P[0], PI - 0.8); press(1, 0); bpy.context.view_layer.update(); P[0] = P[0] + V3((-0.02, -0.66, 1.87)) - j.sh["R"].matrix_world @ V3((0, 0, -1.0))
     def up(t):
-        a = ramp(t, 0.02, k); b = ramp(t, k + 0.12, k + 0.35); pose(j, armR=(lerp(-0.6, -1.56, a) + 0.22 * b, 0, lerp(-0.1, 0.12, a)), head=(0, 0, 0.1)); j.face("neutral", 0.5); p = ramp(t, k - 0.04, k) * (1 - b); u(p, 0.15 * math.sin(t * 5), 0.12 * math.sin(t * 6)); l.data.energy = 26 * max(0, math.sin((t - k) * 9)) * (t > k); cam((0.75, -4.15, 2.12), (-0.08, -0.55, 1.93), 46, 5.6, (0, -0.6, 1.9))
+        a = ramp(t, 0.02, k); b = ramp(t, k + 0.16, k + 0.4); q = (1 - a) + 0.45 * b; j.place(P[0] + V3((-0.3 * q, -0.26 * q, 0)), PI - 0.8); press(a, b); j.face("neutral" if t < k + 0.2 else "shock", 0.5, (0.3, 0)); p = ramp(t, k - 0.04, k) * (1 - b); u(p, 0.15 * math.sin(t * 5), 0.12 * math.sin(t * 6)); l.data.energy = 26 * max(0, math.sin((t - k) * 9)) * (t > k); cam((0.95, -4.5, 2.2), (-0.32, -0.7, 1.95), 44, 5.6, (-0.1, -0.7, 1.9))
     return dict(up=up)
 
 
@@ -615,13 +617,14 @@ def s54():
 
 
 def s55():
-    cave_in(True, 200, 330, hole=False); g = Goblin(); j = make_jun(); C = [coin(r=0.13) for _ in range(3)]; tt = [at(32, 3) + 0.0, at(32, 3) + 0.22, at(32, 3) + 0.44]; h = chicken((2.0, 0.2, 0), 0.6); h[0].rotation_euler = (0, 0, -0.9)
+    cave_in(True, 200, 330, hole=False); g = Goblin(); j = make_jun(); C = [coin(r=0.13) for _ in range(3)]; t1 = at(32, 3); tt = [t1, t1 + 0.22, t1 + 0.44]; h = chicken((-1.9, -0.3, 0), 0.6); h[0].rotation_euler = (0, 0, 0.8); lamp("AREA", (-1.6, -5.5, 3.6), 120, (1.0, 0.8, 0.6), (-0.5, -1.4, 1.2), 1.5)
     def up(t):
-        g.place((-0.35, 1.05, -0.55), 0.25); g.lean(0.34, 0, (0.22, 0.12 * ramp(t, 1.4, 1.7), 0.1), (-1.45, -1.45)); g.rest(); g.reach("R", (-1.35, -0.2, 1.5), palm=(0, 0, -1), fingers=(0.2, -1, 0), pole=(-1, 0.6, -0.4), curl=0.2); g.face("neutral", 0.5, (0.35, -0.75)); g.ear(0.4 if t < 1.4 else -0.2, 0.0)
+        g.place((0.25, 1.05, -0.55), -0.12); g.lean(0.36, 0, (0.24, 0.1 * ramp(t, 1.4, 1.7), -0.16), (-1.45, -1.45)); g.rest(); g.face("neutral", 0.5, (-0.45, -0.8)); g.ear(0.4 if t < 1.4 else 0.0, 0.0); g.reach("R", (-1.75, 0.0, 1.35), palm=(0, 0, -1), fingers=(0.2, -1, 0), pole=(-1, 0.6, -0.4), curl=0.2)
         for b in g.c.brows[:1]: b.location.z += 0.07
-        j.place((0.95, -1.35, 0), PI - 1.95); pose(j, armL=(-1.3, 0, -0.42), armR=(-1.3, 0, 0.42), head=(-0.12, 0, 0.35 * ramp(t, 1.5, 1.8))); j.face("happy" if t < 1.6 else "grin", 0.5, (0, 0.4)); bpy.context.view_layer.update(); b = j.body.matrix_world @ V3((0, -0.98, 1.76)); g.reach("L", (b.x + 0.55, b.y + 0.95, b.z + 0.95), palm=(-0.35, -0.5, -0.75), fingers=(-0.5, -0.85, 0), pole=(1, 0.3, 0.3), curl=0.45 - 0.4 * ramp(t, tt[0] - 0.15, tt[0]))
-        for i, (c, t0) in enumerate(zip(C, tt)): c.location = fall(t, t0, b + V3((0.05 * i, 0.05, 0.8)), b + V3((-0.12 + 0.12 * i, 0, 0.03 + 0.01 * i)), 0.17); c.rotation_euler = (t * 13, 0, 0) if t < t0 + 0.17 else (0.08, 0.05, i); show(c, t > t0 - 0.02)
-        h[1](t, 0, (0, 0, 0.2 * math.sin(t * 3))); cam((0.55, -7.5 + 0.3 * t / D, 2.35), (0.1, 0.4, 2.15), 40, 6.3, (0.4, -0.8, 1.9))
+        j.place((-0.95, -1.75, 0), 0.72); pose(j, armL=(-1.25, 0, -0.42), armR=(-1.25, 0, 0.42), head=(-0.1, 0, 0.25 * ramp(t, 0, 0.4) - 0.5 * ramp(t, 1.7, 2.0))); j.face("happy" if t < 1.6 else "grin", 0.5, (0.3, 0.35 if t < 1.6 else 0)); bpy.context.view_layer.update(); b = j.body.matrix_world @ V3((0, -0.98, 1.72))
+        g.reach("L", (b.x + 0.5, b.y + 0.62, b.z + 0.86), palm=(-0.3, -0.2, -0.9), fingers=(-0.75, -0.65, 0.05), pole=(1, 0.3, 0.3), curl=0.5 - 0.42 * ramp(t, tt[0] - 0.15, tt[0]))
+        for i, (c, t0) in enumerate(zip(C, tt)): c.location = fall(t, t0, b + V3((0.05 * i, 0.05, 0.72)), b + V3((-0.12 + 0.12 * i, 0, 0.03 + 0.01 * i)), 0.17); c.rotation_euler = (t * 13, 0, 0) if t < t0 + 0.17 else (0.08, 0.05, i); show(c, t > t0 - 0.02)
+        h[1](t, 0, (0, 0, 0.2 * math.sin(t * 3))); cam((0.35, -7.7 + 0.3 * t / D, 2.3), (-0.15, 0.0, 1.98), 40, 6.3, (-0.4, -1.6, 1.6))
     return dict(up=up)
 
 

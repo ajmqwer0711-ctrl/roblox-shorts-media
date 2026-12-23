@@ -1,0 +1,193 @@
+{
+ "cast": {
+  "W": {
+   "voice": "am_michael",
+   "speed": 1.11,
+   "semi": -2.5
+  },
+  "L": {
+   "voice": "af_sarah",
+   "speed": 1.0,
+   "semi": 4.3
+  },
+  "R": {
+   "voice": "af_heart",
+   "speed": 0.92,
+   "semi": 0
+  }
+ },
+ "lines": [
+  [
+   "W",
+   "That's my daughter's scarf."
+  ],
+  [
+   "W",
+   "That's not my daughter."
+  ],
+  [
+   "W",
+   "I knitted it when she was six. She kept getting lost."
+  ],
+  [
+   "W",
+   "I ran out of red. So it ends in white.",
+   null,
+   {
+    "speed": 1.0
+   }
+  ],
+  [
+   "W",
+   "I told her. If you're ever lost, wear this. I'll find you.",
+   null,
+   {
+    "speed": 1.0
+   }
+  ],
+  [
+   "W",
+   "She grew up. We had a stupid fight."
+  ],
+  [
+   "W",
+   "I told her never to come back.",
+   null,
+   {
+    "speed": 0.98
+   }
+  ],
+  [
+   "W",
+   "It's the only time she ever listened to me.",
+   null,
+   {
+    "speed": 0.98
+   }
+  ],
+  [
+   "W",
+   "So every night, I went looking for red."
+  ],
+  [
+   "W",
+   "A fire hydrant. A stop sign. One very angry Santa."
+  ],
+  [
+   "W",
+   "Twelve years. Then, in the rain, three white stripes."
+  ],
+  [
+   "W",
+   "I looked everywhere. Nobody."
+  ],
+  [
+   "W",
+   "Just him. Freezing. So I took him home."
+  ],
+  [
+   "W",
+   "I asked him where he got it. He wouldn't talk."
+  ],
+  [
+   "W",
+   "So I made posters. Who is his family?"
+  ],
+  [
+   "W",
+   "Everyone thought I meant the puppy."
+  ],
+  [
+   "W",
+   "So we waited. He took the left window. I took the right."
+  ],
+  [
+   "W",
+   "Then one night, he smelled something. And he ran."
+  ],
+  [
+   "W",
+   "I followed the red."
+  ],
+  [
+   "W",
+   "It took me to a boy."
+  ],
+  [
+   "L",
+   "Don't take him again! He's all I have!"
+  ],
+  [
+   "W",
+   "I made soup. He had half a sandwich. He cut it in three."
+  ],
+  [
+   "W",
+   "Then, he looked up."
+  ],
+  [
+   "L",
+   "Why do you have my mom?"
+  ],
+  [
+   "W",
+   "I asked him where she was. He shook his head.",
+   null,
+   {
+    "speed": 0.98
+   }
+  ],
+  [
+   "W",
+   "I asked why he gave her scarf to a dog.",
+   null,
+   {
+    "speed": 1.0
+   }
+  ],
+  [
+   "L",
+   "He looked lost. And Mom always said..."
+  ],
+  [
+   "R",
+   "If you're ever lost, wear this. Grandpa will find you."
+  ],
+  [
+   "W",
+   "Twelve years, I thought she hated me.",
+   null,
+   {
+    "speed": 0.96
+   }
+  ],
+  [
+   "W",
+   "She told him I was coming.",
+   null,
+   {
+    "speed": 0.94
+   }
+  ],
+  [
+   "L",
+   "Are you Grandpa?"
+  ],
+  [
+   "W",
+   "Sorry I'm late.",
+   null,
+   {
+    "speed": 0.92
+   }
+  ],
+  [
+   "W",
+   "It has to fit three of us now. So I made it longer."
+  ],
+  [
+   "W",
+   "I ran out of red. Again."
+  ]
+ ]
+}
