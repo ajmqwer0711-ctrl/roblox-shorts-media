@@ -410,9 +410,12 @@ Reading, all from very few videos, so nothing here is proof:
 4. `shots.py`: `joseon.py` has old-Korea sets, hanbok, a tiger with faces, a cat, lanterns, paper doors; mouths follow the loudness in `plan.json`.
    `korea_home.py` has a modern Korean home: a grandma with a perm, electric and paper fans, floor bedding, a low table, a clock, sleeping eyes (`shut`/`wake`).
    `stills2.sh <story> <sheet> "<shot> <t>" ...` makes a contact sheet; `motion.sh <story> <sheet> 9 <shot> ...` shows how shots move. Look at **every** shot in both before the full render.
+   **First of all, build every shot once without drawing** (`dry.py`, 45 seconds for 69 shots, finds every code error in one go):
+   `seq 0 68 | xargs -P 2 -I{} ../.venv/bin/python dry.py stories/<story> {}`
 5. `render_plan.sh <story> 720` in the background (about 70-90 min for 100 s). While it runs: `score.py` (music and effects from `folk.py`, placed on
    shots and words), then `compose_plan.py <story> --audio`; it lists lines where the background is too loud.
-6. `compose_plan.py <story>` for the finished file. Then check: contact sheet of the finished video, speech recogniser on the mix, loudness -14 LUFS.
+   As shots finish, look at the real frames: `bash strip.sh <out.jpg> 7 <shot> ...` (run it inside the story folder; one row per shot).
+6. `compose_plan.py <story>` for the finished file. Then check: contact sheets of the finished video (`python3 sheet.py <story> <out prefix>`), speech recogniser on the mix, loudness -14 LUFS.
 
 ### Mistakes already made once (check these in every contact sheet)
 
@@ -428,6 +431,10 @@ Reading, all from very few videos, so nothing here is proof:
 - **A crossover shot needs its own check of the words:** cover the caption and ask what the picture says. If the answer is not the sentence, change the picture.
 - **Waiting for a program:** `pgrep -f "<name>"` also finds the shell that is waiting. Use the number of the program and `tail --pid=<number> -f /dev/null`.
 - **What the owner asked for by name is rendered first,** our own candidates after it.
+- **Moving a character moves what they hold.** In 015 the stepmom was shifted so that the tiger would not hide her face; after that her scissors and the whisker were outside the
+  picture, in two shots whose sentences are about them. After every shift look again at the prop the line names.
+- **In a hug both faces must be seen.** Arms round the neck from behind hid the boy completely. Beside her, turned to the camera, heads touching.
+- **A bowl at the mouth shows its underside.** If we can see the soup, he is pouring it over his shirt.
 
 ## Title / description / tags
 
