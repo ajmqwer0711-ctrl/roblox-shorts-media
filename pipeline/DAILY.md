@@ -331,6 +331,59 @@ the tiger and the dried persimmon (the tiger thinks "persimmon" is a monster sca
 the magpie bridge (two people who may meet one day a year) · the rabbit who said he left his liver at home · the gold axe and the silver axe ·
 the dokkaebi goblin's club · Heungbu and Nolbu (the swallow's gourd seeds) · Shim Cheong (the daughter and her blind father).
 
+## Study session, 24 Dec 2026 (no production that day, at the owner's request)
+
+Sources: 68 Shorts searches (this week, this month), the public Shorts lists of 253 Roblox-type channels, 181 single videos (age, likes) and 60 transcripts read whole.
+Public listings only. The channels were found through videos that already did something, so the shares below flatter reality. Correlations, not proof.
+
+**1. Views of small channels come in two steps, with little in between.** 2,103 Shorts of 181 channels under 1,000 subscribers (two newest left out): 45% stopped at
+1,000-2,000 (the first test, known since 23 Dec). A second heap sits at **20,000-36,000** (8%). Only 0.7% went higher. So "28K" and "31K" are not two different
+successes, they are the same step. Ours so far: birthday 1.3K, every-lie 1.0K, puppy 2.3K = step one passed three times, step two never.
+
+| Subscribers | under 1K | step one (1-2.3K) | 20K or more |
+|---|---|---|---|
+| under 50 (ours: about 40) | 27% | 59% | 1% |
+| 50-150 | 18% | 59% | 3% |
+| 150-400 | 17% | 45% | 9% |
+| 400-1,000 | 18% | 35% | 20% |
+
+(Hits also bring the subscribers, so the table does not say that subscribers bring hits.) Of 136 channels whose whole list was readable, 62 had a video over 20K; the first one came at
+upload **no. 6** (median; middle half: 3 to 10), 74 had none yet. **Many different good tries, one a day, is the plan; one video proves nothing.**
+
+**2. What does NOT separate step one from step two** (32 channels that have both, same maker, same look, same voice):
+- *Age:* 10 days against 7. *Title style:* "in this town", numbers, emoji, "never", sad or scary words: nearly the same share in both (family words 16% against 27%).
+- *Like rate:* 1.6% at step one, 1.2% at step two; higher at step two in only 9 of 31 channels. **Likes are not the lever**, so do not judge a video by them (our puppy had 4.4% and stopped at 2.3K).
+- *Length:* the passing video was the shorter one in 10 of 16 pairs: a coin toss. Passing videos ran 22 to 122 s. Big hits run 128-178 s (see 23 Dec). A 30-45 s story is therefore not better, only
+  **three times cheaper to make**, which means more tries.
+- What is left is what happens inside the video (who swipes away, who stays), and nobody outside the channel can see those numbers.
+
+**3. What I saw in the scripts** (my own reading of 11 of those pairs plus two whole channels, knowing the views, so a hypothesis to test):
+- *Passed:* the first sentence is already the story: one loved person and one impossible fact about THEM ("My mum is 9 feet tall, and it's my fault", "My dad has been holding up our house for nine years",
+  "If mom gets your name right the first time, that's not mom", "I saw my sister with a gun"). One question, kept to the end.
+- *Stopped:* a tour of a world with the hero arriving at 10-15 s ("everyone gets a superpower at 10. My sister got... The mailman... Grandma..."), a biography, a first line that tells the ending
+  ("he died saving my life"), a list of jokes without a goal, a Part 2.
+- *The best rule is a true thing everybody knows about their own family, taken literally:* moms go through every name in the house before yours; moms say "I already ate"; mom knows everyone in every town; dad thinks he does
+  everything. The viewer thinks "that is MY mom" in second three. Our fan story has this; keep looking there. (Find our own true things, never theirs.)
+- *A detail that is funny because it is logical:* the parking lady gives the hovering rocket a ticket every morning, and gives the school one in the last line.
+- *A thing seen from the start means something else at the end:* he was not waving hello, he was waving them away.
+- *Several short ones stop in the middle of the last sentence so that it runs into the first one* ("But if anyone asks," / "All because"). Seen at both steps, so no proof; free to try once. Ours loop by picture already.
+- *Last lines of five to eight words that turn once more:* "She still feeds the hat." "I put down my spoon." "And I grew an inch."
+
+**4. Why "In this town" works for them and not for us.** Commenters say they recognise the genre by its music and its first words ("'In this town' immediately locks in", "whenever I hear the same background sound I go and see what happens").
+That music is a commercial song, so it is out for us (monetization rules). What we can copy is having a sign at all: **the same own two-second sound and the orange cat in every video.** The people who comment write about
+themselves (their own name three times, their cat's name, a town of their own), so the pinned question should be answerable with one's own name, pet or mom.
+
+**5. "In this town / world" is still flooded:** this week alone two lunch ladies who serve what you deserve, two reflections five seconds off, three "mom hears everything", four towns sharing one thing. Run `ideachk.py` first, as before.
+
+**6. What changes in our work**
+1. Before building: the hero, the loved person and the impossible fact all inside the first sentence or two (under 4 s); no list of examples before the problem starts.
+2. Mix lengths: every second or third story 30-45 s, one idea, one twist. It costs a third of the rendering.
+3. One frame for all stories is a risk (see goedamrox); change place, narrator and mood each time.
+4. Judge a video after 3 days by its step: under 100 = not shown; 1-2K = tested and stopped; 20K+ = make more like it.
+5. Story 017 (eyebrows, not rendered yet): the boy who will not sleep, the real story, comes at 14 s, after a list of dads, cops and cats. Move him up before rendering goes on.
+
+Tool: `chlist.py <@handle or channel id> ...` prints a channel's newest 48 Shorts with views and the median (public Shorts tab).
+
 ## Scoreboard: do the lessons hold on our own channel?
 
 Update this at every daily run, before picking topics. Windsor `get_data` (connector `youtube`): `video_view_count` and
