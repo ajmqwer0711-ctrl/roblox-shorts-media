@@ -198,7 +198,7 @@ def s13():
 
 
 def s14():
-    yard("day", line=None); d = make_dol(pot_=False); ladle(d); B_ = [bowl((1.18, -2.2, 0.3 * i), "none", s=0.95, steam=False)[0] for i in range(4)]; e, hu = chicken((0.1, -2.7, 0), 0.8); tt = [0.0, 0.28, 0.58, 0.88]; S = [0.8, 1.08, 1.45, 1.95]
+    yard("day", line=None); d = make_dol(pot_=False); ladle(d); B_ = [bowl((1.18, -2.2, 0.3 * i), "none", s=0.95, steam=False)[0] for i in range(4)]; e, hu = chicken((0.1, -2.7, 0), 0.8); tt = [0.0, 0.22, 0.44, 0.66]; S = [0.8, 1.08, 1.45, 1.95]
     def up(t):
         i = sum(t >= x for x in tt) - 1; s = elastic(t, tt[i], S[max(0, i - 1)] if i else 0.8, S[i], 0.3); e.scale = (s,) * 3; [show(o, k <= i) for k, o in enumerate(B_)]; hu(t, 0, (0.55 * abs(math.sin(t * 12)), 0, 0), 0.8 * bump(t, tt[i], tt[i] + 0.25) if i else 0); d.place((-1.2, -1.9, 0), 0.55); pose(d, head=(-0.08 * i, 0, 0), armR=(-0.2, 0, -0.1)); d.face("neutral" if i < 2 else "shock", 0.5, (0.6, -0.4 + 0.3 * i)); cam((0.0, -9.6, 1.6), (0.0, -2.6, 1.42), 38, 9, (0, -2.7, 1.2))
     return dict(up=up)

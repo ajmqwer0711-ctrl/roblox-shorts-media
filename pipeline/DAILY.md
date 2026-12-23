@@ -436,6 +436,8 @@ Reading, all from very few videos, so nothing here is proof:
 - **In a hug both faces must be seen.** Arms round the neck from behind hid the boy completely. Beside her, turned to the camera, heads touching.
 - **Sounds belong to the picture, not to the word.** In 015 fourteen effects sat 0.1-0.5 s beside their movement, because they were placed on words. After the shots are final, read the contact
   time of every shot in `shots.py` (landing, snip, bite, door) and put the sound exactly there.
+- **A pause may cut a word in half.** In 015 the added silences sat inside words ("poi-son", "one whisk-er"). Run `gapcheck.py <story>` after `voices.py`: it reads the pieces on both sides of every
+  pause. Wrong place: set it by hand with `"cuts"` in `script.json`. After new voices run `plan.py`, `score.py` and the dry build again.
 - **After a restart of the machine:** `python3 badpng.py <story> 60` finds pictures that were cut off while being written; then start `render_plan.sh` again, it goes on where it stopped.
 - **A bowl at the mouth shows its underside.** If we can see the soup, he is pouring it over his shirt.
 
