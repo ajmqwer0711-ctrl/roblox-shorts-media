@@ -356,6 +356,10 @@ recover. All are public and on the Shorts tab. The upload tool is not the cause:
 (tested) and Dad (not). The owner asked about 2-3 uploads a day. Plan offered: one a day first; if the 24 and 25 Dec videos both get the usual
 1,000, test two a day (08:00 and 20:00 KST) and go back to one if the second one gets under about 100 views in a day. Not three.
 
+Scheduled on 23 Dec 17:45 KST, one a day at 08:00 KST: 24 moms-scarf HGIBFw7l61I · 25 one-enemy v5WaPv7eIns · 26 snack-dog 9lVf9D3cg5Y ·
+27 five-minutes VsWzftjQbIQ · 28 puppy part 3 f86wYQDZAmI · 29 goblin 7EU16Aze_zQ. Views then: puppy part 1 2,208 (97 likes) · birthday 1,307 ·
+every-lie 997 · grandma 16 · puppy part 2 6 (19 h) · Dad 1 (22 h).
+
 Reading, all from very few videos, so nothing here is proof:
 - **Round 1 looks right:** the puppy story has the most views of the new videos and about five times the like rate of the others.
 - **Round 2 is unproven.** A view counts from the first frame, so 7 views means the video was hardly shown, not that people
