@@ -351,6 +351,11 @@ late (retention needs a `video eq <id>` filter).
 Dad **0-1 after 4 h** · puppy part 2 **4 after 73 min** (part 1 had 215 after 69 min). Uploads 4, 5 and 6 of the same UTC day were hardly shown at all; the first
 three got their 1,000-2,000. Next clean test: the video of 24 Dec 08:00 KST is the only one of its UTC day.
 
+23 Dec 2026, 14:31 KST (TubeLab): birthday 1,307 · every-lie 994 · grandma **13 after 26 h** · Dad **1 after 18.5 h**: the late uploads of that day do not
+recover. All are public and on the Shorts tab. The upload tool is not the cause: vidIQ made both puppy part 1 (tested) and grandma (not), Windsor both birthday
+(tested) and Dad (not). The owner asked about 2-3 uploads a day. Plan offered: one a day first; if the 24 and 25 Dec videos both get the usual
+1,000, test two a day (08:00 and 20:00 KST) and go back to one if the second one gets under about 100 views in a day. Not three.
+
 Reading, all from very few videos, so nothing here is proof:
 - **Round 1 looks right:** the puppy story has the most views of the new videos and about five times the like rate of the others.
 - **Round 2 is unproven.** A view counts from the first frame, so 7 views means the video was hardly shown, not that people

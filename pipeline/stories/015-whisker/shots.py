@@ -107,7 +107,7 @@ def s4():
 def s5():
     yard("day", line=None); d = make_dol(pot_=False); d.place((0, -3.0, 0.62), 0); box("crate15", (0.95, 0.7, 0.62), (0, -2.95, 0.31), WOOD, bevel=0.03); e = hold_sheet(d, "rules", draw_rules, 1.36, 1.86, (860, 1180), 2.03); hh = 1.86 / 0.66; z = e.location.z; pt = petals(16, 7, (-2.5, 3), (-4, -1), (0, 5))
     def up(t):
-        k = min(1.06, elastic(t, 0.02, 0.06, 1.0, 0.42)); e.scale = (1, 1, k); e.location.z = z + hh / 2 * (1 - k); sheet_arms(d, t, (0.05, 0, 0)); d.face("angry", 0.5, (0, -0.1)); pt(t); cam((0, -8.3, 1.45), (0, -3.0, 1.36), 40, 7, (0, -3.65, 1.3))
+        k = min(1.06, elastic(t, 0.02, 0.06, 1.0, 0.42)); e.scale = (1, 1, k); e.location.z = z + hh / 2 * (1 - k); sheet_arms(d, t, (0.05, 0, 0)); d.face("angry", 0.5, (0, -0.1)); pt(t); cam((0, -8.3, 1.0), (0, -3.0, 0.9), 40, 7, (0, -3.65, 1.3))
     return dict(up=up)
 
 
@@ -586,7 +586,7 @@ def s51():
 def s52():
     outside(lan=False); d = make_dol(pot_=False); L = lamp("AREA", (WX, 0.9, WZ), 0, (0.35, 0.55, 1.0), (0, -0.6, 1.4), 0.8); T = [sphere("ter", (0.05, 0.03, 0.045), (0, 0, 0), TEAR, seg=12) for _ in "abcd"]; ts = at(25, 5); G = next(m for m in bpy.data.materials if m.name.startswith("winw")); E_ = G.node_tree.nodes["Principled BSDF"]; lamp("AREA", (-1.0, -3.0, 0.8), 26, (1.0, 0.8, 0.6), (0, 0.3, 1.6), 0.7)
     def up(t):
-        g = max(0, 1 - t / 0.7); L.data.energy = 160 * g; E_.inputs["Emission Color"].default_value = (*vlerp((1.0, 0.62, 0.28), (0.3, 0.5, 1.0), g), 1); k = ramp(t, ts, ts + 0.35); d.place((0.05, 0.42, 0), 0.25 * (1 - k)); pose(d, armL=(0.05, 0, 0.08), armR=(0.05, 0, -0.08), head=(-0.04, 0, 0.35 * (1 - k))); d.face("shock" if t < ts + 0.1 else "sad", 0.5, (0.4 * (1 - k), 0.25)); q = ramp(t, ts + 0.12, ts + 0.5); r = ramp(t, ts + 0.45, ts + 1.1)
+        g = max(0, 1 - t / 0.7); L.data.energy = 14 + 150 * g; L.data.color = vlerp((1.0, 0.82, 0.62), (0.35, 0.55, 1.0), g); E_.inputs["Emission Color"].default_value = (*vlerp((1.0, 0.62, 0.28), (0.3, 0.5, 1.0), g), 1); k = ramp(t, ts, ts + 0.35); d.place((0.05, 0.42, 0), 0.25 * (1 - k)); pose(d, armL=(0.05, 0, 0.08), armR=(0.05, 0, -0.08), head=(-0.04, 0, 0.35 * (1 - k))); d.face("shock" if t < ts + 0.1 else "sad", 0.5, (0.4 * (1 - k), 0.25)); q = ramp(t, ts + 0.12, ts + 0.5); r = ramp(t, ts + 0.45, ts + 1.1)
         for i, o in enumerate(T): x = 0.21 if i % 2 else -0.21; dn = r if i > 1 else 0; o.location = W(d.head, (x * 1.05, -0.475, -0.08 - 0.3 * dn)); v = q if i < 2 else ramp(t, ts + 0.42, ts + 0.5); o.scale = (0.055 * v + 0.001, 0.03, 0.04 * v + 0.001); show(o, v > 0.03)
         cam((0.05, -2.75 + 0.18 * t, 1.66), (0.05, 0.4, 1.63), 42, 4.0, (0.05, 0.1, 1.66))
     return dict(up=up)
@@ -628,7 +628,7 @@ PORCH = ((BX - 0.12, -0.35, 1.72), (BX, 3.6, 1.4), 40)
 def s56():
     h, d, b, bu, st, du = on_porch(); tb = 0.52; tw = at(28, 1); bit = 0.0
     def up(t):
-        k = ramp(t, 0.12, tb); ch = 0.03 * math.sin(t * 24) * (t > tb + 0.05); porch_sit(d, t, (lerp(-1.25, -2.02, k) + 0.5 * ramp(t, tb + 0.25, tb + 0.6), 0, 0.42), (0.16 - 0.1 * k + ch, 0, 0)); st.rotation_euler = (lerp(0.2, 1.05, k), 0, 0.2); q = 0.55 if t > tb else 1.0; du.scale = (0.17 * q, 0.15 * q, 0.13 * q); bu(t); d.face("neutral" if t < tb else "shock" if t > tw + 0.35 else "neutral", 0.5, (0, -0.55 if t < tb else 0.05)); squint(d, 0.62) if t < tw + 0.1 else None
+        k = ramp(t, 0.12, tb); ch = 0.03 * math.sin(t * 24) * (t > tb + 0.05); porch_sit(d, t, (lerp(-1.8, -2.2, k) + 0.2 * ramp(t, tb + 0.25, tb + 0.6), 0, 0.42), (0.16 - 0.1 * k + ch, 0, 0)); st.scale = (1, 1, 0.8); st.rotation_euler = (lerp(0.8, 1.05, k), 0, 0.2); q = 0.55 if t > tb else 1.0; du.scale = (0.17 * q, 0.15 * q, 0.16 * q); bu(t); d.face("neutral" if t < tb else "shock" if t > tw + 0.35 else "neutral", 0.5, (0, -0.55 if t < tb else 0.05)); squint(d, 0.62) if t < tw + 0.1 else None
         if tb - 0.14 < t < tb: talk_mouth(d, 0.7)
         cam((PORCH[0][0], PORCH[0][1] + 0.15 * t, PORCH[0][2]), PORCH[1], PORCH[2], 5.6, (BX, 3.3, 1.5))
     return dict(up=up)
@@ -637,7 +637,7 @@ def s56():
 def s57():
     h, d, b, bu, st, du = on_porch(); ck = [sphere("chk", (0.2, 0.16, 0.19), (0.34 * x, -0.4, -0.19), KSKIN, d.head, seg=18) for x in (1, -1)]; tg = at(28, 7); FY = [sphere("fly", (0.07, 0.06, 0.05), (0, 0, 0), mat("dump", (1.0, 0.96, 0.86), 0.5), seg=10) for _ in range(5)]; T = [sphere("ter", (0.05, 0.03, 0.05), (0, 0, 0), TEAR, d.head, seg=12) for _ in "abcd"]; q0 = tuple(b.location)
     def up(t):
-        g = ramp(t, tg - 0.12, tg + 0.12); s = math.sin(t * 26); porch_sit(d, t, (lerp(-1.75 + 0.28 * s, -1.95, g), 0, lerp(0.42, 0.42, g)), (0.02 + 0.05 * s * (1 - g) - 0.38 * g, 0, 0.0), z=0.03 * abs(s) * (1 - g)); d.sh["L"].rotation_euler = (lerp(-1.05, -1.95, g), 0, -0.42); st.rotation_euler = (1.0, 0, 0.2); show(st, g < 0.5); b.location = tuple(V3(q0).lerp(V3((0, -1.02, 2.3)), g)); b.rotation_euler = (-1.15 * g, 0, 0); bu(t); d.face("grin", 0.5)
+        g = ramp(t, tg - 0.12, tg + 0.12); s = math.sin(t * 26); porch_sit(d, t, (lerp(-2.03 + 0.17 * s, -1.95, g), 0, 0.42), (0.02 + 0.05 * s * (1 - g) - 0.38 * g, 0, 0.0), z=0.03 * abs(s) * (1 - g)); d.sh["L"].rotation_euler = (lerp(-1.05, -1.95, g), 0, -0.42); st.scale = (1, 1, 0.8); st.rotation_euler = (1.0, 0, 0.2); show(st, g < 0.03); b.location = tuple(V3(q0).lerp(V3((0, -1.02, 2.3)), g)); b.rotation_euler = (-1.15 * g, 0, 0); bu(t); d.face("grin", 0.5)
         for i, o in enumerate(ck): u = 0.5 + 0.5 * math.sin(t * 13 + i * PI); o.scale = (0.17 + 0.06 * u, 0.14 + 0.05 * u, 0.16 + 0.05 * u)
         for i, o in enumerate(T): u = (t * 1.1 + i * 0.25) % 1.0; o.location = ((0.24 if i % 2 else -0.24), -0.475, -0.02 - 0.36 * u); o.scale = (0.045, 0.03, 0.055 * (1 - 0.4 * u))
         for i, o in enumerate(FY): u = (t * 1.7 + i * 0.2) % 1.0; show(o, g < 0.4); o.location = (BX + (i - 2) * 0.22 * (0.4 + u), 3.05 - 0.25 * u, 1.35 + 1.5 * u - 1.9 * u * u)

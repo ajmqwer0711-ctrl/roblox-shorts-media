@@ -116,6 +116,9 @@ def make_dol(s=0.66, pot_=True):
     c = Char("Dol", (0.95, 0.92, 0.84), (0.82, 0.78, 0.7), s, hair_cowlick, INK, shoes=(0.45, 0.28, 0.14)); hanbok(c, ribbon=(0.95, 0.55, 0.06)); reskin(c, KSKIN); V = mat("dvest", (0.05, 0.27, 0.78), 0.8); F = mat("dfur", (0.98, 0.96, 0.92), 0.95)
     for x in (1, -1): box("dv", (0.36, 0.58, 0.92), (0.345 * x, 0, 1.5), V, c.body, bevel=0.07); box("dvf", (0.07, 0.05, 0.92), (0.165 * x, -0.29, 1.5), F, c.body, bevel=0.02)
     box("dvb", (1.03, 0.16, 0.92), (0, 0.22, 1.5), V, c.body, bevel=0.06); box("dvl", (1.06, 0.6, 0.08), (0, 0.004, 1.06), F, c.body, bevel=0.03); box("dgap", (0.27, 0.05, 0.12), (0, -0.3, 1.06), mat("Doltop", (0.95, 0.92, 0.84), 0.6), c.body); style2(mega(c), (0.36, 0.17, 0.05), lash=False, k=(1.5, 1.3))
+    for o in c.body.children:  # these lay exactly level with the vest and the shirt: two surfaces in one place give black patches
+        if o.name.startswith("collar"): o.location.y -= 0.005 if o.location.x > 0 else 0.0
+        elif o.name.startswith(("rk", "rt")): o.location.y -= 0.011
     c.pot = pot(c.head, (0, 0.02, 0.36), 0.98); c.pot.rotation_euler = (0.1, 0.06, 0); c.crown = [o for o in c.head.children if o.name.startswith(("lick", "cl0", "clf"))]
     def helmet(on=True):
         show(c.pot, on)
