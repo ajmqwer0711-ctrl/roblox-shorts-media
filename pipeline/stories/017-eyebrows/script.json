@@ -1,0 +1,271 @@
+{
+ "cast": {
+  "N": {
+   "voice": "af_nova",
+   "speed": 1.08,
+   "semi": 3.0
+  },
+  "A": {
+   "voice": "af_sarah",
+   "speed": 1.0,
+   "semi": 6.0
+  },
+  "B": {
+   "voice": "am_puck",
+   "speed": 1.0,
+   "semi": 5.2
+  },
+  "C": {
+   "voice": "am_puck",
+   "speed": 1.0,
+   "semi": 3.6
+  }
+ },
+ "lines": [
+  [
+   "N",
+   "If you fall asleep on New Year's Eve, your eyebrows turn white."
+  ],
+  [
+   "N",
+   "That's me. I do that."
+  ],
+  [
+   "N",
+   "One night. Every house in Korea. No exceptions.",
+   "",
+   {
+    "gaps": {
+     "2": 0.25,
+     "6": 0.28
+    }
+   }
+  ],
+  [
+   "N",
+   "Dads. Cops. Cats.",
+   "",
+   {
+    "gaps": {
+     "1": 0.45,
+     "2": 0.45
+    },
+    "cuts": {
+     "1": 0.45,
+     "2": 0.77
+    }
+   }
+  ],
+  [
+   "N",
+   "Santa gets cookies. I get nothing.",
+   "",
+   {
+    "gaps": {
+     "3": 0.3
+    }
+   }
+  ],
+  [
+   "N",
+   "Then I found a kid who was still awake."
+  ],
+  [
+   "A",
+   "You're late."
+  ],
+  [
+   "N",
+   "He was six. His name was Haru. In Korean, that means a day.",
+   "",
+   {
+    "gaps": {
+     "3": 0.25,
+     "7": 0.22
+    }
+   }
+  ],
+  [
+   "N",
+   "I can't touch you if you're awake. So I waited. And waited.",
+   "",
+   {
+    "gaps": {
+     "7": 0.2,
+     "10": 0.45
+    }
+   }
+  ],
+  [
+   "N",
+   "But I have to be home before sunrise. Six hundred years. Never late once.",
+   "",
+   {
+    "gaps": {
+     "8": 0.3,
+     "11": 0.2
+    }
+   }
+  ],
+  [
+   "N",
+   "Next year, still awake. Seven. Eight. Nine.",
+   "",
+   {
+    "gaps": {
+     "4": 0.4,
+     "5": 0.42,
+     "6": 0.42
+    },
+    "cuts": {
+     "4": 1.21,
+     "5": 1.7,
+     "6": 1.93
+    }
+   }
+  ],
+  [
+   "B",
+   "Why don't you ever grow?"
+  ],
+  [
+   "N",
+   "In Korea, you turn a year older on New Year's morning. When you eat the soup.",
+   "",
+   {
+    "gaps": {
+     "11": 0.25
+    }
+   }
+  ],
+  [
+   "N",
+   "I'm always gone by then. So I've been eleven for six hundred years.",
+   "",
+   {
+    "gaps": {
+     "5": 0.25
+    }
+   }
+  ],
+  [
+   "B",
+   "You've never seen a morning?"
+  ],
+  [
+   "N",
+   "I'm busy."
+  ],
+  [
+   "N",
+   "This year, he was eleven too. And finally, he yawned.",
+   "",
+   {
+    "gaps": {
+     "6": 0.35
+    }
+   }
+  ],
+  [
+   "N",
+   "Got you."
+  ],
+  [
+   "N",
+   "He yawned again. So I yawned. That's normal.",
+   "",
+   {
+    "gaps": {
+     "3": 0.35,
+     "6": 0.35
+    }
+   }
+  ],
+  [
+   "N",
+   "The floor was so warm. Who put a blanket on me?",
+   "",
+   {
+    "gaps": {
+     "5": 0.4
+    }
+   }
+  ],
+  [
+   "N",
+   "Wait."
+  ],
+  [
+   "N",
+   "I woke up. And everything was gold.",
+   "",
+   {
+    "gaps": {
+     "3": 0.35
+    }
+   }
+  ],
+  [
+   "N",
+   "Then I saw the mirror."
+  ],
+  [
+   "C",
+   "No exceptions."
+  ],
+  [
+   "N",
+   "Flour. He used flour!",
+   "",
+   {
+    "gaps": {
+     "1": 0.35
+    }
+   }
+  ],
+  [
+   "N",
+   "I was late. For the first time in six hundred years.",
+   "",
+   {
+    "gaps": {
+     "3": 0.25
+    }
+   }
+  ],
+  [
+   "C",
+   "Eat your soup. I'm not turning twelve without you.",
+   "",
+   {
+    "gaps": {
+     "3": 0.4
+    }
+   }
+  ],
+  [
+   "N",
+   "Two bowls. There were always two bowls.",
+   "",
+   {
+    "gaps": {
+     "2": 0.55
+    }
+   }
+  ],
+  [
+   "N",
+   "Haru. It means a day.",
+   "",
+   {
+    "gaps": {
+     "1": 0.35
+    }
+   }
+  ],
+  [
+   "N",
+   "He gave me one."
+  ]
+ ]
+}
