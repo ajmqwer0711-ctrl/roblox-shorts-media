@@ -416,17 +416,14 @@ What comes to mind in the first minute has come to everyone's mind. **Search bef
 
 Next stories, best first (own angle on public-domain Korean tales; nobody has them in block style yet):
 
-1. **The goblin who pays me back every night.** Hook: "I lent a goblin three dollars. He has paid me back every night for two years." In the old tale he
-   forgets that he has already paid and the man gets rich. Rounds: he comes with coins, then a chicken, a cart wheel, a cloud in a jar. One night breaks the
-   pattern: he does not come. Twist, ours: he never forgot. He counted every night. It was the only door on the mountain that opened for him.
-   Last line: "I told him he had already paid. He said: Oh. Then... see you tomorrow?" Game for the comments: "Who would you lend three dollars to?"
-   Search: no version of the tale found, a handful of tiny videos about dokkaebi in general.
-2. **The mouse who ate my fingernails.** Hook: "I came down to breakfast. I was already there." The family tests both boys with questions about Mom, and the
-   mouse wins: he has listened to her from under the floor for years, the boy never has. The orange cat from story 010 ends it. Last picture: the boy asks Mom
-   her favourite food; at night he leaves a rice cake at the mouse hole. Comments: "What is your mom's favourite food? Go ask her."
-   Search: only plain retellings with under 1.2K views; clone stories in general are crowded (up to 35K), so the folktale and the twist must carry it.
-3. **The tiger and the persimmon**, told by the tiger: "I was the scariest thing on this mountain. Then I heard about Persimmon." Comedy of errors with a cow
-   thief who rides him by mistake. Search: no English Short found. Uses the set and the tiger of story 010, so make it only if 010 does well.
+1. ~~The goblin who pays me back every night.~~ Built: story 012.
+2. **The tiger and the persimmon**, told by the tiger: "I am the scariest thing on this mountain. Then I heard about Persimmon." Full draft in
+   `stories/014-persimmon/SCRIPT.md`, with our own twist (the baby looked at HIM: big, round, orange, a leaf on his head). Pure comedy, good after the sad ones.
+   Uses the set and the tiger of story 010, so build it only if 010 does at least as well as an ordinary upload.
+3. **The mouse who ate my fingernails.** Hook: "I came down to breakfast. I was already there." Searched again 23 Dec 10:50 KST: "my clone stole my mom" is crowded
+   now (16K, 13K, 2K, most of it days old), one even with the same turn ("then I found out why"). Keep only our own part, which nobody has: the family tests both
+   boys, and the boy is sure that Mom loves fish heads, because she has always eaten them. The mouse under the floor knows the truth: she has always
+   given him the better half. Needs another door than a clone at the table before it is worth building.
 
 Older ideas (plain family moments; only with a strange premise, a countdown or a rule on top):
 
