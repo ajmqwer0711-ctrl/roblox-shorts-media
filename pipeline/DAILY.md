@@ -454,7 +454,7 @@ themselves (their own name three times, their cat's name, a town of their own), 
 - Family jokes everyone knows are flooded within days. Korean beliefs told as a story about one person are not: that is our corner.
 - **Free: shaking your leg shakes your luck off** (every Korean grandma says it). No animated story found, only explainers. Sketch, ours: gold crumbs fall under the table whenever the boy shakes his leg, and his day goes wrong; Grandma sweeps
   and scolds. The day he needs luck most, he looks under the table: Grandma is shaking her own leg, right next to his shoe. About 35 s, one room, two people. *Idea only, not approved, not started.*
-- Still free among Roblox-style Shorts: the mouse who ate my fingernails (idea 5 below; Korean folktale explainers exist, all under 600 views).
+- The mouse who ate my fingernails (idea 5 below): no Roblox-style version of the folktale found, but several small folktale explainers, and the clone at the table is crowded. The remark there still holds: it needs another door.
 
 Tool: `chlist.py <@handle or channel id> ...` prints a channel's newest 48 Shorts with views and the median (public Shorts tab).
 
