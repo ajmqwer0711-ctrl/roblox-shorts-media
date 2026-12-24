@@ -395,6 +395,22 @@ themselves (their own name three times, their cat's name, a town of their own), 
   the label or the sequel itself is the cause. **Until about 1,000 subscribers: no new numbered series; every video must stand alone.**
 - What follows: nothing visible from outside explains the step. The useful numbers are our own (who swipes away, where they leave), so read them for every video after three days, and keep the tries different from each other.
 
+**8. Third round: two near-twins watched shot by shot** (@NirxvStories, one day apart, both 32 s, both "In This Town...", scene list written by a video-reading tool, so times are rough)
+
+| | "Every Lie Makes You Taller", 30K | "You Carry Your Worries On Your Back", 2.6K |
+|---|---|---|
+| First 2 s | "My mum is nine feet tall and it's my fault" | "My dad's bag is bigger than our house and he won't tell me what's inside" |
+| Shots, average length | 17, 1.8 s | 25, 1.2 s |
+| Dead spots over 2 s | none | none |
+| Ending | the last words are the twist ("and I grew an inch"), then it is over | solved at 28 s ("yes"), then about 3 s of hugging and laughing without words |
+| Likes per view | 0.9% | 0.8% |
+
+- Same maker, rule, opening, length, parent's love as the twist, 12 times the views. This agrees with part 7: a stopped video is not necessarily a worse one.
+- Faster cutting did not help. Ours run at 1.4-1.6 s a shot, inside their range: no need to cut faster.
+- The one visible difference worth trying is the ending: **stop on the twist.** One pair, so a trial and not a rule. After the last word our stories run on for 1.7-2.2 s, the fan story 4.4 s. Next one: under 1 s.
+
+**First narrated story, moms-scarf:** public 24 Dec 08:00 KST, 295 views and 7 likes (2.4%) after about 70 minutes. It is being shown; judge it after three days.
+
 Tool: `chlist.py <@handle or channel id> ...` prints a channel's newest 48 Shorts with views and the median (public Shorts tab).
 
 ## Scoreboard: do the lessons hold on our own channel?
