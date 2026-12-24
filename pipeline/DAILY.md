@@ -232,6 +232,7 @@ Six out of six against none out of fifteen. Other channels get a few more tests 
   Two uploads on 16 Dec: 1.1K / 1.1K. One on 17 Dec: 0.8K.
 - Ours on 22 Dec: 1.3K / 2.1K / 1.0K, then 7 and 0.
 
+(24 Dec: a wider check of 60 channels finds that TWO a day is normally fine, see the 24 Dec study, part 10. The stop after a few uploads is real but starts later on most channels.)
 **So: one upload a day, never two strong ones on one day, always at least 12 h after the last one.** It is a pattern on five channels, not a rule YouTube has
 published; how many uploads a day get the test differs (1, 3, 3, 4, 10; ours 3 so far). If a video of ours stays under about 60 views for two days because it was a late upload, offer the owner to set it private and
 publish it again as the only upload of a day.
@@ -425,6 +426,20 @@ themselves (their own name three times, their cat's name, a town of their own), 
 - A video that is hardly shown stays there: 8 videos older than a day with under 200 views, none reached 1,000. Within the first hours that means nothing: two videos went from 12 and 28 views to 9,300 and 4,900.
 - For us: do not wait or worry over an old video, do not rework its title for views; put the time into the next one. No verdict before 24 h.
 - New uploads of these small channels in between: 109, median 1,100, 73 already at 1,000 or more. Step one is the normal start, not a sign of quality.
+
+**10. Two uploads a day: is the second one lost?** 60 random small channels, list places 3-10, 477 videos with their publish date; days cut off at the edge of the list left out.
+
+| Uploads that day | order | videos | median | 1,000 or more | 20K or more |
+|---|---|---|---|---|---|
+| 1 | first | 89 | 1,400 | 71 (80%) | 6 (7%) |
+| 2 | first | 46 | 1,850 | 39 (85%) | 8 (17%) |
+| 2 | second | 46 | 1,500 | 41 (89%) | 5 (11%) |
+| 3 | third | 13 | 1,800 | 12 | 2 |
+
+- The second video of a day gets its test like the first. Last against first video of the same day: better 30 times, worse 27. The five channels of the 23 Dec note were extreme cases (3 to 48 uploads a day).
+- It does not show that more uploads raise the chance per video, only that a second one is not wasted. Two a day means twice the tries.
+- Limits: channels were found through videos that surfaced, so blocked channels may be missing; the date is the page's date, not Korean time. Our own limit on 22 Dec looked like three.
+- **Plan for the owner:** 24 Dec passed (1,300 views after 6 h). If 25 Dec also reaches 1,000, test two a day (08:00 and 20:00 KST), and go back to one if the second gets under about 100 in a day. Never more than two.
 
 Tool: `chlist.py <@handle or channel id> ...` prints a channel's newest 48 Shorts with views and the median (public Shorts tab).
 
