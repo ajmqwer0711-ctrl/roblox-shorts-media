@@ -463,6 +463,20 @@ Tool: `chlist.py <@handle or channel id> ...` prints a channel's newest 48 Short
 normal for this size; the sample is tiny. Our two with comments leave something to judge or a rule to test ("what if you said 'I'm going to lie'"); the two without are
 closed stories that people like instead. Try in new videos: the question inside the story or its last line, not only in the description; a rule with a loophole.
 
+**14. First retention curves of the 22 Dec videos (read 25 Dec 03:20 KST).** All three hold their viewers through the first shot and start losing them when it ends:
+
+| video | first cut | loss starts | watch ratio over the next 5-7 s | after that |
+|---|---|---|---|---|
+| puppy part 1 (48 s) | 5.0 s | ~4.4 s | 1.46 -> 0.96 | flat: 0.79 at 17 s, 0.65 at 39 s, 0.54 at the end |
+| birthday (32 s) | 4.2 s | ~4.3 s | 1.10 -> 0.69 | 0.51 at 80 %, then 0.24 at the end (last shot + question card) |
+| every-lie (24 s) | 4.6 s | ~4.3 s | 1.17 -> 0.67 | 0.52 at 80 %, 0.37 at the end |
+
+The second shot in each is slower or repeats (family tableau; "At school, he had nothing to eat" for 5 s; the same joke again). Three videos only, and 4-5 s may be a normal
+leaving point anyway. Test: moms-scarf (first cut 1.7 s, 9 cuts in 13 s), curve due about 27 Dec. Rule until then: first cut by 2 s, and the second shot must bring something new, not explain.
+Relative to Shorts of the same length: birthday is below average until two thirds in, puppy average then above, all three above average near the end.
+Subscribers per 1,000 views: puppy 8.4, birthday 6.0, every-lie 1.1, old clips 0.3-3.9: feeling brings subscribers, a gag brings views only.
+Viewers with a known age: 71 % are 25-44, 9 % are 13-17 (parents' accounts may be used by children). 94 % of views come from the Shorts feed. USA 24 %, Philippines 10 %, Indonesia 7 %.
+
 ## Scoreboard: do the lessons hold on our own channel?
 
 Update this at every daily run, before picking topics. Windsor `get_data` (connector `youtube`): `video_view_count` and
