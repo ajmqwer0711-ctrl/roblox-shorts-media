@@ -484,7 +484,9 @@ recover. All are public and on the Shorts tab. The upload tool is not the cause:
 1,000, test two a day (08:00 and 20:00 KST) and go back to one if the second one gets under about 100 views in a day. Not three.
 
 Scheduled on 23 Dec 17:45 KST, one a day at 08:00 KST: 24 moms-scarf HGIBFw7l61I · 25 one-enemy v5WaPv7eIns · 26 snack-dog 9lVf9D3cg5Y ·
-27 five-minutes VsWzftjQbIQ · 28 puppy part 3 f86wYQDZAmI · 29 goblin 7EU16Aze_zQ. Views then: puppy part 1 2,208 (97 likes) · birthday 1,307 ·
+27 five-minutes VsWzftjQbIQ · 28 puppy part 3 f86wYQDZAmI · 29 goblin 7EU16Aze_zQ · 30 tiger CURgy4vWghk (uploaded 24 Dec 23:28 KST).
+"(Part 3)" was taken out of the title of f86wYQDZAmI on 24 Dec (owner approved). Views 24 Dec 20:52 KST: moms-scarf 1,727 (24 likes) after 13 h · puppy part 1 2,388 · birthday 1,334 · every-lie 1,008.
+Earlier note: Views then: puppy part 1 2,208 (97 likes) · birthday 1,307 ·
 every-lie 997 · grandma 16 · puppy part 2 6 (19 h) · Dad 1 (22 h).
 
 Reading, all from very few videos, so nothing here is proof:
