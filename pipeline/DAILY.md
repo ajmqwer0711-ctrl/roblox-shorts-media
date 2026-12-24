@@ -477,6 +477,28 @@ Relative to Shorts of the same length: birthday is below average until two third
 Subscribers per 1,000 views: puppy 8.4, birthday 6.0, every-lie 1.1, old clips 0.3-3.9: feeling brings subscribers, a gag brings views only.
 Viewers with a known age: 71 % are 25-44, 9 % are 13-17 (parents' accounts may be used by children). 94 % of views come from the Shorts feed. USA 24 %, Philippines 10 %, Indonesia 7 %.
 
+**15. What makes a Short collect comments (25 Dec, 03:20 KST; comments per 1,000 views).**
+
+| video | what it is | views | comments | per 1,000 |
+|---|---|---|---|---|
+| "My mother only remembers my younger sister's birthday" (Blox Funny Stories, 109 s) | named child, unfair mother, her last line asks the viewer | 249K | 987 | 4.0 |
+| "When grandma visits" (Boxyville, 24 s) | boy on his phone ignores grandma | 39.7K | 140 | 3.5 |
+| "You lost your grandmother but your dad lost his mum" (RoStory, 31 s) | no speech, one sentence on screen | 102K | 217 | 2.1 |
+| "You miss your dad but he's still here" (RoStory, 47 s) | same | 135K | 132 | 1.0 |
+| Boxyville, 4 other warm ones (mom tired, dad late, mom older, grandma forgot) | | 3-21K | 3-10 | 0.5-1.8 |
+| Boxyville, 3 gags (mom vs dad, dog's present, just pause it) | | 9-29K | 1-6 | 0.1-0.2 |
+| other gags (mom hears everything, mom calls) | | 24-32K | 3-4 | 0.1-0.2 |
+
+- **A question alone does nothing.** Boxyville asks one under every video; its gags still get 0.1-0.2. The subject decides: something the viewer has lived through themselves.
+- What people write: under RoStory nearly everyone tells of their own grandparent, with no question asked and no channel comment among the 100 read. Under the birthday video about half write "Happy birthday Luna": **she has a name**
+  and is owed something, so a comment gives it to her. The rest answer her last line ("would you forgive your mom?") or call the sister a brat.
+- Boxyville's 140 is partly the channel itself: its own first comment has 24 answers and most viewer comments have exactly one reply, probably the channel's. Their warm titles also have more views than their gags (median 4,500 against 1,150); on 7 of 9 channels
+  that use both kinds of emoji the warm ones lead. Small sample, and picked by us: a direction, not proof.
+- **Rules for new stories:** (1) one feeling the viewer has had in their own family; (2) the main character gets a name, spoken in the first ten seconds; (3) someone is owed something at the end (an apology, a thank-you, a birthday wish);
+  (4) if there is a question, the character says it as the last line of the story, never a separate card (that card cost birthday half of its last viewers); (5) first comment right after publishing, about the viewer's own family,
+  answerable in a few words; (6) answer every comment.
+- Not for us: crying-child favouritism dramas in series, and deaths used only for tears. Take the mechanism, not the plots.
+
 ## Scoreboard: do the lessons hold on our own channel?
 
 Update this at every daily run, before picking topics. Windsor `get_data` (connector `youtube`): `video_view_count` and
