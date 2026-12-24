@@ -458,6 +458,11 @@ themselves (their own name three times, their cat's name, a town of their own), 
 
 Tool: `chlist.py <@handle or channel id> ...` prints a channel's newest 48 Shorts with views and the median (public Shorts tab).
 
+**13. Comments (owner asked why there are few, 24 Dec 23:45 KST).** Ten random story-type Shorts of small channels at 1.1-2.2K views: 9 comments on
+16.4K views, 6 of 10 show no count at all (none, or comments off). Ours: 5 viewer comments on 6.7K views (birthday 3, every-lie 2, puppy part 1 0 with 108 likes, moms-scarf 0). So we are
+normal for this size; the sample is tiny. Our two with comments leave something to judge or a rule to test ("what if you said 'I'm going to lie'"); the two without are
+closed stories that people like instead. Try in new videos: the question inside the story or its last line, not only in the description; a rule with a loophole.
+
 ## Scoreboard: do the lessons hold on our own channel?
 
 Update this at every daily run, before picking topics. Windsor `get_data` (connector `youtube`): `video_view_count` and
