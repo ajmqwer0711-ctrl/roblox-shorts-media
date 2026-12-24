@@ -441,6 +441,21 @@ themselves (their own name three times, their cat's name, a town of their own), 
 - Limits: channels were found through videos that surfaced, so blocked channels may be missing; the date is the page's date, not Korean time. Our own limit on 22 Dec looked like three.
 - **Plan for the owner:** 24 Dec passed (1,300 views after 6 h). If 25 Dec also reaches 1,000, test two a day (08:00 and 20:00 KST), and go back to one if the second gets under about 100 in a day. Never more than two.
 
+**11. After a hit** (92 small channels with 12 or more Shorts, two newest left out, order of upload)
+- The video right after a 20K+ video is a 20K+ video too in 24% of cases (37 of 152); after any other video 6% (124 of 2,036). With each channel's order shuffled it would be 13% (95% range 9-18%). Channels over 1,000 subscribers,
+  hit = 3x own median: 38% against 25% shuffled. Hits come in clusters, still visible five videos later. It does not say why (a push for the channel, or simply a better spell of work).
+  **So keep one finished video in reserve, and when one of ours passes 20K, offer the owner to publish the next good one the next day at the latest.**
+- Should the follow-up be on the same topic? 27% against 17%, but inside single channels only 8 better, 4 worse, 16 equal (chance 0.10): open.
+- "In this town" as a format brings nothing by itself: channels that never, sometimes or mostly use it have 7.0%, 7.0% and 7.1% videos over 20K. We do not need that frame.
+- By upload number (79 whole lists): videos 1-6 reach 20K in 3-4%, videos 7-25 in 8-9%. We are at 16 public Shorts.
+
+**12. Idea check, 24 Dec** (`ideachk.py`; an idea must be free AND stand alone in 30-45 s)
+- Taken many times over, do not make: dad "resting his eyes", grandma's cookie tin with sewing things, 47 missed calls from mom, the bag full of bags, name in red ink (several as "In this town", 1K each), teeth on the roof (25K, 5 days ago).
+- Family jokes everyone knows are flooded within days. Korean beliefs told as a story about one person are not: that is our corner.
+- **Free: shaking your leg shakes your luck off** (every Korean grandma says it). No animated story found, only explainers. Sketch, ours: gold crumbs fall under the table whenever the boy shakes his leg, and his day goes wrong; Grandma sweeps
+  and scolds. The day he needs luck most, he looks under the table: Grandma is shaking her own leg, right next to his shoe. About 35 s, one room, two people. *Idea only, not approved, not started.*
+- Still free among Roblox-style Shorts: the mouse who ate my fingernails (idea 5 below; Korean folktale explainers exist, all under 600 views).
+
 Tool: `chlist.py <@handle or channel id> ...` prints a channel's newest 48 Shorts with views and the median (public Shorts tab).
 
 ## Scoreboard: do the lessons hold on our own channel?
