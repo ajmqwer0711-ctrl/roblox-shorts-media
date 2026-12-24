@@ -380,7 +380,7 @@ themselves (their own name three times, their cat's name, a town of their own), 
 1. (Craft choice, not proven, see part 7.) Before building: the hero, the loved person and the impossible fact all inside the first sentence or two (under 4 s); no list of examples before the problem starts.
 2. Mix lengths: every second or third story 30-45 s, one idea, one twist. It costs a third of the rendering.
 3. One frame for all stories is a risk (see goedamrox); change place, narrator and mood each time.
-4. Judge a video after 3 days by its step: under 100 = not shown; 1-2K = tested and stopped; 20K+ = make more like it.
+4. Judge the views after one to two days (part 9) and the retention when it arrives, by step: under 100 = not shown; 1-2K = tested and stopped; 20K+ = make more like it.
 5. Story 017 (eyebrows, not rendered yet): the boy who will not sleep, the real story, comes at 14 s, after a list of dads, cops and cats. Moving him up is a matter of taste, not of evidence (part 7).
 
 **7. Second round: checking our own conclusions**
@@ -410,6 +410,21 @@ themselves (their own name three times, their cat's name, a town of their own), 
 - The one visible difference worth trying is the ending: **stop on the twist.** One pair, so a trial and not a rule. After the last word our stories run on for 1.7-2.2 s, the fan story 4.4 s. Next one: under 1 s.
 
 **First narrated story, moms-scarf:** public 24 Dec 08:00 KST, 295 views and 7 likes (2.4%) after about 70 minutes. It is being shown; judge it after three days.
+
+**9. Fourth round: when is it decided?** All 253 channels read twice, 9 h 40 min apart (24 Dec, 04:35 and 14:17 KST); the age of the newest one or two videos of 162 small channels from the Shorts page.
+
+| Age at the second reading (small channels) | videos | at 1,000-2,300 before | of these, up 25% or more | of these, now 3,000+ |
+|---|---|---|---|---|
+| 9-16 h | 72 | 21 | 17 | 9 |
+| 16-25 h | 62 | 34 | 11 | 5 |
+| 25-49 h | 121 | 56 | 0 | 0 |
+| 2 days and more | 69 | 28 | 0 | 0 |
+
+- **The second push usually comes in the first 24 hours.** Older videos on the channel's list (place 6 or later) at 1,000-2,300 views: 0 of 1,055 rose by 25% in those ten hours. Ten hours only, so a rare late revival is not excluded.
+- Videos that were already past step one (3,000-19,000) can still climb on day two: five did.
+- A video that is hardly shown stays there: 8 videos older than a day with under 200 views, none reached 1,000. Within the first hours that means nothing: two videos went from 12 and 28 views to 9,300 and 4,900.
+- For us: do not wait or worry over an old video, do not rework its title for views; put the time into the next one. No verdict before 24 h.
+- New uploads of these small channels in between: 109, median 1,100, 73 already at 1,000 or more. Step one is the normal start, not a sign of quality.
 
 Tool: `chlist.py <@handle or channel id> ...` prints a channel's newest 48 Shorts with views and the median (public Shorts tab).
 
