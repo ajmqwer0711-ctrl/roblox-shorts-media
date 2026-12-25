@@ -513,6 +513,10 @@ Viewers with a known age: 71 % are 25-44, 9 % are 13-17 (parents' accounts may b
 - **Subscribers per 1,000 views (to 22 Dec):** puppy 12.0, birthday 5.3, every-lie 1.0. **Likes:** puppy 4.7%, moms-scarf 1.3%, gags 0.5-0.8%.
 - **All scheduled Shorts (26-30 Dec) make their first cut at 1.5-2.3 s.** moms-scarf (1.7 s) is the first test; its curve should be readable about 27 Dec.
 - 25 Dec 20:52 KST: fan grandma still 4 views after 13 h (moms-scarf had 1,727 at that age); moms-scarf 2,807, puppy 2,644, birthday 1,396.
+- **26 Dec 08:26 KST, fan grandma at 24 h: 4 views, not shown.** Snack-dog, public 26 minutes: 53 views, being shown. Compared all our Shorts from birthday to snack-dog:
+  category, language, made-for-kids, tags, file format, sound format, brightness of the first frame, length, hour, one-a-day spacing, days waiting as private: nothing separates shown from not shown
+  (moms-scarf, shown, and fan, not shown, are the same in all of them; snack-dog also waited as private for days). Traffic sources: the not-shown ones have ZERO views from the Shorts feed, so no viewer rejected them.
+  Weak guesses only: both grandma videos and part 2 were not shown; the fan description says "you die" and has the tag "fan death". One case each: do not build rules on it. Do not delete and upload again.
 - 31 Dec 08:00 KST: eyebrows VafFjMl8zl4 (uploaded with vidIQ 25 Dec 11:45 KST). Next free day: 1 Jan.
 - moms-scarf: 295 (1 h) - 1,448 (9 h) - 1,977 (15.5 h) - 2,545 (20 h) - 2,766 (27.5 h).
 
