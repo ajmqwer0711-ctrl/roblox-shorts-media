@@ -501,14 +501,14 @@ Viewers with a known age: 71 % are 25-44, 9 % are 13-17 (parents' accounts may b
 
 ## Channel analysis, 25 Dec 2026, 11:35 KST (17 public Shorts, about 15,200 views, 53 subscribers)
 
-- **Shown or not shown, almost nothing between.** 7 Shorts have 1,052-3,815 views, 2 have 220-251, 8 have under 60. Shorts feed = 96%+ of the
+- **Shown or not shown, almost nothing between.** 7 Shorts have 1,052-3,815 views, 2 have 220-251, 8 have under 60. Shorts feed = about 96% of the
   views of the three big 22 Dec videos; the small ones were hardly offered there at all.
 - **One a day does not guarantee a test.** Fan grandma (v5WaPv7eIns), the only upload in 24 h, had 4 views after 3.5 h; moms-scarf had 295 after 72 min.
   No fault found (public, 75 s, first cuts at 1.0 / 1.8 / 3.0 s). Judge it at 24 h (26 Dec 08:00 KST). The spacing rule is weaker than we thought.
 - **Swiped at the start:** engaged / views: puppy 37%, birthday 44%, every-lie 45%; together 41% (first 9 Shorts: 35%).
 - **The fall starts with the first shot's end.** Birthday: falls from 4.2 s, first cut 4.21 s. Every-lie: from 4.1 s, cut 4.58 s. Puppy: from 4.3 s, cut 5.0 s.
   In the next 5-8 s they lose 37%, 37% and 45% of the audience. Not a measuring quirk: the 16 s "3 AM" video has no such step.
-- **After about 10-12 s people stay:** 75-80% of those left at that point are still there at 80% of the video. The second shot is the weak place, not the ending.
+- **After that the curve flattens:** of those left at 40% of the video, 71-82% are still there at 80%. The second shot is the weak place, not the ending.
 - **Puppy spread, then stalled:** average watched 81% on day 1, 36% on day 2, when the views came from a wider audience.
 - **Subscribers per 1,000 views (to 22 Dec):** puppy 12.0, birthday 5.3, every-lie 1.0. **Likes:** puppy 4.7%, moms-scarf 1.3%, gags 0.5-0.8%.
 - **All scheduled Shorts (26-30 Dec) make their first cut at 1.5-2.3 s.** moms-scarf (1.7 s) is the first test; its curve should be readable about 27 Dec.
