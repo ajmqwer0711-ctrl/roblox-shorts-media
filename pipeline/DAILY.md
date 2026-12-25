@@ -512,6 +512,7 @@ Viewers with a known age: 71 % are 25-44, 9 % are 13-17 (parents' accounts may b
 - **Puppy spread, then stalled:** average watched 81% on day 1, 36% on day 2, when the views came from a wider audience.
 - **Subscribers per 1,000 views (to 22 Dec):** puppy 12.0, birthday 5.3, every-lie 1.0. **Likes:** puppy 4.7%, moms-scarf 1.3%, gags 0.5-0.8%.
 - **All scheduled Shorts (26-30 Dec) make their first cut at 1.5-2.3 s.** moms-scarf (1.7 s) is the first test; its curve should be readable about 27 Dec.
+- 31 Dec 08:00 KST: eyebrows VafFjMl8zl4 (uploaded with vidIQ 25 Dec 11:45 KST). Next free day: 1 Jan.
 - moms-scarf: 295 (1 h) - 1,448 (9 h) - 1,977 (15.5 h) - 2,545 (20 h) - 2,766 (27.5 h).
 
 ## Scoreboard: do the lessons hold on our own channel?
