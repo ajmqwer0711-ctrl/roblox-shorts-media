@@ -304,9 +304,14 @@ def s31():
     return dict(up=up)
 
 
+def haze(x=0.8, z=8.5, r=9.0):
+    """The moon behind thick cloud: a pale patch of sky, so that a dark shape can be read on a phone."""
+    BG.inputs[0].default_value = (0.05, 0.08, 0.22, 1); [disc(r * k, (x, 30 - 0.3 * i, z), c, 1.0) for i, (k, c) in enumerate(((1.0, (0.075, 0.12, 0.31)), (0.72, (0.11, 0.17, 0.41)), (0.45, (0.17, 0.25, 0.54))))]
+
+
 def shapeshot(near):
-    f = dark_bridge(0.55); g, p = thief(3); bl = lamp("AREA", (2.2, 5.5, 3.6), 420, (0.45, 0.62, 1.0), (0.3, 0, 2.2), 2.6); disc(3.4, (0.8, 30, 8.5), (0.07, 0.11, 0.27), 1.0)
-    def up(t): f(t); a = t * 4.4; x = (0.55 if near else 2.0) - 0.35 * t; g.place((x, 0.1, bz(x)), -0.55 if near else -1.0); s = math.sin(a); g.pose(armL=(0.4, 0, 0.3), armR=(0.4, 0, -0.3), legL=(-0.5 * s, 0, 0), legR=(0.5 * s, 0, 0), body_z=0.08 * abs(math.cos(a)), body_rot=(0.28, 0.05 * s, 0)); g.face("stare", t, (0, 0)); cam(((0.3, -5.8 + 0.4 * t, 1.5) if near else (0.4, -8.6 + 0.3 * t, 1.6)), (0.42, 0, 2.55 if near else 2.4), 36, 9, (0.4, 0, 2)); kick(t, 0.36, 0.035); kick(t, 1.07, 0.035)
+    f = dark_bridge(0.55); g, p = thief(3); bl = lamp("AREA", (2.2, 5.5, 3.6), 420, (0.45, 0.62, 1.0), (0.3, 0, 2.2), 2.6); haze(0.9 if near else 4.0, 10.0 if near else 8.5)
+    def up(t): f(t); a = t * 4.4; x = (0.55 if near else 2.0) - 0.35 * t; g.place((x, 0.1, bz(x)), -0.95 if near else -1.1); s = math.sin(a); g.pose(armL=(0.4, 0, 0.3), armR=(0.4, 0, -0.3), legL=(-0.5 * s, 0, 0), legR=(0.5 * s, 0, 0), body_z=0.08 * abs(math.cos(a)), body_rot=(0.28, 0.05 * s, 0)); g.face("stare", t, (0, 0)); cam(((0.1 - 0.35 * t, -6.2 + 0.4 * t, 1.5) if near else (0.4, -8.6 + 0.3 * t, 1.6)), (0.2 - 0.35 * t if near else 0.42, 0, 2.55 if near else 2.4), 36, 9, (0.4, 0, 2)); kick(t, 0.36, 0.035); kick(t, 1.07, 0.035)
     return dict(up=up)
 
 
@@ -325,7 +330,7 @@ def s35():
     def up(t): f(t); x = lerp(-2.6, -0.4, t / D); b.place((x, 0, bz(x)), 0.95); runn(b, t, 1.9, armL=(0.9, 0, 0.35), armR=(0.9, 0, -0.35), head=(0, 0, -0.4), lean=0.4); b.face("angry", t); talk_mouth(b, 1.2); cam((x * 0.8 + 0.2, -6.0, 2.2), (x * 0.8 + 0.25, 0, 2.05), 36, 8)
     return dict(up=up)
 def s36():
-    f = dark_bridge(0.7); g, p = thief(3); lamp("AREA", (3, 5, 4), 380, (0.5, 0.65, 1.0), (0, 0, 2), 2.4)
+    f = dark_bridge(0.7); g, p = thief(3); haze(3.6, 9.0); lamp("AREA", (3, 5, 4), 380, (0.5, 0.65, 1.0), (0, 0, 2), 2.4)
     def up(t): f(t); x = lerp(2.7, 0.5, min(1, t / D)); g.place((x, 0, bz(x)), -0.95); runn(g, t, 1.7, armL=(0.9, 0, 0.35), armR=(0.9, 0, -0.35), head=(0, 0, 0.4), lean=0.4); g.face("angry", t); cam((x * 0.8 - 0.2, -6.8, 2.2), (x * 0.8 - 0.2, 0, 2.25), 36, 8)
     return dict(up=up)
 
