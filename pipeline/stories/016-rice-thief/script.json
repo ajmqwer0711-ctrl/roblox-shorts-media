@@ -1,0 +1,256 @@
+{
+"cast": {
+"N": {
+"voice": "am_liam",
+"speed": 1.06,
+"semi": 3.0
+},
+"G": {
+"voice": "am_michael",
+"speed": 0.98,
+"semi": -3.5
+}
+},
+"lines": [
+[
+"N",
+"A thief breaks into my house every night."
+],
+[
+"N",
+"He's terrible at it. He keeps LEAVING things."
+],
+[
+"N",
+"It started with my big brother, Gil. We split the harvest. Ten bags each.",
+"",
+{
+"gaps": {
+"7": 0.2,
+"11": 0.2
+}
+}
+],
+[
+"N",
+"But Gil has a new baby. And a hole in his shoe.",
+"",
+{
+"gaps": {
+"6": 0.2
+}
+}
+],
+[
+"G",
+"I'm fine!"
+],
+[
+"N",
+"He was not fine. And he would never take help from me.",
+"",
+{
+"gaps": {
+"4": 0.2
+}
+}
+],
+[
+"N",
+"So I did the polite thing. I broke into his barn.",
+"",
+{
+"gaps": {
+"6": 0.2
+}
+}
+],
+[
+"N",
+"I left one bag, and ran."
+],
+[
+"N",
+"In the morning, I counted mine. Ten.",
+"",
+{
+"gaps": {
+"6": 0.45
+}
+}
+],
+[
+"N",
+"Ten?"
+],
+[
+"N",
+"Next night, I left two. In the morning... ten.",
+"",
+{
+"gaps": {
+"8": 0.6
+}
+}
+],
+[
+"N",
+"Either I can't count, or my rice is having babies.",
+"",
+{
+"gaps": {
+"4": 0.2
+}
+}
+],
+[
+"N",
+"Then I saw the footprints. Somebody had been in my house. Somebody with one cold toe.",
+"",
+{
+"gaps": {
+"5": 0.25,
+"11": 0.3
+}
+}
+],
+[
+"N",
+"So I set a trap. A rope. A bell. And one very brave duck.",
+"",
+{
+"gaps": {
+"5": 0.25,
+"7": 0.25,
+"9": 0.35
+}
+}
+],
+[
+"N",
+"That night, I took three bags. Halfway over the bridge... footsteps.",
+"",
+{
+"gaps": {
+"6": 0.25,
+"10": 0.6
+}
+}
+],
+[
+"N",
+"Something big. Three humps.",
+"",
+{
+"gaps": {
+"2": 0.35
+}
+}
+],
+[
+"N",
+"It's the thief!",
+"",
+{
+"speed": 0.95
+}
+],
+[
+"N",
+"I ran at him. He ran at me."
+],
+[
+"N",
+"And then the moon came out."
+],
+[
+"N",
+"It was Gil. Three bags of rice on his back. Going to MY house.",
+"",
+{
+"gaps": {
+"3": 0.25,
+"10": 0.25
+}
+}
+],
+[
+"N",
+"You have a BABY!"
+],
+[
+"G",
+"And you have nobody."
+],
+[
+"G",
+"I can see your window from mine, Bo. There's only ever one shadow.",
+"",
+{
+"gaps": {
+"8": 0.7
+}
+}
+],
+[
+"N",
+"We sat on that bridge and cried until the duck woke up."
+],
+[
+"N",
+"There's a stone for us, in Korea. More than five hundred years old. It's still there.",
+"",
+{
+"gaps": {
+"7": 0.2,
+"13": 0.3
+}
+}
+],
+[
+"N",
+"So we made a deal. Ten bags each. No more sneaking. And dinner at his house.",
+"",
+{
+"gaps": {
+"5": 0.2,
+"8": 0.2,
+"11": 0.35
+}
+}
+],
+[
+"N",
+"This morning, I counted. Ten. Finally.",
+"",
+{
+"gaps": {
+"4": 0.4,
+"5": 0.35
+}
+}
+],
+[
+"N",
+"Then I noticed... I was warm.",
+"",
+{
+"gaps": {
+"3": 0.6
+}
+}
+],
+[
+"N",
+"It was his coat.",
+"",
+{
+"speed": 0.92
+}
+],
+[
+"N",
+"So tonight, I'm breaking in."
+]
+]
+}
