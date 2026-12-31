@@ -26,7 +26,7 @@
 | 2026-12-29 00:20 | BG8YD-LMUrI "Got AN EGG", Fortnite parody, 22 s | Everybody lands on an island and finds a blaster; he opens the best chest and gets an egg, then everybody runs from its mother |
 | 2026-12-29 13:00 | leIZLbG7ZlU tanghulu ASMR, 34 s | Block character with pixel sunglasses taps, bites and makes candied fruit at a microphone |
 | 2026-12-30 09:14 | -1n3KaHHzfc "Mine Has SIX ARMS", narrated, 86 s | A world where your shadow shows what you will become; Mom's one rule: never stand in the light |
-| 2026-12-31 12:51 | _n4Lg94Ydtc pistachio chocolate ASMR, 32 s | Same character and table as the tanghulu video (a first copy, lZc1rYA8_Hc, stayed private) |
+| 2026-12-31 12:51 | _n4Lg94Ydtc pistachio chocolate ASMR, 32 s | Same character and table as the tanghulu video (a first copy, lZc1rYA8_Hc, was private in the morning and is gone from the channel list since 17:13 KST; not removed by this pipeline) |
 
 Idea from a viewer (24 Dec, under every-lie): "what if you said 'I'm going to lie'" (the liar paradox). Idea only, not approved; standalone, not a numbered sequel.
 

@@ -555,7 +555,14 @@ Views and likes: counters read 12:52 KST. The rest: YouTube analytics read throu
 - **Decided by the owner the same day:** of 10 uploads 6 heart stories, 3 short gags, 1 mukbang.
 - **How, for January (a judgement, not proof):** main line heart stories told by a voice, a strange sentence and a cut within the first two seconds, in and around the puppy's world, each one standing alone; short looping gags for reach; the one mukbang is the experiment. No more parodies of other games.
   ASMR stays an experiment until pistachio and the full tanghulu numbers are in.
-- To read after 17:00 KST (Windsor's daily limit was used up): stayed ratio of goblin, shadow, tanghulu; curve of moms-scarf; views of pistachio.
+- **Read at 17:13 KST (Windsor).** YouTube's analytics have not moved since 30 Dec 08:00, so goblin and shadow still have no stayed ratio: read again about 2 Jan.
+  Pistachio (published 12:51): 42 views after 4 h 21 min. Shown Shorts had about 300 after 1 h and 1,000 after 5 h, not-shown ones 2-5, so this is neither: read again after 24 h.
+- **Where viewers leave (retention curves, second by second, laid over the spoken lines):**
+  - *red scarf*, 93 s: 1.40 at the start, 1.16 at 4.6 s, **0.89 at 7.4 s: a quarter of them gone in three seconds, exactly where the riddle stops and the calm look back starts** ("I knitted it when she was six..."). After that very flat: of those there at 10%, 66% are still there at 90%. In the **last 8 s 37% leave**, once the story is resolved.
+  - *moms-scarf*, 99 s: the opening loses 23% by 10 s, the wordless videos of 22 Dec lost 37-45% within 5-8 s. The biggest later step (-12% at 37-40 s) is the line "We climbed the tallest tree we had.": the danger is over. 0.49 left at 90%.
+  - *snack-dog*, 20 s: no cliff at all, 1.81 down to 0.80.
+  - **Lesson: people stay while strange things pile up. They leave where explaining starts, where the danger is over, and where the story is resolved.** So: no calm look back before about second 15; set-up only inside the riddle or as a joke; no facts in the middle (they go into the description); end within a few seconds of the last surprise.
+  - One strong case and one weaker one, so a working rule, not proof. First test: rice thief (016), rebuilt for it the same day (look back at second 5 and the stone in the middle taken out).
 - The owner also publishes from elsewhere: before proposing a day, look at `vidiq_social_post_list` and the channel itself, not only at topics.md.
 
 ## Scoreboard: do the lessons hold on our own channel?
