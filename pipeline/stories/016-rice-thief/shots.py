@@ -1,7 +1,8 @@
 """Story 016 - THE RICE THIEF.  Our own telling of the old Korean legend of the two brothers of Yesan, by the little brother, who takes his brother for a burglar.
-Rewatch details: the thief's big toe is out of his left shoe in 0-2, long before the toe print (24); one shadow in Bo's window in 0, 30, 44 and 45, five in 55;
-Bo wears the orange coat in 56-57 before he notices; the last shot is the first shot with the brothers swapped (coat and new shoes instead of rice).
-Mirrors: 0/61, 5/53, 15/19/56, 22/60, 45/55."""
+Rewatch details: the thief's big toe is out of his left shoe in 0-2, long before the toe print (24); one shadow in Bo's window in 0, 30, 44 and 45, five in 52;
+Bo wears the orange coat in 53-54 before he notices; the last shot is the first shot with the brothers swapped (coat and new shoes instead of rice).
+Mirrors: 0/58, 15/16/19/53, 22/57, 45/52.
+31 Dec: no calm look back at second 5 and no stone between the bridge and the deal (see "Channel analysis, 31 Dec 2026" in DAILY.md: viewers leave where explaining starts)."""
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..", ".."))
 from rice import *  # noqa: F401,F403
@@ -54,7 +55,7 @@ def s2():
     return dict(up=up)
 
 
-# ---------------- 2. ten bags each ----------------
+# ---------------- 2. the worst part ----------------
 def field():
     sky_day(); BG.inputs[0].default_value = (0.36, 0.7, 1.0, 1); BG.inputs[1].default_value = 1.1; ridge(5.0, 2.6, 34, (0.75, 0.5, 0.2), 3); ground((0.83, 0.58, 0.16)); r = random.Random(3); Y = mat("stub", (0.95, 0.74, 0.25), 0.95)
     for x, y, s in ((-3.6, 5, 1.0), (3.9, 4.5, 1.1), (-6.4, 10, 1.3), (6.8, 11, 1.4), (0.4, 13, 1.3)): cyl("sto", 0.95 * s, 1.7 * s, (x, y, 0.85 * s), Y, r2=0.22 * s, seg=14); cyl("sto2", 0.42 * s, 0.12 * s, (x, y, 1.3 * s), STRAW, seg=14); cyl("sto3", 0.2 * s, 0.5 * s, (x, y, 1.85 * s), Y, r2=0.5 * s, seg=12)
@@ -62,33 +63,28 @@ def field():
 
 
 def s3():
-    field(); b, g = make_bo(), make_gil(); g.coat(False); fill((-2, -5, 3.4), 90, (1, 0.93, 0.82), (0, 0, 1.6), 2); tg = at(2, 6)
+    """Another thief, a smaller one, at another door."""
+    f = outside("night", key=560); barn_front(); b = make_bo(); sack((0, 0.62, 1.0), 0.86, b.body, False, PI); shade(b); fill((-1.4, -4.4, 2.6), 46, (0.8, 0.87, 1.0), to=(0, 0, 1.4))
+    def up(t): f(t); b.place((lerp(-1.55, -0.45, t / D), -0.7, 0), 1.0); creep(b, t, 2.1, head=(0, 0, -0.75)); b.face("stare", t, (0.5, 0)); cam((0.0, -6.8 + 0.4 * t, 1.75), (-0.1, 0, 1.55), 38, 8, (-0.8, -0.7, 1.4))
+    return dict(up=up)
+
+
+def s4():
+    """It is the one who is telling the story."""
+    f = outside("night", key=640); barn_front(); b = make_bo(); sack((0, 0.62, 1.0), 0.86, b.body, False, PI); b.mask(True); fill((-1.2, -3.6, 2.5), 70, (0.9, 0.92, 1.0), to=(0, 0, 1.8)); ts = at(2, 4)
+    def up(t): f(t); k = ramp(t, 0.02, 0.16); q = ramp(t, ts, ts + 0.16); b.place((0, -0.55, 0), lerp(0.9, 0.0, k)); pose(b, armL=(-0.75 * q, 0, 0.95 * q + 0.08), armR=(-0.75 * q, 0, -0.95 * q - 0.08), head=(0.05, 0.16 * q, 0), body_z=0.05 * bump(t, ts, ts + 0.25)); b.face("stare" if t < ts else "grin", t if t < ts else 0.5, (0, 0)); cam((0, -4.35 + 0.25 * t, 1.9), (0, 0, 1.75), 38, 6, (0, -0.95, 1.9)); kick(t, 0.03, 0.03)
+    return dict(up=up)
+
+
+def s5():
+    field(); b, g = make_bo(), make_gil(); g.coat(False); fill((-2, -5, 3.4), 90, (1, 0.93, 0.82), (0, 0, 1.6), 2); tg = at(3, 3)
     def up(t):
         k = ramp(t, tg - 0.3, tg + 0.05); g.place((0.62, 0.1, 0), -0.12); b.place((-0.6, 0, 0), 0.12); pose(b, armL=(-0.15, 0, 1.5), armR=(0, 0, -0.35 - 0.1 * math.sin(t * 9)), head=(-0.05, 0, 0.35 * k), body_z=0.04 * abs(math.sin(t * 6))); pose(g, armR=(0.2, 0, -1.15), armL=(-2.7 * k, 0, 0.35 * k + 0.08), head=(0, 0, -0.1), body_z=0.03 * abs(math.sin(t * 6 + 1))); b.face("grin", 0.5); g.face("happy" if t < tg else "grin", 0.5); cam((0, -7.0 + 0.3 * t, 1.75), (0.05, 0, 1.68), 38, 9, (0, 0, 1.6))
     return dict(up=up)
 
 
-def s4():
-    """One for you, one for me: sacks fly to both sides."""
-    field(); b, g = make_bo(), make_gil(); g.coat(False); fill((-2, -5, 3.4), 90, (1, 0.93, 0.82), (0, 0, 1.2), 2); K = [sack((0, 0, 0), 0.62) for _ in range(6)]
-    def up(t):
-        g.place((1.35, 0.35, 0), -0.7); b.place((-1.3, 0.25, 0), 0.7); s = math.sin(t * 15); pose(b, armL=(-1.2 - 0.4 * s, 0, 0), armR=(-1.2 - 0.4 * s, 0, 0)); pose(g, armL=(-1.2 + 0.4 * s, 0, 0), armR=(-1.2 + 0.4 * s, 0, 0)); b.face("happy", 0.5, (0.4, -0.4)); g.face("happy", 0.5, (-0.4, -0.4))
-        for i, q in enumerate(K): sg = (-1) ** i; u = min(1, max(0, (t - 0.17 * i) / 0.32)); q.location = (sg * lerp(0, 1.15, u), lerp(-0.35, -0.75, u), 0.62 * (i // 2) * (u >= 1) + (0.3 + 1.6 * math.sin(PI * u) + 0.62 * (i // 2) * u) * (u < 1)); q.rotation_euler = (0, sg * 3.1416 * 2 * u, 0); show(q, u > 0)
-        cam((0, -8.3, 1.95), (0, 0, 1.45), 38, 9, (0, -0.3, 1.2))
-    return dict(up=up)
-
-
 def tens(kind="day", who="bo"):
     store(who, kind, 300, 170); return pile(10, (-1.55, 1.3, 0), 0.6) + pile(10, (1.55, 1.3, 0), 0.6)
-
-
-def s5():
-    field(); fill((-2, -5, 3.4), 90, (1, 0.93, 0.82), (0, 0, 1.2), 2); b, g = make_bo(), make_gil(); g.coat(False); pile(10, (-1.18, 0.5, 0), 0.5); pile(10, (1.18, 0.5, 0), 0.5); N = [pop_num("10", (1.0, 0.8, 0.05), 0.62) for _ in "ab"]; tn = at(2, 11)
-    def up(t):
-        b.place((-1.15, 1.6, 0.5), 0.15); g.place((1.15, 1.6, 0.3), -0.15); k = ramp(t, tn - 0.05, tn + 0.15); pose(b, armL=(-2.8 * k, 0, 0.4), armR=(-2.8 * k, 0, -0.4)); pose(g, armL=(-2.8 * k, 0, 0.4), armR=(-2.8 * k, 0, -0.4)); b.face("joy", 0.5); g.face("grin", 0.5); notears(b)
-        for n, x in zip(N, (-1.18, 1.18)): n.location = (x, -0.5, 0.85); n.scale = (max(0.01, k) * (1 + 0.5 * bump(t, tn, tn + 0.25)),) * 3
-        cam((0, -8.2 + 0.2 * t, 2.0), (0, 0, 1.62), 38, 11, (0, 0.5, 1.4)); kick(t, tn, 0.03)
-    return dict(up=up)
 
 
 def pop_num(txt, col, size=0.62, parent=None): e = empty("pn", (0, 0, 0), parent); text_obj("pnb", txt, size, (0, 0.05, 0), mat("pnk", (0.05, 0.03, 0.08), 0.8), extrude=0.02, parent=e).data.offset = 0.045; text_obj("pnt", txt, size, (0, -0.02, 0), mat("pn" + str(col), col, 0.5, emit=1.1), extrude=0.02, parent=e); return e
@@ -106,7 +102,7 @@ def s6():
 
 def s7():
     """The toe."""
-    f = outside("day", key=520, pines=False); g = make_gil(); lamp("AREA", (-1.0, -3.0, 1.2), 30, (1, 0.95, 0.9), (0.3, 0, 0.2), 0.8); fl = box("flk", (0.05, 0.05, 0.02), (0, 0, 0), WHITE_E, None, bevel=0.01); fl.scale = (1.6, 1.6, 1.6); tl = at(3, 8)
+    f = outside("day", key=520, pines=False); g = make_gil(); lamp("AREA", (-1.0, -3.0, 1.2), 30, (1, 0.95, 0.9), (0.3, 0, 0.2), 0.8); fl = box("flk", (0.05, 0.05, 0.02), (0, 0, 0), WHITE_E, None, bevel=0.01); fl.scale = (1.6, 1.6, 1.6); tl = at(3, 9)
     def up(t):
         f(t); g.place((0, 0, 0), 0.12); pose(g); w = 0.35 * math.sin(max(0, t - tl) * 26) * math.exp(-max(0, t - tl) * 2.5) if t > tl else 0; g.toe.rotation_euler = (-abs(w), 0.6 * w, 0); g.toe.scale = (1 + 0.15 * (t > tl),) * 3; p = W(g.toe, (0, -0.1, 0.12)); fl.location = (p[0], p[1], p[2] + max(0, tl - t) * 1.6); fl.rotation_euler = (t, t * 2, 0); cam((0.55, -1.9 + 0.1 * t, 1.0), (0.3, 0, 0.27), 38, 6, (0.3, -0.4, 0.2)); kick(t, tl, 0.012)
     return dict(up=up)
@@ -176,14 +172,18 @@ def ccam(t, push=0.15): cam((-0.12, -7.4 + push * t, 1.95), (-0.08, 0.3, 1.6), 3
 
 
 def s15():
-    p, b, N = count()
-    def up(t): i = min(9, int(t / (at(8, 5) + 0.25) * 10)); q = p[i].location; b.place((-1.15, -0.5, 0), 0.0); a = math.atan2(q[0] + 1.15, 1.85); b.root.rotation_euler = (0, 0, 1.2); pose(b, armR=(0, 0, -0.1), armL=(-1.25 - 0.32 * q[2] - 0.12 * abs(math.sin(t * 17)), 0, -0.15), head=(-0.12 * q[2], 0, -0.35)); b.face("neutral", 0.5, (0.5, 0.1)); talk_mouth(b, 0.8 * abs(math.sin(t * 17))); [setattr(o, "scale", (0.72, 0.72, 0.72 * (1 + 0.1 * (k == i) * bump((t * 7) % 1, 0, 1)))) for k, o in enumerate(p)]; ccam(t)
+    """Nine."""
+    store("bo", "night", 320, 230); p = pile(10, (0.35, 1.35, 0), 0.72); show(p[9], False); b = make_bo(); b.mask(True); fill((-1.6, -3.4, 2.6), 40, (0.85, 0.9, 1.0), to=(-0.8, -0.3, 1.5)); N = pop_num("9", (1, 1, 1), 0.85); show(N, False); tn = at(8, 3)
+    def up(t): k = ramp(t, tn - 0.2, tn + 0.05); b.place((-1.15, -0.5, 0), lerp(0.2, 1.1, k)); s = math.sin(t * 17) * (1 - k); pose(b, armL=(-1.1 - 0.25 * s - 0.35 * k, 0, -0.32 * (1 - k)), armR=((-1.1 + 0.25 * s) * (1 - k), 0, 0.32 * (1 - k) - 0.1 * k), head=(-0.2 * k, 0, -0.35 * k)); b.face("grin" if t < tn + 0.3 else "happy", 0.5, (0.4 * k, 0.3 * k)); show(N, t >= tn); N.location = (0.4, -0.3, 2.35); N.scale = (1 + 0.6 * bump(t, tn, tn + 0.25),) * 3; ccam(t); kick(t, tn, 0.02)
     return dict(up=up)
 
 
 def s16():
-    p, b, N = count(); tn = at(8, 6)
-    def up(t): b.place((-1.15, -0.5, 0), 1.2); pose(b, armL=(-0.35, 0, 0.1), head=(-0.1, 0, -0.5 * ramp(t, tn + 0.35, tn + 0.6))); b.face("neutral" if t < tn + 0.3 else "stare", t, (0.4, 0)); show(N, t >= tn); N.location = (0.4, -0.3, 2.05); N.scale = (1 + 0.6 * bump(t, tn, tn + 0.25),) * 3; ccam(t); kick(t, tn, 0.03)
+    """The next morning: ten."""
+    p, b, N = count(); tn = at(8, 9); te = tn - 0.3
+    def up(t):
+        i = min(9, int(max(0, t - 0.05) / (te - 0.05) * 10)); q = p[i].location; k = ramp(t, te, te + 0.15); a = math.sin(t * 19); b.place((-1.15, -0.5, 0), 1.2); pose(b, armR=(0, 0, -0.1), armL=((-1.25 - 0.32 * q[2] - 0.12 * abs(a)) * (1 - k) - 0.35 * k, 0, -0.15 * (1 - k) + 0.1 * k), head=(-0.12 * q[2] * (1 - k) - 0.1 * k, 0, -0.35 * (1 - k) - 0.5 * ramp(t, tn + 0.2, tn + 0.4))); b.face("neutral" if t < tn + 0.15 else "stare", t, (0.5 - 0.1 * k, 0.1))
+        [setattr(o, "scale", (0.72, 0.72, 0.72 * (1 + 0.1 * (j == i) * (t < te) * bump((t * 8) % 1, 0, 1)))) for j, o in enumerate(p)]; show(N, t >= tn); N.location = (0.4, -0.3, 2.05); N.scale = (1 + 0.6 * bump(t, tn, tn + 0.25),) * 3; ccam(t); kick(t, tn, 0.03)
     return dict(up=up)
 
 
@@ -444,40 +444,15 @@ def s48():
     return dict(up=up)
 
 
-# ---------------- 10. five hundred years ----------------
-def stone(loc=(0, 0, 0), s=1.0):
-    e = empty("stn", loc); e.scale = (s,) * 3; M = mat("stnm", (0.45, 0.46, 0.47), 0.95); M2 = mat("stnk", (0.17, 0.175, 0.19), 1.0); box("st0", (2.5, 1.5, 0.55), (0, 0, 0.27), M, e, bevel=0.14, seg=3); box("st1", (1.5, 0.42, 3.2), (0, 0, 2.1), M, e, bevel=0.05); cyl("st2", 0.748, 0.4, (0, 0, 3.69), M, e, rot=(PI2, 0, 0), seg=36); r = random.Random(12)
-    for c in range(4):
-        for i in range(8):  # worn letters: strokes, no real text
-            x, z = -0.48 + 0.32 * c, 3.3 - 0.3 * i
-            for k in range(4): v = r.random() < 0.5; box("stl", (0.035, 0.03, r.uniform(0.1, 0.17)) if v else (r.uniform(0.1, 0.18), 0.03, 0.03), (x + r.uniform(-0.06, 0.06), -0.203 - 0.003 * k, z + r.uniform(-0.07, 0.07)), M2, e)
-    sphere("sts", (0.72, 0.3, 0.16), (0, 0, 4.4), SNOW, e, seg=20); [sphere("sts", (0.36, 0.3, 0.14), (0.9 * x, -0.4, 0.58), SNOW, e, seg=14) for x in (1, -1)]; [sphere("lch", (q, 0.02, q * 0.7), p, mat("lchn", (0.42, 0.5, 0.34), 1.0), e, seg=10) for q, p in ((0.12, (0.5, -0.21, 1.0)), (0.09, (-0.55, -0.21, 1.5)), (0.14, (-0.35, -0.21, 0.75)))]; return e
-
-
+# ---------------- 10. the deal ----------------
 def s49():
-    f = outside("day", key=560, pines=True); stone((0, 1.0, 0), 1.05); [sack((x, -0.55, 0), 0.5) for x in (-0.36, 0.36)]; lamp("AREA", (-3, -4, 4), 110, (1.0, 0.92, 0.82), (0, 1, 2), 1.5)
-    def up(t): f(t, 1.0); cam((lerp(-0.7, 0.2, t / D), -7.4 + 0.3 * t, 1.6), (0, 1, 2.35), 37, 11, (0, 0.8, 2.2))
-    return dict(up=up)
-def s50():
-    f = outside("day", key=420, pines=False); stone((0, 1.0, 0), 1.05); lamp("AREA", (-2.6, 0.0, 4.2), 120, (1.0, 0.85, 0.65), (0, 0.8, 2.6), 0.8)
-    def up(t): f(t, 1.0); cam((0.35 - 0.3 * t, -1.85, 2.5 + 0.35 * t), (0.05 - 0.12 * t, 0.8, 2.6 + 0.4 * t), 36, 6)
-    return dict(up=up)
-def s51():
-    """Two brothers of today."""
-    f = outside("day", key=560); stone((-0.6, 1.6, 0), 1.0); a = make_boy(0.98, "Min", (0.95, 0.25, 0.15), (0.12, 0.2, 0.4)); b = make_jun(0.64); sack((-1.35, 0.5, 0), 0.5); lamp("AREA", (-3, -4, 4), 100, (1.0, 0.92, 0.82), (0, 1, 2), 1.5)
-    def up(t): f(t, 1.0); a.place((1.05, -0.7, 0), PI + 0.25); pose(a, armL=(0, 0, 0.1), armR=(0, 0, -0.1)); a.sh["L"].rotation_euler = (-0.15, 0, 0.62); b.place((0.2, -0.75, 0), PI + 0.25); pose(b, head=(-0.3, 0, -0.35 * ramp(t, 0.3, 0.7)), body_z=0.05 * abs(math.sin(t * 6))); a.neck.rotation_euler = (-0.05, 0, 0.4 * ramp(t, 0.35, 0.75)); cam((0.0, -8.4 + 0.1 * t, 1.8), (0.05, 0.5, 2.1), 37, 9, (0, 0, 1.8))
-    return dict(up=up)
-
-
-# ---------------- 11. the deal ----------------
-def s52():
-    f = outside("dawn", key=640); b, g = make_bo(), make_gil(); fill((0, -4.6, 2.8), 70, (1.0, 0.9, 0.85), (0, 0, 1.7)); ts = at(25, 4)
+    f = outside("dawn", key=640); b, g = make_bo(), make_gil(); fill((0, -4.6, 2.8), 70, (1.0, 0.9, 0.85), (0, 0, 1.7)); ts = at(24, 4)
     def up(t): f(t); w = 0.16 * math.sin(max(0, t - ts) * 17) * (t > ts); b.place((-0.98, 0, 0), 1.15); g.place((0.98, 0, 0), -1.15); pose(b, armR=(0, 0, -0.1), armL=(-1.4 + w, 0, -0.1), head=(-0.15, 0, -0.35)); pose(g, armL=(0, 0, 0.1), armR=(-1.15 + w, 0, 0.1), head=(0.1, 0, 0.35)); b.face("happy", 0.5, (0.5, 0.2)); g.face("happy", 0.5, (-0.5, -0.1)); cam((0, -7.2 + 0.2 * t, 1.8), (0, 0, 1.72), 38, 8, (0, 0, 1.6)); kick(t, ts, 0.02)
     return dict(up=up)
 
 
-def s53():
-    f = outside("dawn", key=640); fill((0, -4.6, 3), 70, (1.0, 0.9, 0.85), (0, 0, 1.4)); b, g = make_bo(), make_gil(); pile(10, (-1.18, 0.5, 0), 0.5); pile(10, (1.18, 0.5, 0), 0.5); N = [pop_num("10", (1.0, 0.8, 0.05), 0.62) for _ in "ab"]; T = [at(25, 5), at(25, 7)]
+def s50():
+    f = outside("dawn", key=640); fill((0, -4.6, 3), 70, (1.0, 0.9, 0.85), (0, 0, 1.4)); b, g = make_bo(), make_gil(); pile(10, (-1.18, 0.5, 0), 0.5); pile(10, (1.18, 0.5, 0), 0.5); N = [pop_num("10", (1.0, 0.8, 0.05), 0.62) for _ in "ab"]; T = [at(24, 5), at(24, 7)]
     def up(t):
         f(t); b.place((-1.15, 1.6, 0.5), 0.15); g.place((1.15, 1.6, 0.3), -0.15); pose(b); pose(g); b.face("happy", 0.5, (0.6, 0)); g.face("happy", 0.5, (-0.6, 0))
         for n, x, q in zip(N, (-1.18, 1.18), T): k = ramp(t, q - 0.05, q + 0.1); n.location = (x, -0.5, 0.85); n.scale = (max(0.01, k) * (1 + 0.5 * bump(t, q, q + 0.25)),) * 3
@@ -485,14 +460,14 @@ def s53():
     return dict(up=up)
 
 
-def s54():
+def s51():
     """Two very honest faces."""
-    f = outside("dawn", key=640); fill((0, -4.4, 2.8), 70, (1.0, 0.9, 0.85), (0, 0, 1.8)); b, g = make_bo(), make_gil(); tl = at(25, 10) + 0.15
+    f = outside("dawn", key=640); fill((0, -4.4, 2.8), 70, (1.0, 0.9, 0.85), (0, 0, 1.8)); b, g = make_bo(), make_gil(); tl = at(24, 10) + 0.15
     def up(t): f(t); b.place((-0.62, 0, 0), 0.1); g.place((0.62, 0.05, 0), -0.1); pose(b, armR=(-2.75, 0, 0.1), armL=(0.55, 0, 0.1)); pose(g, armL=(-2.75, 0, -0.1), armR=(0.55, 0, -0.1)); s = t > tl; b.face("deadpan" if s else "neutral", 0.5, (0.9 * s, 0)); g.face("deadpan" if s else "neutral", 0.5, (-0.9 * s, 0)); cam((0, -6.4 + 0.2 * t, 2.0), (0, 0, 1.9), 38, 7, (0, -0.2, 1.9))
     return dict(up=up)
 
 
-def s55():
+def s52():
     """The same window, full."""
     f = outside("night", key=330, moon=None, pines=False); e, w, S = khouse((1.35, 0.9, 0.0), 1.18, (), big=True, glow=2.1); K = [("gil", -1.46, 0.86), ("wife", -0.62, 0.74), ("baby", 0.02, 0.48), ("bo", 0.66, 0.78)]; C = {k: shape(k, w, (x, -0.05, 0.05), s) for k, x, s in K}; C["duck"] = shape("duck", w, (1.5, -0.05, 0.05), 0.78); a = bowl_arm(C["bo"], 1); lamp("AREA", (0, -0.5, 2.0), 70, (1.0, 0.66, 0.34), (0, -4, 0.4), 1.6)
     def up(t):
@@ -502,41 +477,41 @@ def s55():
     return dict(up=up)
 
 
-# ---------------- 12. warm ----------------
-def s56():
-    p, b, N = count(); coat(b, 1.05, 0.3); tn = at(26, 4)
+# ---------------- 11. warm ----------------
+def s53():
+    p, b, N = count(); coat(b, 1.05, 0.3); tn = at(25, 4)
     def up(t): i = min(9, int(t / (tn - 0.1) * 10)); q = p[max(0, i)].location; k = ramp(t, tn - 0.05, tn + 0.15); b.place((-1.15, -0.5, 0), 1.2); pose(b, armL=(-1.25 - 0.32 * q[2] * (1 - k) - 0.12 * abs(math.sin(t * 19)) * (1 - k), 0, -0.15), head=(-0.12 * q[2], 0, -0.35)); b.face("neutral" if t < tn else "happy", 0.5, (0.4, 0)); show(N, t >= tn); N.location = (0.4, -0.3, 2.05); N.scale = (1 + 0.6 * bump(t, tn, tn + 0.25),) * 3; ccam(t); kick(t, tn, 0.03)
     return dict(up=up)
 
 
-def s57():
+def s54():
     p, b, N = count(); coat(b, 1.05, 0.3); show(N, True)
     def up(t): N.location = (0.4, -0.3, 2.05); k = ramp(t, 0.0, 0.3); b.place((-0.95, -0.7, 0), lerp(1.2, 0.12, k)); pose(b, armL=(-0.3, 0, 0.3 - 0.1 * k), armR=(-0.3, 0, -0.3), body_z=-0.06 * bump(t, 0.35, 0.9), head=(-0.15 * bump(t, 0.3, 0.9), 0, 0)); b.face("grin", 0.5); ccam(t + 0.8, 0.3)
     return dict(up=up)
 
 
-def s58():
-    store("bo", "day", 290, 170); pile(10, (0.3, 1.9, 0), 0.72); b = make_bo(); coat(b, 1.05, 0.3); fill((-1.5, -3.2, 2.4), 50, (1.0, 0.86, 0.68)); tw = at(27, 3)
+def s55():
+    store("bo", "day", 290, 170); pile(10, (0.3, 1.9, 0), 0.72); b = make_bo(); coat(b, 1.05, 0.3); fill((-1.5, -3.2, 2.4), 50, (1.0, 0.86, 0.68)); tw = at(26, 3)
     def up(t): k = ramp(t, tw - 0.45, tw - 0.1); b.place((0, 0, 0), 0); r = 0.45 * k; pose(b, armL=(-0.75 * k, 0, -0.35 * k + 0.12), armR=(-0.75 * k, 0, 0.35 * k - 0.12), head=(0.0 + 0.32 * k, 0.05, 0)); b.face("happy" if t < tw - 0.5 else "neutral", 0.6, (0, -0.85 * k)); cam((0, -4.3 + 0.32 * t, 1.75), (0, 0, 1.52 - 0.05 * t), 38, 6, (0, -0.4, 1.5))
     return dict(up=up)
 
 
-def s59():
-    store("bo", "day", 290, 190); b = make_bo(); coat(b, 1.05, 0.3); fill((-1.4, -2.8, 2.2), 50, (1.0, 0.84, 0.62)); tc = at(28, 3)
+def s56():
+    store("bo", "day", 290, 190); b = make_bo(); coat(b, 1.05, 0.3); fill((-1.4, -2.8, 2.2), 50, (1.0, 0.84, 0.62)); tc = at(27, 3)
     def up(t): k = ramp(t, 0.1, 0.55); b.place((0, 0, 0), 0); pose(b, armL=(-0.95 * k, 0, -0.8 * k), armR=(-0.95 * k, 0, 0.8 * k), head=(0.2 - 0.1 * k, 0.1 * k, 0), body_z=br(t)); b.face("sad" if t < tc + 0.4 else "happy", 0.6, (0, -0.5)); t > tc + 0.4 and lids(b, 0.5); cam((0.0, -3.6 + 0.2 * t, 1.75), (0, 0, 1.68), 38, 5.6, (0, -0.4, 1.7))
     return dict(up=up)
 
 
-def s60():
+def s57():
     """Meanwhile."""
     f = outside("dawn", key=620, pines=True); g = make_gil(1.1, False); fill((-1.5, -4.5, 2.6), 70, (1.0, 0.88, 0.8), (0, 0, 1.6)); PR = prints(6, 0, 0, 1); [setattr(o, "location", (2.6 - 0.55 * i, 0.12 * (-1) ** i, 0.012)) for i, o in enumerate(PR)]; [setattr(o, "rotation_euler", (0, 0, PI2)) for o in PR]
     def up(t): f(t, 1.6); x = lerp(0.75, -0.35, t / D); g.place((x + 0.012 * math.sin(t * 60), 0, 0), -0.75); s = math.sin(t * 8); g.pose(armL=(-0.8, 0, -0.62), armR=(-0.8, 0, 0.62), legL=(-0.4 * s, 0, 0), legR=(0.4 * s, 0, 0), head=(0.03, 0, 0.35), body_z=0.04 * abs(math.cos(t * 8))); g.face("grin", 0.5); g.toe.rotation_euler = (0, 0.4 * math.sin(t * 20), 0); [show(o, o.location.x > x + 0.5) for o in PR]; cam((0.05, -5.7 + 0.15 * t, 1.6), (0.1, 0, 1.5), 38, 8, (0, 0, 1.4))
     return dict(up=up)
 
 
-def s61():
+def s58():
     """The first shot again, with the other brother."""
-    f = outside("night", moon=(4.6, 15.5), key=560); h, w, S = khouse((1.45, 2.7, 0), 0.72, (), big=True); [shape(k, w, (x, -0.05, 0.05), s) for k, x, s in (("gil", -1.05, 0.86), ("wife", 0.15, 0.74), ("baby", 0.95, 0.48))]; box("wl", (9, 0.5, 1.3), (-4.6, 0.2, 0.65), mat("clay", (0.72, 0.55, 0.36), 0.95), bevel=0.05); box("wls", (9.1, 0.8, 0.24), (-4.6, 0.2, 1.38), SNOW, bevel=0.1); b = make_bo(); b.mask(True); F = puffs(9, (0.9, 0.94, 1.0), 4, "snp"); tl = at(29, 3) - 0.05; C = mat("coat16", COATC, 0.9); fd = empty("fold", (0, -0.62, 1.42), b.body); box("fd1", (0.95, 0.55, 0.3), (0, 0, 0), C, fd, bevel=0.1); box("fd2", (0.97, 0.57, 0.07), (0, 0, 0), mat("coatf", (0.96, 0.9, 0.78), 0.95), fd, bevel=0.02); box("fd3", (0.24, 0.02, 0.2), (0.25, -0.285, 0.0), mat("ptch1", (0.06, 0.28, 0.78), 0.9), fd); shoes(fd, (0, -0.02, 0.16), 0.95); fill((-0.4, -4.6, 2.6), 70, (0.85, 0.9, 1.0), (-0.3, -0.6, 1.4)); lamp("AREA", (0.2, 1.2, 1.9), 40, (1.0, 0.66, 0.34), (-0.4, -3, 0.4), 1.2); AR = dict(armL=(-1.15, 0, -0.18), armR=(-1.15, 0, 0.18))
+    f = outside("night", moon=(4.6, 15.5), key=560); h, w, S = khouse((1.45, 2.7, 0), 0.72, (), big=True); [shape(k, w, (x, -0.05, 0.05), s) for k, x, s in (("gil", -1.05, 0.86), ("wife", 0.15, 0.74), ("baby", 0.95, 0.48))]; box("wl", (9, 0.5, 1.3), (-4.6, 0.2, 0.65), mat("clay", (0.72, 0.55, 0.36), 0.95), bevel=0.05); box("wls", (9.1, 0.8, 0.24), (-4.6, 0.2, 1.38), SNOW, bevel=0.1); b = make_bo(); b.mask(True); F = puffs(9, (0.9, 0.94, 1.0), 4, "snp"); tl = at(28, 3) - 0.05; C = mat("coat16", COATC, 0.9); fd = empty("fold", (0, -0.62, 1.42), b.body); box("fd1", (0.95, 0.55, 0.3), (0, 0, 0), C, fd, bevel=0.1); box("fd2", (0.97, 0.57, 0.07), (0, 0, 0), mat("coatf", (0.96, 0.9, 0.78), 0.95), fd, bevel=0.02); box("fd3", (0.24, 0.02, 0.2), (0.25, -0.285, 0.0), mat("ptch1", (0.06, 0.28, 0.78), 0.9), fd); shoes(fd, (0, -0.02, 0.16), 0.95); fill((-0.4, -4.6, 2.6), 70, (0.85, 0.9, 1.0), (-0.3, -0.6, 1.4)); lamp("AREA", (0.2, 1.2, 1.9), 40, (1.0, 0.66, 0.34), (-0.4, -3, 0.4), 1.2); AR = dict(armL=(-1.15, 0, -0.18), armR=(-1.15, 0, 0.18))
     def up(t):
         f(t); k = min(1, max(0, (t - tl + 0.42) / 0.42)); q = max(0, t - tl - 0.35)
         if t < tl + 0.35: g_ = bump(t, tl, tl + 0.3); F((-1.0, -1.0, 0.05), (t - tl) / 0.6, 0.55); pk = ramp(t, 0.0, 0.3); b.place((-0.95, 0.95, lerp(-1.9, -0.5, pk)), 0.35 * math.sin(t * 9)) if k <= 0 else b.place((lerp(-1.1, -1.0, k), lerp(0.3, -0.9, k), lerp(1.3, 0, k) + 0.75 * math.sin(PI * k) if k < 1 else 0), 0.35); b.pose(legL=(-0.9 * (1 - k), 0, 0), legR=(0.5 * (1 - k), 0, 0), body_z=-0.18 * g_, body_rot=(0.05, 0, 0), **AR)

@@ -22,22 +22,22 @@
 ],
 [
 "N",
-"It started with my big brother, Gil. We split the harvest. Ten bags each.",
+"The worst part? I started it.",
 "",
 {
 "gaps": {
-"7": 0.2,
-"11": 0.2
+"3": 0.3
 }
 }
 ],
 [
 "N",
-"But Gil has a new baby. And a hole in his shoe.",
+"My big brother, Gil. New baby. Hole in his shoe.",
 "",
 {
 "gaps": {
-"6": 0.2
+"4": 0.18,
+"6": 0.55
 }
 }
 ],
@@ -47,11 +47,11 @@
 ],
 [
 "N",
-"He was not fine. And he would never take help from me.",
+"He was not fine. And way too proud.",
 "",
 {
 "gaps": {
-"4": 0.2
+"4": 0.18
 }
 }
 ],
@@ -71,11 +71,12 @@
 ],
 [
 "N",
-"In the morning, I counted mine. Ten.",
+"That left me nine. In the morning, I counted. Ten.",
 "",
 {
 "gaps": {
-"6": 0.45
+"4": 0.28,
+"9": 0.45
 }
 }
 ],
@@ -195,17 +196,6 @@
 [
 "N",
 "We sat on that bridge and cried until the duck woke up."
-],
-[
-"N",
-"There's a stone for us, in Korea. More than five hundred years old. It's still there.",
-"",
-{
-"gaps": {
-"7": 0.2,
-"13": 0.3
-}
-}
 ],
 [
 "N",
