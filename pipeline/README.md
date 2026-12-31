@@ -16,6 +16,8 @@ pipeline/
   render.sh       render every shot              pipeline/render.sh <story_dir> [res=540] [samples=6]
   compose.py      frames + audio + captions      python3 compose.py <story_dir>   -> <story_dir>/final.mp4
   comedy.py       faces, props and effects for fast comedy;  joseon.py  old-Korea sets, hanbok, tiger, cat, lanterns
+  snack.py        Gus and his dog Biscuit (sly grin), chips, donut, fridge, ice-cream truck, burger on a parachute, trophy;  before it in the chain: rice, seollal,
+                  whisker, walt (the puppy's world), dokkaebi, korea_home, joseon, comedy, lib3d (each one re-exports the older ones)
   folk.py         folk instruments and sound effects (synthesised)
   voices.py       free offline voices + word timings;  compose_plan.py  frames + voices + score + captions for narrated stories
   render_plan.sh  render a story that has a plan.json;  stills2.sh  contact sheet of chosen moments

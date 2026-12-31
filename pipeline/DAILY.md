@@ -660,12 +660,14 @@ Reading, all from very few videos, so nothing here is proof:
 5. `render_plan.sh <story> 720` in the background (about 70-90 min for 100 s). While it runs: `score.py` (music and effects from `folk.py`, placed on
    shots and words), then `compose_plan.py <story> --audio`; it lists lines where the background is too loud.
    As shots finish, look at the real frames: `bash strip.sh <out.jpg> 7 <shot> ...` (run it inside the story folder; one row per shot).
+   A wordless gag can use the same way: empty `line`/`words` lists in plan.json, and `hud.json` for anything that changes every frame, like the running stopwatch of 018 (its plan.py draws the digits).
 6. `compose_plan.py <story>` for the finished file. Then check: contact sheets of the finished video (`python3 sheet.py <story> <out prefix>`), speech recogniser on the mix, loudness -14 LUFS.
 
 ### Mistakes already made once (check these in every contact sheet)
 
 - **Hidden things come back.** `show(x.root, True)`, `d.look()` and `c.face()` switch hidden parts on again. In 013 the boy suddenly wore the scarf in one close-up.
   Hide them again right after (`show(b.sc, False)`), then compare the prop in every shot of the scene.
+  The other way round is as bad: `show(d.root, False)` and then `d.face()` leaves two eyes and a grin in the air (018). To keep somebody out of a shot, put them below the floor.
 - **The hand hides the prop.** In 012 the goblin's hand covered the club completely, and the whole line was about the club. Side view: hold the thing with the far
   hand, leave at least half of it free, and put the camera about 30 degrees in front of the face, not beside the ear.
 - **Close-ups lose their edges.** Both eyes must be whole in the picture: lens 35-38 at a distance of 1.4-2.0, not 50.

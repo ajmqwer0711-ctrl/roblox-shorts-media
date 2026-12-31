@@ -1,7 +1,8 @@
 """Assemble a narrated story that has a plan.json (see stories/010-tail).
 python3 compose_plan.py <story> [--audio]     --audio: only sound and captions, no picture
 Needs: plan.json, script.json, audio/v<i>.wav, build/music.wav + build/fx.wav (score.py), renders/S<shot>/<frame>.png, config.json
-config.json: cap_y, colors {speaker: "RRGGBB"}, music_gain, fx_gain, bloom (0 = off), cards [[start, end, text, y, size]]"""
+config.json: cap_y, colors {speaker: "RRGGBB"}, music_gain, fx_gain, bloom (0 = off), cards [[start, end, text, y, size]]
+hud.json (optional): [[start, end, "{ASS tags}text or drawing"]], drawn on top."""
 import json, os, re, subprocess, sys, wave
 import numpy as np
 
@@ -67,6 +68,7 @@ for i, wl in enumerate(P["words"]):
             txt = " \u2009".join(("{\\c" + bgr(COL[P["who"][i]]) + "}" + f(z[2]) + "{\\c&HFFFFFF&}") if j == wi else f(z[2]) for j, z in enumerate(ch)); pop = "{\\fscx114\\fscy114\\t(0,80,\\fscx100\\fscy100)}" if wi == 0 else ""
             if b > a: ev.append(f"Dialogue: 1,{ts(a)},{ts(b)},Cap,,0,0,0,,{{\\pos(540,{Y})}}{pop}{txt}")
 for a, b, t, y, size in C.get("cards", []): ev.append(f"Dialogue: 2,{ts(a)},{ts(b)},Cap,,0,0,0,,{{\\pos(540,{y})\\fs{size}\\fad(0,120)}}{t}")
+if os.path.exists("hud.json"): ev += [f"Dialogue: 3,{ts(max(0, a - 0.008))},{ts(b - 0.008)},Cap,,0,0,0,,{t}" for a, b, t in json.load(open("hud.json"))]  # ready-made events, one frame at a time if needed (story 018's stopwatch)
 open("build/captions.ass", "w").write("[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
     "Style: Cap,Inter Black,100,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,1,0,0,0,100,100,0,0,1,10,4,5,40,40,0,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n" + "\n".join(ev) + "\n")
 print(len(ev), "caption events,", round(TOTAL, 2), "s, voice/music/fx level", round(rms(voice), 3), round(rms(music), 3), round(rms(fx), 3))
