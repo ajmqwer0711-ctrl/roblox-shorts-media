@@ -38,7 +38,7 @@ Idea from a viewer (24 Dec, under every-lie): "what if you said 'I'm going to li
 | 1 | 1 Jan 08:00 | eyebrows VafFjMl8zl4 | heart story | planned by the owner |
 | 2 | 3 Jan 08:00 | tiger / whisker CURgy4vWghk | heart story | planned by the owner |
 | ? | asked for 1 Jan 14:00 | rice thief (016) | heart story | waiting for the owner's answer |
-| ? | to be suggested: 2 Jan 08:00 | resolution (018) | short gag | being drawn on 31 Dec, then shown to the owner |
+| ? | asked for 2 Jan 08:00 | resolution (018), `videos/2027-01-02-resolution.mp4` | short gag | shown to the owner on 31 Dec 18:20 KST, waiting for the answer |
 
 With these: heart stories 2-3 of 6, gags 0-1 of 3, mukbang 0 of 1. **Next to make: a story from the puppy's world** (019, script in `stories/019-goose/SCRIPT.md`), then a gag.
 Rice thief: version 2 was shown to the owner on 31 Dec 17:38 KST; the question is open.

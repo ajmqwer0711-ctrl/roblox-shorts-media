@@ -41,7 +41,7 @@ mix = voice + music * (1 - C.get("duck", 0.55) * talk) + fx * (1 - C.get("fx_duc
 o = wave.open("build/raw.wav", "wb"); o.setnchannels(1); o.setsampwidth(2); o.setframerate(SR); o.writeframes((mix * 32767).astype(np.int16).tobytes()); o.close()
 PRE = "acompressor=threshold=-18dB:ratio=2:attack=8:release=160:makeup=2dB"  # one fixed gain for the whole video, so quiet moments stay quiet
 r = subprocess.run(["ffmpeg", "-hide_banner", "-i", "build/raw.wav", "-af", PRE + ",ebur128=framelog=quiet", "-f", "null", "-"], capture_output=True, text=True).stderr; I = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r)[-1])
-sh("-i", "build/raw.wav", "-af", f"{PRE},volume={-14.0 - I:.2f}dB,alimiter=limit=0.86:attack=3:release=60:level=disabled", "-ar", str(SR), "-ac", "2", "-t", f"{TOTAL:.3f}", "build/mix.wav")
+sh("-i", "build/raw.wav", "-af", f"{PRE},volume={-14.0 - I:.2f}dB,alimiter=limit=0.78:attack=3:release=60:level=disabled", "-ar", str(SR), "-ac", "2", "-t", f"{TOTAL:.3f}", "build/mix.wav")
 # how far the voice stands above everything else, line by line
 bg = music * (1 - C.get("duck", 0.55) * talk) + fx * (1 - C.get("fx_duck", 0.45) * talk); low = []
 for i, at in enumerate(P["line"]):
