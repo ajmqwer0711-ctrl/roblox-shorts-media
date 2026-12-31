@@ -29,3 +29,13 @@
 | 2026-12-31 12:51 | _n4Lg94Ydtc pistachio chocolate ASMR, 32 s | Same character and table as the tanghulu video (a first copy, lZc1rYA8_Hc, stayed private) |
 
 Idea from a viewer (24 Dec, under every-lie): "what if you said 'I'm going to lie'" (the liar paradox). Idea only, not approved; standalone, not a numbered sequel.
+
+### January tally (6 heart stories, 3 short gags, 1 mukbang in every 10 uploads; by publish date from 1 Jan 2027)
+
+| # | Date (KST) | Video | Kind | State |
+|---|---|---|---|---|
+| 1 | 1 Jan 08:00 | eyebrows VafFjMl8zl4 | heart story | planned by the owner |
+| 2 | 3 Jan 08:00 | tiger / whisker CURgy4vWghk | heart story | planned by the owner |
+| ? | asked for 1 Jan 14:00 | rice thief (016) | heart story | waiting for the owner's answer |
+
+With these: heart stories 2-3 of 6, gags 0 of 3, mukbang 0 of 1. **Next to make: a short gag, then a story from the puppy's world.**

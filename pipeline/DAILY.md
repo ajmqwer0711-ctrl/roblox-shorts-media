@@ -49,6 +49,8 @@ days; **from 1 Feb 2027 new applicants need 20M**. Fan funding: 500 subscribers 
 
 ## Daily candidates and ranking
 
+0. **January mix, decided by the owner on 31 Dec 2026: of every 10 uploads 6 heart stories, 3 short gags, 1 mukbang (food).** Count by publish date from 1 January (tally at the end of `topics.md`)
+   and take the next candidate from the kind that is furthest behind. It says what to make, not when: every upload still needs the owner's yes.
 1. Make 2-3 candidates in **different formats** (rotation below), or 1 new one plus unused finished stock.
 2. Score each 0-5 on: situation everyone knows · something changes in the first second · new event every 2 s ·
    reversal at the end · something to argue about in the comments · our own channel's results for that format.
@@ -550,7 +552,8 @@ Views and likes: counters read 12:52 KST. The rest: YouTube analytics read throu
 - **Against it: tanghulu.** Published 29 Dec 13:00 (an "off" day): 5 views after 77 min, 643 after 23 h, 1,014 after 48 h. It was shown late (about 175 views when the analytics end, roughly 08:00 the next morning). So wait 24 h before calling a Short not shown.
 - **Not a general YouTube rule:** in the 60 small channels of 24 Dec (480 videos with dates), 96% of the videos put up the day after a shown one were shown too (283 of 294). Ours may be a phase of a new channel, or chance. Next test: pistachio (31 Dec, "off" day), eyebrows (1 Jan, "on" day).
 - **Speed:** 21,700 views from uploads since 22 Dec = 2,400 a day = about 210,000 in 90 days. Fan funding needs 3 million, ad revenue 10 million (20 million for applicants from 1 Feb 2027). More uploads of the present size do not get there; one that spreads does.
-- **For January (a judgement, not proof):** main line heart stories told by a voice, a strange sentence and a cut within the first two seconds, in and around the puppy's world, each one standing alone; short looping gags for reach; one experiment in ten. No more parodies of other games.
+- **Decided by the owner the same day:** of 10 uploads 6 heart stories, 3 short gags, 1 mukbang.
+- **How, for January (a judgement, not proof):** main line heart stories told by a voice, a strange sentence and a cut within the first two seconds, in and around the puppy's world, each one standing alone; short looping gags for reach; the one mukbang is the experiment. No more parodies of other games.
   ASMR stays an experiment until pistachio and the full tanghulu numbers are in.
 - To read after 17:00 KST (Windsor's daily limit was used up): stayed ratio of goblin, shadow, tanghulu; curve of moms-scarf; views of pistachio.
 - The owner also publishes from elsewhere: before proposing a day, look at `vidiq_social_post_list` and the channel itself, not only at topics.md.
