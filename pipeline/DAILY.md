@@ -55,7 +55,7 @@ days; **from 1 Feb 2027 new applicants need 20M**. Fan funding: 500 subscribers 
    Say it is an estimate: nobody can promise that a video goes viral.
 3. Send the owner all files with the ranking, title, description, tags, pinned-comment text, privacy and KST time,
    recommend one, and ask. Unapproved candidates stay in stock; list them in `topics.md`.
-4. Suggested slot 08:00 KST, **one upload a day, never more**: see "How a small channel gets its first views" and "Spacing" below.
+4. Suggested slot 08:00 KST. Two on a day, about 6 h apart, have worked (28 and 30 Dec): see "Channel analysis, 31 Dec 2026". Never more than three.
 5. After 2-3 days compare the ranking with the real numbers and note here what was wrong.
 
 On-screen systems used so far, so the next one can be different: LIES counter (004), premise line + name labels
@@ -519,6 +519,41 @@ Viewers with a known age: 71 % are 25-44, 9 % are 13-17 (parents' accounts may b
   Weak guesses only: both grandma videos and part 2 were not shown; the fan description says "you die" and has the tag "fan death". One case each: do not build rules on it. Do not delete and upload again.
 - 31 Dec 08:00 KST: eyebrows VafFjMl8zl4 (uploaded with vidIQ 25 Dec 11:45 KST). Next free day: 1 Jan.
 - moms-scarf: 295 (1 h) - 1,448 (9 h) - 1,977 (15.5 h) - 2,545 (20 h) - 2,766 (27.5 h).
+
+## Channel analysis, 31 Dec 2026, 13:00 KST (26 public Shorts, about 29,000 views, 74 subscribers)
+
+Views and likes: counters read 12:52 KST. The rest: YouTube analytics read through vidIQ, which reached to about 30 Dec 09:00 KST. "Stayed" = engaged views / views.
+
+| Video | kind | views | stayed | average watched | new subscribers | likes per 1,000 |
+|---|---|---|---|---|---|---|
+| snack-dog | gag 20 s | 4,341 | 45% | 115% | 0 | 9 |
+| jump-poorer (13 Dec, older upload) | gag 11 s | 3,818 | 38% | 124% | 1 | 6 |
+| social battery | gag 18 s | 2,869 | 47% | 109% | 1 | 4 |
+| moms-scarf | narrated 99 s | 2,826 | **61%** | 70% | 8 | 12 |
+| puppy | wordless heart story 48 s | 2,805 | 36% | 63% | **36** | **49** |
+| red scarf (part 3 of the puppy) | narrated 93 s | 1,738 | **57%** | 66% | **15** | 25 |
+| goblin | narrated 91 s | 1,450 | not in yet | | | 17 |
+| birthday | wordless heart story 32 s | 1,401 | 45% | 69% | 8 | 9 |
+| shadow | narrated 86 s | 1,111 | not in yet | | | 10 |
+| every-lie | gag 24 s | 1,071 | 45% | 74% | 1 | 7 |
+| tanghulu | ASMR 34 s | 1,002 | 42% (first 175 views) | 109% | 1 | 14 |
+| Fortnite egg | parody 21 s | 994 | 43% | 82% | 2 | 4 |
+
+- **Subscribers come from the puppy's world:** 51 of 82 (62%) from two videos. The record video (snack-dog) brought none. Heart stories 3-13 per 1,000 views; gags 0-2, only the old "3 AM" one 4.
+- **A strange first sentence plus a quick first cut keeps people:** moms-scarf ("Kids? It's Mommy. Open the door.", cut at 1.7 s) 61% stayed, red scarf ("That's my daughter's scarf." / "That's not my daughter.", cut at 1.5 s) 57%; the other twelve 20-47%.
+  **A voice alone does not do it:** "Wrong server" speaks from 0.1 s ("I thought this was going to be a normal Roblox game") over a figure that just stands there: 28%. "3 AM" speaks from 0.1 s: 40%. A quick cut alone does not either: snack-dog and social battery, wordless, 45% and 47%.
+  Two videos against twelve; goblin (cut at 2.0 s) and shadow will show whether it holds.
+- **Gags seen more than once go further:** average watched above 100%: 4,341 / 3,818 / 2,869 (and 1,682, 1,297 on 12-14 Dec); below 100%: 1,071 and 994. So a gag must loop.
+- The two narrated videos are half of all minutes watched (3,396 of 6,717).
+- **Every other day (the owner's observation), 22-30 Dec:** the 08:00 uploads went not, shown, not, shown, not, shown, (none), shown. On 22, 28 and 30 Dec three Shorts each were shown, whatever the gap between them (74 min to 10 h; 28 Dec counts the one at 00:20 that night, 30 Dec counts tanghulu, see below).
+  By day: 22 Dec three, 5,277 views in all; 24 Dec one, 2,826; 26 Dec one, 4,341; 28 Dec three, 5,601; 30 Dec three, 3,563 (still young). Alone 3,600 each, sharing the day 1,600 each: more Shorts on a day add little in total.
+- **Against it: tanghulu.** Published 29 Dec 13:00 (an "off" day): 5 views after 77 min, 643 after 23 h, 1,014 after 48 h. It was shown late (about 175 views when the analytics end, roughly 08:00 the next morning). So wait 24 h before calling a Short not shown.
+- **Not a general YouTube rule:** in the 60 small channels of 24 Dec (480 videos with dates), 96% of the videos put up the day after a shown one were shown too (283 of 294). Ours may be a phase of a new channel, or chance. Next test: pistachio (31 Dec, "off" day), eyebrows (1 Jan, "on" day).
+- **Speed:** 21,700 views from uploads since 22 Dec = 2,400 a day = about 210,000 in 90 days. Fan funding needs 3 million, ad revenue 10 million (20 million for applicants from 1 Feb 2027). More uploads of the present size do not get there; one that spreads does.
+- **For January (a judgement, not proof):** main line heart stories told by a voice, a strange sentence and a cut within the first two seconds, in and around the puppy's world, each one standing alone; short looping gags for reach; one experiment in ten. No more parodies of other games.
+  ASMR stays an experiment until pistachio and the full tanghulu numbers are in.
+- To read after 17:00 KST (Windsor's daily limit was used up): stayed ratio of goblin, shadow, tanghulu; curve of moms-scarf; views of pistachio.
+- The owner also publishes from elsewhere: before proposing a day, look at `vidiq_social_post_list` and the channel itself, not only at topics.md.
 
 ## Scoreboard: do the lessons hold on our own channel?
 
