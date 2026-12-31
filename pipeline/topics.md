@@ -39,3 +39,9 @@ Idea from a viewer (24 Dec, under every-lie): "what if you said 'I'm going to li
 | ? | asked for 1 Jan 14:00 | rice thief (016) | heart story | waiting for the owner's answer |
 
 With these: heart stories 2-3 of 6, gags 0 of 3, mukbang 0 of 1. **Next to make: a short gag, then a story from the puppy's world.**
+Rice thief: version 2 was shown to the owner on 31 Dec 17:45 KST; the question is open.
+
+**018 resolution (short gag, being made from the evening of 31 Dec; fits 1-3 Jan):** Gus and his dog from snack-dog. He hangs up a sign "2027: NO SNACKS" and a big stopwatch starts, running in real time.
+The dog does not believe him: chips in front of him, a crunch in his ear, the dog in the closet with a donut, in the fridge with a cake, at the wheel of an ice-cream truck, on a rope with a giant pizza on the mountain.
+At second 11 he cracks: CRUNCH, the watch stops: 11 SECONDS. Both round on the sofa; he hangs up "2028: NO SNACKS", the watch jumps to 0 = first picture (loop). Wordless, about 16 s, a number that runs from the first picture.
+Other gag idea: "Mom counts to three" (nobody has ever found out what happens at three).
