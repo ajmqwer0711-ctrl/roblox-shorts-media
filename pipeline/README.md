@@ -16,8 +16,9 @@ pipeline/
   render.sh       render every shot              pipeline/render.sh <story_dir> [res=540] [samples=6]
   compose.py      frames + audio + captions      python3 compose.py <story_dir>   -> <story_dir>/final.mp4
   comedy.py       faces, props and effects for fast comedy;  joseon.py  old-Korea sets, hanbok, tiger, cat, lanterns
-  goose.py        newest kit, import this one: goose (honks), pigeon, alley cat, a knitted sock in all its jobs, lost things (teddy, cone, cart), snowman, train station;
-                  before it in the chain: snack (Gus, his dog Biscuit, chips, donut, fridge, ice-cream truck), rice, seollal, whisker, walt (the puppy's world), dokkaebi,
+  mama.py         newest kit, import this one: Gus' tiny mother and her mothers (four sizes, a finger to count with), giant numbers, the messy room, vacuum cleaner, wardrobe, basket,
+                  news desk, pyjama neighbours with brooms;
+                  before it in the chain: goose (goose, pigeon, alley cat, a knitted sock in all its jobs, lost things, snowman, train station), snack (Gus, his dog Biscuit, chips, donut, fridge, ice-cream truck), rice, seollal, whisker, walt (the puppy's world), dokkaebi,
                   korea_home, joseon, comedy, lib3d (each one re-exports the older ones)
   folk.py         folk instruments and sound effects (synthesised)
   voices.py       free offline voices + word timings;  compose_plan.py  frames + voices + score + captions for narrated stories
