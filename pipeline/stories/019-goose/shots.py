@@ -61,7 +61,7 @@ def s0():
 def s1():
     f = porch(); g = Goose(0.98); g.root.location = (0.0, 0.92, 0.0); n = at(1, 1)
     def up(t):
-        k = back(t, n, n + 0.34); f(t); g.up(t, lid=0.5, look=(0.05 * k, 0.3 * k, 0.12 * k), flop=(0.1 * k + 0.09 * math.sin((t - n) * 13) * math.exp(-3 * max(0, t - n)) * (t > n), 0, -0.04 * k)); cam((0.2, -1.2 - 0.1 * t, 1.66), (0.12, 0.6, 1.56), 38, 5.6, (0, 0.4, 1.55))
+        k = back(t, n, n + 0.34); h = bump(t, 1.46, 1.78); f(t); g.up(t, lid=0.5 - 0.4 * h, beak=1.2 * h, head=(0, -0.45 - 0.05 * h, 0.93 - 0.08 * h), look=(0.05 * k - 0.1 * h, 0.3 * k, 0.12 * k), flop=(0.1 * k + 0.09 * math.sin((t - n) * 13) * math.exp(-3 * max(0, t - n)) * (t > n), 0, -0.04 * k)); cam((0.2, -1.2 - 0.1 * t, 1.66), (0.12, 0.6, 1.56), 38, 5.6, (0, 0.4, 1.55)); kick(t, 1.5, 0.03)
     return dict(up=up)
 
 

@@ -1,0 +1,80 @@
+{
+"cast": {
+"M": {
+"voice": "bf_isabella",
+"speed": 0.9,
+"semi": 1.0
+},
+"W": {
+"voice": "af_nicole",
+"speed": 1.02,
+"semi": 0.5
+},
+"G": {
+"voice": "am_puck",
+"speed": 0.98,
+"semi": -0.5
+},
+"A": {
+"voice": "af_kore",
+"speed": 0.86,
+"semi": 4.5,
+"fx": "vibrato=f=6.5:d=0.18"
+},
+"B": {
+"voice": "af_aoede",
+"speed": 0.9,
+"semi": 8.0,
+"fx": "vibrato=f=7:d=0.18"
+},
+"C": {
+"voice": "af_river",
+"speed": 1.06,
+"semi": 12.0
+}
+},
+"lines": [
+[
+"M",
+"One!",
+"One."
+],
+[
+"M",
+"Two!",
+"Two."
+],
+[
+"M",
+"Two, and a half.",
+"Two... and a half."
+],
+[
+"M",
+"Good boy."
+],
+[
+"G",
+"Mom... what happens at three?"
+],
+[
+"W",
+"I have no idea."
+],
+[
+"A",
+"One!",
+"One."
+],
+[
+"B",
+"One!",
+"One."
+],
+[
+"C",
+"One!",
+"One."
+]
+]
+}
